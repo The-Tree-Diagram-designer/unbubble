@@ -32,9 +32,9 @@ class VideoSubtitleProductTest {
     }
     @Test fun oldInstallsAndUnknownConsentCannotEnableCapture() {
         assertFalse(CaptureFeatures().videoSubtitlesConsented)
-        assertFalse(CaptureFeaturesCodec.decode(null, null, null, true, null).videoSubtitlesConsented)
-        assertFalse(CaptureFeaturesCodec.decode(null, null, null, true, 99).videoSubtitlesConsented)
-        assertTrue(CaptureFeaturesCodec.decode(null, null, null, true, VIDEO_SUBTITLE_CONSENT_VERSION).videoSubtitlesConsented)
+        assertFalse(CaptureFeaturesCodec.decode(null, null, true, null).videoSubtitlesConsented)
+        assertFalse(CaptureFeaturesCodec.decode(null, null, true, 99).videoSubtitlesConsented)
+        assertTrue(CaptureFeaturesCodec.decode(null, null, true, VIDEO_SUBTITLE_CONSENT_VERSION).videoSubtitlesConsented)
     }
 
     @Test fun asynchronousJudgmentKeepsLaterUnjudgedLines() {

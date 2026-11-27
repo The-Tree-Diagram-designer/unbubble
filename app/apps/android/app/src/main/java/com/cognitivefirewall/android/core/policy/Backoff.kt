@@ -1,22 +1,14 @@
 package com.cognitivefirewall.android.core.policy
 
-import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.pow
 
 /*
- * Port of the TypeScript reference backoff and metrics.
+ * Retry backoff and per-stage latency metrics.
  */
 
 private const val MAX_EXPONENT = 52
-
-/** JEV_RETRYABLE_STATUSES. */
-val JEV_RETRYABLE_STATUSES: Set<Int> = setOf(429, 529)
-
-fun isRetryableStatus(status: Int): Boolean = status in JEV_RETRYABLE_STATUSES
 
 /**
  * floor(jitter() * min(maxMs, baseMs * 2^n)) with n = clamp(attempt, 0, 52); jitter clamped to [0, 1] (NaN → 1);
@@ -31,25 +23,6 @@ fun computeBackoffMs(attempt: Int, baseMs: Long, maxMs: Long, jitter: () -> Doub
     val j = if (raw.isNaN()) 1.0 else raw.coerceIn(0.0, 1.0)
     val jittered = floor(j * ceiling).toLong()
     return if (retryAfterMs != null && retryAfterMs.isFinite() && retryAfterMs > 0) maxOf(jittered, ceil(retryAfterMs).toLong()) else jittered
-}
-
-private const val MAX_SAFE_INTEGER = 9_007_199_254_740_991L
-
-/** HTTP Retry-After: delta-seconds (capped, never "infinite") or an HTTP-date relative to [nowMs]. */
-fun parseRetryAfterMs(value: String?, nowMs: Long): Long? {
-    val trimmed = value?.trim() ?: return null
-    if (trimmed.isNotEmpty() && trimmed.all { it in '0'..'9' }) {
-        val seconds = trimmed.toBigInteger()
-        val ms = seconds.multiply(1000.toBigInteger())
-        return if (ms > MAX_SAFE_INTEGER.toBigInteger()) MAX_SAFE_INTEGER else ms.toLong()
-    }
-    if (trimmed.none { it.isLetter() && it.code < 128 }) return null
-    return try {
-        val at = ZonedDateTime.parse(trimmed, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()
-        maxOf(0L, at - nowMs)
-    } catch (_: DateTimeParseException) {
-        null
-    }
 }
 
 // ---------------------------------------------------------------------------------------------

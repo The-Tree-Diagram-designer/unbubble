@@ -11,14 +11,11 @@ import com.cognitivefirewall.android.core.contracts.NudgePreferences
 import com.cognitivefirewall.android.core.contracts.PrivacyMode
 import com.cognitivefirewall.android.core.contracts.ProtectionEvent
 import com.cognitivefirewall.android.core.contracts.SelectableMode
-import com.cognitivefirewall.android.core.contracts.Topic
 import com.cognitivefirewall.android.data.NudgePreferencesPort
 import com.cognitivefirewall.android.ui.model.PlatformStatus
 import com.cognitivefirewall.android.ui.model.ProtectionPort
 import com.cognitivefirewall.android.ui.model.SetupProgressPort
 import com.cognitivefirewall.android.ui.setup.DeviceBrand
-import com.cognitivefirewall.android.ui.topics.TopicPreset
-import com.cognitivefirewall.android.ui.topics.TopicSelection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,24 +31,24 @@ enum class ModeChoice { GLOBAL, PRIVATE }
 
 /**
  * First run: (1) mode choice → Global: (2) disclosure with explicit agreement → (3) app picker →
- * (4) "What should we check?" topics (every topic checked by default) → (5) nudge delivery → (6) enable the
- * accessibility service. Private: (1) only. Steps 3–6 are the "setup" steps: they are persisted ([SetupProgressPort]) so
+ * (4) nudge delivery → (5) test nudge → (6) enable the accessibility service → (7) background. Private: (1) only. Steps
+ * 3–7 are the "setup" steps: they are persisted ([SetupProgressPort]) so
  * a process death mid-setup resumes there. A stored "RELAY" step is not a setup step, so it reads as finished (DONE).
  */
 /** NOTIFY_TEST: a sample nudge (did it pop up?). BACKGROUND: unused-app pause, battery. */
-enum class OnboardingStep { CHOOSE_MODE, GLOBAL_DISCLOSURE, APP_PICKER, TOPICS, NUDGES, NOTIFY_TEST, ACCESSIBILITY, BACKGROUND, DONE }
+enum class OnboardingStep { CHOOSE_MODE, GLOBAL_DISCLOSURE, APP_PICKER, NUDGES, NOTIFY_TEST, ACCESSIBILITY, BACKGROUND, DONE }
 
 /** Steps after the mode choice, in order. Only these are ever persisted (by name). */
 private val SETUP_STEPS: List<OnboardingStep> =
-    listOf(OnboardingStep.APP_PICKER, OnboardingStep.TOPICS, OnboardingStep.NUDGES, OnboardingStep.NOTIFY_TEST, OnboardingStep.ACCESSIBILITY, OnboardingStep.BACKGROUND)
+    listOf(OnboardingStep.APP_PICKER, OnboardingStep.NUDGES, OnboardingStep.NOTIFY_TEST, OnboardingStep.ACCESSIBILITY, OnboardingStep.BACKGROUND)
 
 /** Setup steps that only make sense in Global Protection. */
 private val GLOBAL_ONLY_STEPS: Set<OnboardingStep> = setOf(
-    OnboardingStep.APP_PICKER, OnboardingStep.TOPICS, OnboardingStep.NUDGES, OnboardingStep.NOTIFY_TEST, OnboardingStep.ACCESSIBILITY, OnboardingStep.BACKGROUND,
+    OnboardingStep.APP_PICKER, OnboardingStep.NUDGES, OnboardingStep.NOTIFY_TEST, OnboardingStep.ACCESSIBILITY, OnboardingStep.BACKGROUND,
 )
 
-/** Global path: steps 1..8 (CHOOSE_MODE … BACKGROUND). */
-private const val GLOBAL_STEP_COUNT = 8
+/** Global path: steps 1..7 (CHOOSE_MODE … BACKGROUND). */
+private const val GLOBAL_STEP_COUNT = 7
 
 enum class OnboardingError { GLOBAL_UNAVAILABLE, NOT_ACCEPTED }
 
@@ -64,16 +61,11 @@ data class OnboardingUiState(
     val globalExperimental: Boolean,
     val showPrivacyDetails: Boolean,
     val error: OnboardingError?,
-    /** Step N of [stepCount] for the progress line (Global: 6 steps; Private: 1). */
+    /** Step N of [stepCount] for the progress line (Global: 7 steps; Private: 1). */
     val stepNumber: Int,
     val stepCount: Int,
-    /**
-     * Steps 4–5 draft: its topics are saved by [OnboardingViewModel.continueFromTopics], its delivery choices only by
-     * [OnboardingViewModel.continueFromNudges].
-     */
+    /** Step 4 draft: its delivery choices are saved only by [OnboardingViewModel.continueFromNudges]. */
     val nudgeDraft: NudgePreferences,
-    /** Overlay labels need their own disclosure + "Agree" before the draft turns them on. */
-    val showOverlayConsent: Boolean,
     val notificationsGranted: Boolean,
     val accessibilityEnabled: Boolean,
     val accessibilityConnected: Boolean,
@@ -98,7 +90,6 @@ private data class Local(
     val showPrivacyDetails: Boolean = false,
     val error: OnboardingError? = null,
     val nudgeDraft: NudgePreferences? = null,
-    val showOverlayConsent: Boolean = false,
 )
 
 /** In-memory [SetupProgressPort] (tests, and the default when nothing is persisted). */
@@ -181,7 +172,9 @@ class OnboardingViewModel(
         }
     }
 
-    private fun persistedStep(name: String?): OnboardingStep? = SETUP_STEPS.firstOrNull { it.name == name }
+    /** A stored "TOPICS" step (written by earlier builds, which had a topic step after the app picker) resumes at NUDGES. */
+    private fun persistedStep(name: String?): OnboardingStep? =
+        if (name == "TOPICS") OnboardingStep.NUDGES else SETUP_STEPS.firstOrNull { it.name == name }
 
     /** The effective step from the mode, the persisted setup step and the local pre-mode step. */
     private fun stepOf(mode: PrivacyMode, storedName: String?, l: Local): OnboardingStep {
@@ -220,7 +213,6 @@ class OnboardingViewModel(
             stepNumber = number,
             stepCount = count,
             nudgeDraft = l.nudgeDraft ?: i.prefs,
-            showOverlayConsent = l.showOverlayConsent,
             notificationsGranted = i.platform.notificationsGranted,
             accessibilityEnabled = i.platform.accessibilityEnabledInSettings || i.platform.accessibilityConnected,
             accessibilityConnected = i.platform.accessibilityConnected,
@@ -293,70 +285,15 @@ class OnboardingViewModel(
 
     /** The app picker's Confirm stored the selection (AppPickerViewModel.confirm returned true). */
     fun onAppsConfirmed() {
-        if (currentStep() == OnboardingStep.APP_PICKER) goTo(OnboardingStep.TOPICS)
+        if (currentStep() == OnboardingStep.APP_PICKER) goTo(OnboardingStep.NUDGES)
     }
 
     private fun draft(): NudgePreferences = local.value.nudgeDraft ?: prefs.value
 
-    // -- (4) Topics ----------------------------------------------------------------------------------
-
-    /** Checks / unchecks one topic in the draft (nothing is stored until Continue). */
-    fun setTopicDraft(topic: Topic, enabled: Boolean) {
-        if (currentStep() != OnboardingStep.TOPICS) return
-        local.update { it.copy(nudgeDraft = draft().copy(enabledTopics = TopicSelection.toggled(draft().enabledTopics, topic, enabled))) }
-    }
-
-    /** "Serious news only" / "All topics": replaces the draft's topics with the preset (only on the user's tap). */
-    fun applyTopicPresetDraft(preset: TopicPreset) {
-        if (currentStep() != OnboardingStep.TOPICS) return
-        local.update { it.copy(nudgeDraft = draft().copy(enabledTopics = TopicSelection.normalized(preset.topics))) }
-    }
-
-    /**
-     * Stores ONLY the topic choice (local only; an empty choice is valid: scam warnings only) and moves on. The draft is
-     * kept, so the delivery step starts from the chosen topics and its own Continue never undoes them.
-     */
-    fun continueFromTopics() {
-        if (currentStep() != OnboardingStep.TOPICS) return
-        val topics = TopicSelection.normalized(draft().enabledTopics)
-        val port = nudgePreferences
-        if (port != null) {
-            val stored = port.nudgePreferences.value
-            if (stored.enabledTopics != topics) {
-                val next = stored.copy(enabledTopics = topics)
-                viewModelScope.launch { port.setNudgePreferences(next) }
-            }
-        }
-        local.update { it.copy(nudgeDraft = draft().copy(enabledTopics = topics)) }
-        goTo(OnboardingStep.NUDGES)
-    }
-
-    // -- (5) Nudge delivery --------------------------------------------------------------------------
+    // -- (4) Nudge delivery --------------------------------------------------------------------------
 
     fun setInstantNudgesDraft(enabled: Boolean) {
         local.update { it.copy(nudgeDraft = draft().copy(instantNudges = enabled)) }
-    }
-
-    fun setReadingDigestDraft(enabled: Boolean) {
-        local.update { it.copy(nudgeDraft = draft().copy(readingDigest = enabled)) }
-    }
-
-    /** Turning overlay labels ON needs their own disclosure + "Agree"; turning them off is immediate. */
-    fun setOverlayLabelsDraft(enabled: Boolean) {
-        if (enabled) {
-            local.update { it.copy(showOverlayConsent = true) }
-        } else {
-            local.update { it.copy(nudgeDraft = draft().copy(overlayLabels = false)) }
-        }
-    }
-
-    fun agreeOverlayLabels() {
-        if (!local.value.showOverlayConsent) return
-        local.update { it.copy(showOverlayConsent = false, nudgeDraft = draft().copy(overlayLabels = true)) }
-    }
-
-    fun dismissOverlayConsent() {
-        local.update { it.copy(showOverlayConsent = false) }
     }
 
     /** Stores the delivery choices (local only) and moves on. */
@@ -369,7 +306,7 @@ class OnboardingViewModel(
         goTo(OnboardingStep.NOTIFY_TEST)
     }
 
-    // -- (6) Test nudge ------------------------------------------------------------------------------
+    // -- (5) Test nudge ------------------------------------------------------------------------------
 
     /** Continue from the test-nudge step (whether or not the sample popped up; the banner help is on that screen). */
     fun continueFromNotifyTest() {
@@ -386,7 +323,7 @@ class OnboardingViewModel(
         if (currentStep() == OnboardingStep.ACCESSIBILITY) goTo(OnboardingStep.BACKGROUND)
     }
 
-    // -- (8) Background ------------------------------------------------------------------------------
+    // -- (7) Background ------------------------------------------------------------------------------
 
     /** The last setup step (unused-app pause, battery): setup is complete. */
     fun continueFromBackground() {
@@ -396,14 +333,9 @@ class OnboardingViewModel(
     /** Back inside the setup steps. Never undoes consent or grants. */
     fun back() {
         when (currentStep()) {
-            OnboardingStep.TOPICS -> {
-                local.update { it.copy(nudgeDraft = null, showOverlayConsent = false) }
-                goTo(OnboardingStep.APP_PICKER)
-            }
-            // The draft (topics already saved, delivery choices not yet) is kept for the topics step.
             OnboardingStep.NUDGES -> {
-                local.update { it.copy(showOverlayConsent = false) }
-                goTo(OnboardingStep.TOPICS)
+                local.update { it.copy(nudgeDraft = null) }
+                goTo(OnboardingStep.APP_PICKER)
             }
             OnboardingStep.NOTIFY_TEST -> goTo(OnboardingStep.NUDGES)
             OnboardingStep.ACCESSIBILITY -> goTo(OnboardingStep.NOTIFY_TEST)

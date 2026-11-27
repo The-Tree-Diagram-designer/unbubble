@@ -68,7 +68,7 @@ class AboutPagesTest {
         assertFalse("no saved state in the about pages", about.contains("rememberSaveable"))
         val settings = File(app, "src/main/java/com/cognitivefirewall/android/ui/settings/SettingsScreen.kt").readText()
         assertTrue(settings.contains("SettingsPage.ABOUT -> return AboutScreen("))
-        assertFalse("the Jev-era about text and the experimental-build note are gone from Settings › About",
+        assertFalse("no old about text and no build-status note in Settings › About",
             settings.substringAfter("Section(stringResource(R.string.settings_about_title))").substringBefore("\n        }").let { it.contains("settings_about_body") || it.contains("privacy_build_status") })
         val gradle = File(app, "build.gradle.kts").readText()
         assertTrue(gradle.contains("versionName = \"\$appVersionMajor.\$appVersionMinor.\$appVersionPatch\""))

@@ -14,5 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "CognitiveFirewall"
 include(":app")
-// Debug-only emulator testbed (synthetic feed). Never a dependency of :app, never shipped.
-include(":testbed")

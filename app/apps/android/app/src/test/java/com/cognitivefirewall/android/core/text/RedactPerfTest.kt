@@ -139,12 +139,4 @@ class RedactPerfTest {
         }
         assertEquals(emptyList<String>(), slow)
     }
-
-    @Test
-    fun processorNeverFailsOnTheAdversarialInputs() {
-        for ((name, input) in adversarial) {
-            val r = RiskCoreTextProcessor.redact(input)
-            assertEquals(name, true, r is RedactionOutcome.Redacted)
-        }
-    }
 }

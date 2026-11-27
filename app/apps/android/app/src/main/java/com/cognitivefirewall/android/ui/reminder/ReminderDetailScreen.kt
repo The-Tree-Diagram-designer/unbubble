@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -231,8 +232,9 @@ fun lookUpSearch(vm: ReminderViewModel, state: ReminderUiState, lookUp: LookUpLa
             onDismiss = vm::dismissEnginePicker,
         )
     }
+    val offerBaidu = booleanResource(R.bool.look_up_offers_baidu)
     return { terms ->
-        val engine = settings.searchEngine
+        val engine = usableEngine(settings.searchEngine, offerBaidu)
         if (engine == null) vm.askEngine(terms) else lookUp.open(engine, terms, settings.ephemeralSearch)
     }
 }
@@ -418,13 +420,14 @@ private fun PayCheckCard(item: ReminderClaimUi, showTitle: Boolean) {
 /** The engine is picked once, by a tap on its row (nothing pre-selected); Settings can change it later. */
 @Composable
 private fun EnginePickerDialog(onPick: (SearchEngine) -> Unit, onDismiss: () -> Unit) {
+    val engines = offeredEngines(booleanResource(R.bool.look_up_offers_baidu))
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.look_up_engine_picker_title)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.look_up_engine_picker_body), style = MaterialTheme.typography.bodyMedium)
-                for (engine in SearchEngine.entries) {
+                for (engine in engines) {
                     TextButton(onClick = { onPick(engine) }, modifier = FullWidth) { Text(stringResource(engineName(engine))) }
                 }
             }

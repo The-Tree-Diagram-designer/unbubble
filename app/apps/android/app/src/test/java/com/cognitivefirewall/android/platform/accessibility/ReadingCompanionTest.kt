@@ -17,7 +17,6 @@ import com.cognitivefirewall.android.core.pipeline.TextSupplier
 import com.cognitivefirewall.android.core.session.protectionGates
 import com.cognitivefirewall.android.platform.capture.IntRect
 import com.cognitivefirewall.android.platform.capture.ShotRequest
-import com.cognitivefirewall.android.platform.overlay.OverlayPlacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -182,59 +181,7 @@ class ReadingCompanionTest {
         val b = ItemKeys { "salt-b" }
         assertNotEquals(a.text(pkg, 7, nodes), b.text(pkg, 7, nodes))
         assertNotEquals(a.text(pkg, 7, nodes), a.text("com.example.other", 7, nodes))
-        assertNotEquals(a.caption("app.x", 3), a.caption("app.x", 4))
-        assertTrue(a.caption("app.x", 3).startsWith("cs_"))
         assertTrue(Regex("[A-Za-z0-9_-]{8,64}").matches(a.text(pkg, 7, nodes)))
-    }
-
-    @Test
-    fun overlayChipsSitNextToTheContentAndNeverCoverInputFields() {
-        val window = IntRect(0, 0, 1080, 2400)
-        val content = IntRect(40, 400, 1040, 1000)
-        assertEquals(IntRect(40, 392 - 60, 440, 392), OverlayPlacement.place(ItemAnchor(pkg, 7, content, window, emptyList()), 400, 60))
-        // Above is covered by an input field: below.
-        val field = IntRect(0, 300, 1080, 395)
-        assertEquals(IntRect(40, 1008, 440, 1068), OverlayPlacement.place(ItemAnchor(pkg, 7, content, window, listOf(field)), 400, 60))
-        // Content at the very top: inside its top edge, unless that is an input field too.
-        val top = IntRect(0, 0, 1080, 2390)
-        assertEquals(IntRect(0, 8, 400, 68), OverlayPlacement.place(ItemAnchor(pkg, 7, top, window, emptyList()), 400, 60))
-        assertNull(OverlayPlacement.place(ItemAnchor(pkg, 7, top, window, listOf(IntRect(0, 0, 1080, 2400))), 400, 60))
-        assertNull(OverlayPlacement.place(ItemAnchor(pkg, 7, content, window, emptyList()), 0, 60))
-    }
-
-    @Test
-    fun anOverlayChipLabelsOnlyTheItemThatIsOnScreenNow() {
-        // The result arrives after the network call; by then the user may have scrolled (new key),
-        // opened the keyboard or left the app (no current item). The stored anchor is only valid for the current item.
-        assertTrue(OverlayPlacement.labelsCurrentItem("ti_a", "ti_a"))
-        assertFalse("scrolled to another item", OverlayPlacement.labelsCurrentItem("ti_a", "ti_b"))
-        assertFalse("nothing scannable now (keyboard, other app, pause)", OverlayPlacement.labelsCurrentItem("ti_a", null))
-
-        // The companion's current key goes null as soon as the foreground stops being `scan` (e.g. the IME opened).
-        val companion = companion()
-        assertEquals(ReadingStep.OCR_ITEM, companion.onSample(sample()))
-        val key = companion.currentItemKey!!
-        assertTrue(OverlayPlacement.labelsCurrentItem(key, companion.currentItemKey))
-        windows = windows + WindowSample(WindowType.INPUT_METHOD, false, false, false, null, systemBar = false, windowId = 9, bounds = IntRect(0, 1600, 1080, 2400))
-        mono += 1000
-        assertEquals(ReadingStep.NOT_SCAN, companion.onSample(sample()))
-        assertFalse(OverlayPlacement.labelsCurrentItem(key, companion.currentItemKey))
-
-        // The Android chip applies this check on the main thread right before adding its window.
-        val root = sequenceOf(java.io.File("src/main/java"), java.io.File("app/src/main/java"), java.io.File("apps/android/app/src/main/java")).first { it.isDirectory }
-        val chip = java.io.File(root, "com/cognitivefirewall/android/platform/overlay/AccessibilityOverlayChip.kt").readText()
-        val show = chip.substringAfter("private fun showNow(").substringBefore("wm.addView(")
-        assertTrue(show.contains("OverlayPlacement.labelsCurrentItem(event.anchorItemKey, currentItem())"))
-    }
-
-    @Test
-    fun ourOwnOverlayChipDoesNotBlockTheAppItLabels() {
-        val chip = IntRect(40, 332, 440, 392)
-        val own = WindowSample(WindowType.ACCESSIBILITY_OVERLAY, false, false, false, null, systemBar = false, windowId = 11, bounds = chip)
-        val foreign = own.copy(windowId = 12, bounds = IntRect(0, 0, 100, 100))
-        val all = windows + own + foreign
-        assertEquals(windows + foreign, OwnOverlayFilter.exclude(all, chip))
-        assertEquals(all, OwnOverlayFilter.exclude(all, null))
     }
 
     // ------------------------------------------------ OCR scope and stale reads

@@ -35,8 +35,6 @@ import androidx.compose.ui.unit.sp
 /** Swiss red, the main (filled) button in light and dark mode; its text is always pure white (4.88:1). */
 val SwissRed = Color(0xFFE30613)
 
-/** Alias of [SwissRed]: the main button colour. */
-val PrimaryButtonRed = SwissRed
 
 /**
  * Notification accent colour (setColor: small icon and app name): Swiss red.

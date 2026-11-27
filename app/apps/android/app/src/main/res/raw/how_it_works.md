@@ -115,7 +115,7 @@ Both are preliminary results, not a fact-check.
 
 - Everything happens on your phone. The app has no internet permission, and we have no server and no accounts, so we receive nothing.
 - You choose which apps it reads; apps you leave unchecked aren't read. Banking, payment, crypto, password manager and authenticator apps, and system settings, are never read. Messaging, text and email apps are read only if you confirm each one. It never reads what you type or password fields.
-- For images or videos with little text, it may take a screenshot of that app's window, read the text on your phone, and throw the image away right after. Screenshots are never saved.
+- For images or videos with little text, it may take a screenshot of that app's window. With "Read video text" on (experimental, off by default), it screenshots the video area while a video plays and reads the subtitles and on-screen text. The text is read on your phone and the screenshot is thrown away right after; screenshots are never saved. It stops when the video is paused, you leave the video, or the screen locks. Audio is not used.
 - Removing sensitive details is best effort. It can't be guaranteed.
 - The sentence that got a nudge is saved in your nudge history, with the app, time and reason. It stays on this phone only: it's not uploaded and not backed up. You can delete one item or everything, and uninstalling the app deletes it all.
 - Nudge notifications show the sentence itself. On the lock screen they only show how many nudges you have. Your phone's notification history, apps that can read notifications, or a watch may also see the sentence.

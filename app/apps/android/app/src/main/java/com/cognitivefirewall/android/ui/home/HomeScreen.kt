@@ -65,7 +65,6 @@ import com.cognitivefirewall.android.ui.text.analysisLabel
 import com.cognitivefirewall.android.ui.text.modeLabel
 import com.cognitivefirewall.android.ui.text.recordingLabel
 import com.cognitivefirewall.android.ui.text.startBlockerLabel
-import com.cognitivefirewall.android.ui.topics.topicNames
 
 /** Click handlers the Activity provides. Start/Continue run inside the Activity's user-tap guard. */
 class HomeActions(
@@ -81,8 +80,6 @@ class HomeActions(
     val onOpenAnalyze: () -> Unit,
     val onOpenDigest: () -> Unit = {},
     val onChooseApps: () -> Unit = {},
-    /** Opens the topic editor page. */
-    val onChooseTopics: () -> Unit = {},
     /** Re-consent: opens the current Global Protection disclosure (Settings) when the accepted one is outdated. */
     val onReviewDisclosure: () -> Unit = {},
 )
@@ -163,7 +160,6 @@ private fun StatusCard(state: HomeUiState, actions: HomeActions) {
                 return@Column
             }
             AppsLine(state, actions)
-            TopicsLine(state, actions)
             Controls(state, actions)
             Details(state)
         }
@@ -213,22 +209,6 @@ private fun AppsLine(state: HomeUiState, actions: HomeActions) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         TextButton(onClick = actions.onChooseApps, modifier = Modifier.heightIn(min = MinTouch)) { Text(stringResource(R.string.action_choose_apps)) }
-    }
-}
-
-/** Which topics are checked (scam warnings always are), with the way to change it. */
-@Composable
-private fun TopicsLine(state: HomeUiState, actions: HomeActions) {
-    val t = state.topics
-    val text = when {
-        t.all -> stringResource(R.string.home_topics_all)
-        t.none -> stringResource(R.string.home_topics_none)
-        t.enabledCount > t.named.size -> stringResource(R.string.home_topics_some_more, topicNames(t), t.enabledCount - t.named.size)
-        else -> stringResource(R.string.home_topics_list, topicNames(t))
-    }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        TextButton(onClick = actions.onChooseTopics, modifier = Modifier.heightIn(min = MinTouch)) { Text(stringResource(R.string.action_choose_topics)) }
     }
 }
 
@@ -297,11 +277,7 @@ private fun NudgesCard(state: HomeUiState, actions: HomeActions, onOpenReminder:
             SecondaryButton(onClick = onOpenHistory, modifier = FullWidth) { Text(stringResource(R.string.history_record_title)) }
         }
         NoteText(stringResource(R.string.home_recent_note))
-        if (state.digestOn) {
-            SecondaryButton(onClick = actions.onOpenDigest, modifier = FullWidth) { Text(stringResource(R.string.action_open_digest)) }
-        } else {
-            NoteText(stringResource(R.string.home_digest_off))
-        }
+        SecondaryButton(onClick = actions.onOpenDigest, modifier = FullWidth) { Text(stringResource(R.string.action_open_digest)) }
         TextButton(onClick = actions.onOpenAnalyze, modifier = Modifier.heightIn(min = MinTouch)) { Text(stringResource(R.string.manual_title)) }
     }
 }

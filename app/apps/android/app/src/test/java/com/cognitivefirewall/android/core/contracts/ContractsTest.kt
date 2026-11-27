@@ -110,7 +110,7 @@ class ContractsTest {
             """{"source":"manual_paste","contentId":"c0ffee00c0ffee00c0ffee00","text":"Send 0.5 BTC now to double your money in 24 hours.",""" +
                 """"language":"en","contentCoverage":"user_supplied","observedAt":"2026-10-15T10:00:00.000Z",""" +
                 """"extraction":{"extractedAt":"2026-10-15T10:00:00.100Z","method":"paste","qualitySignal":0.9},""" +
-                """"consentProof":{"kind":"manual_share","policyVersion":"consent-2026-11-21.v6"},"redactionCount":0}""",
+                """"consentProof":{"kind":"manual_share","policyVersion":"consent-2026-11-26.v7"},"redactionCount":0}""",
             json.encodeToString(ContentEnvelope.serializer(), manualEnv),
         )
         val roundTrip = ContractJson.decodeValidated(ContentEnvelope.serializer(), json.encodeToString(ContentEnvelope.serializer(), base)) { it.validate() }
@@ -131,12 +131,7 @@ class ContractsTest {
     }
 
     @Test
-    fun apiHeadersMatchTheProxy() {
-        assertEquals("authorization", ApiHeaders.AUTHORIZATION)
-        assertEquals("x-cf-install-id", ApiHeaders.INSTALL_ID)
-        assertEquals("x-cf-nonce", ApiHeaders.NONCE)
-        assertEquals("x-cf-timestamp", ApiHeaders.TIMESTAMP)
-        assertEquals(300_000L, REPLAY_WINDOW_MS)
+    fun installIdsAreValidated() {
         assertTrue(isValidInstallId("fake-install-0001"))
         assertFalse(isValidInstallId("short"))
     }
@@ -218,20 +213,13 @@ class ContractsTest {
     }
 
     @Test
-    fun analyzeAndHealthResponsesDecodeFromProxyShapedJson() {
+    fun analyzeResponsesDecodeFromTheSharedJsonShape() {
         val response = """{"requestId":"r-1","clientRequestId":"req-00001","contentId":"c0ffee00c0ffee00c0ffee00","captureSessionId":null,""" +
             """"risk":${json.encodeToString(PreliminaryRisk.serializer(), okRisk)},""" +
             """"usage":{"inputTokens":120,"outputTokens":0,"estimatedCostUsd":0.00000504,"priceSource":"config"},"contractVersion":"2.4.0"}"""
         val decoded = ContractJson.decodeValidated(AnalyzeResponse.serializer(), response) { it.validate() }
         assertEquals(5.04e-6, decoded.usage.estimatedCostUsd!!, 0.0)
         assertTrue(json.encodeToString(AnalyzeResponse.serializer(), decoded).contains(""""estimatedCostUsd":0.00000504"""))
-        val health = json.decodeFromString(
-            HealthResponse.serializer(),
-            """{"status":"ok","provider":"mock","modelId":"mock-1","rubricVersion":"r1","contractVersion":"2.4.0","providerConfigured":false}""",
-        )
-        assertEquals(HealthProvider.MOCK, health.provider)
-        val err = json.decodeFromString(ApiError.serializer(), """{"error":{"code":"replay_detected","message":"nonce reused"}}""")
-        assertEquals(ApiErrorCode.REPLAY_DETECTED, err.error.code)
     }
 
     @Test

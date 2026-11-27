@@ -8,14 +8,6 @@ import com.cognitivefirewall.android.app.CaptureMethod
 import com.cognitivefirewall.android.app.ProtectionUiState
 import com.cognitivefirewall.android.core.contracts.AppGrantSource
 import com.cognitivefirewall.android.core.contracts.AppGrantStatus
-import com.cognitivefirewall.android.core.contracts.DEFAULT_NUDGE_PREFERENCES
-import com.cognitivefirewall.android.core.contracts.DigestSummary
-import com.cognitivefirewall.android.core.contracts.NudgePreferences
-import com.cognitivefirewall.android.core.contracts.Topic
-import com.cognitivefirewall.android.data.NudgeDeliveryCodec
-import com.cognitivefirewall.android.data.NudgeDeliveryPort
-import com.cognitivefirewall.android.data.NudgePreferencesPort
-import com.cognitivefirewall.android.ui.model.DigestPort
 import com.cognitivefirewall.android.core.contracts.GlobalCaptureCapability
 import com.cognitivefirewall.android.core.contracts.IsoTime
 import com.cognitivefirewall.android.core.contracts.PrivacyMode
@@ -35,13 +27,10 @@ import com.cognitivefirewall.android.core.gating.resolveGrantStatus
 import com.cognitivefirewall.android.core.session.hasCurrentDisclosure
 import com.cognitivefirewall.android.core.session.isLiveState
 import com.cognitivefirewall.android.data.GrantStore
-import com.cognitivefirewall.android.data.HistoryRow
 import com.cognitivefirewall.android.data.HistoryStore
 import com.cognitivefirewall.android.ui.model.ProtectionPort
 import com.cognitivefirewall.android.ui.model.WakeAppsPort
 import com.cognitivefirewall.android.ui.onboarding.OnboardingViewModel
-import com.cognitivefirewall.android.ui.topics.TopicPreset
-import com.cognitivefirewall.android.ui.topics.TopicSelection
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -76,20 +65,12 @@ sealed interface SettingsDialog {
      */
     data class ConfirmAllAppsScope(val sessionLive: Boolean) : SettingsDialog
 
-    /** The live-caption experiment has its own disclosure + "Agree" before it is turned on. */
-    data object ConfirmLiveCaptions : SettingsDialog
-
     data object ConfirmVideoSubtitles : SettingsDialog
 
     /** Allowing a sensitive app always needs this extra confirmation. */
     data class ConfirmSensitiveAllow(val appId: String) : SettingsDialog
 
     data object ConfirmDeleteHistory : SettingsDialog
-
-    /** Overlay labels are experimental and need their own disclosure + "Agree". */
-    data object ConfirmOverlayLabels : SettingsDialog
-
-    data object ConfirmDeleteDigest : SettingsDialog
 
     /** Privacy › Delete all local data: history rows and the reading digest (settings and consent stay). */
     data object ConfirmDeleteAllData : SettingsDialog
@@ -102,7 +83,6 @@ enum class SettingsMessage {
 
     /** Screen recording mode is offered only while the accessibility service is off (reboot risk). */
     RECORDING_NEEDS_SERVICE_OFF,
-    DIGEST_DELETED,
     ALL_DATA_DELETED,
 
     /** Choosing Selective Apps switched the capture method back to the reading companion. */
@@ -119,15 +99,6 @@ enum class SettingsMessage {
     GLOBAL_NOT_ACCEPTED,
 }
 
-/** Minimal on-device usage numbers. Counters only; never uploaded, reset on app restart. */
-data class UsageStatsUi(
-    val historyRows: Int,
-    val manualRequested: Long,
-    val automaticObservations: Long,
-    val automaticScansSent: Long,
-    val engineAvailable: Boolean,
-)
-
 data class SettingsUiState(
     val booted: Boolean,
     val mode: PrivacyMode,
@@ -137,51 +108,31 @@ data class SettingsUiState(
     val sessionLive: Boolean,
     val autoScan: Boolean,
     val automaticAlerts: Boolean,
-    /** Persisted threshold (what alerts use). */
-    val alertThreshold: Int,
-    /** Slider position while dragging; committed only on release. */
-    val thresholdDraft: Int?,
     val grants: List<GrantRowUi>,
     val grantsLoaded: Boolean,
     val wakeApps: List<String>,
     val captureFeatures: CaptureFeatures,
-    /** Build.VERSION.SDK_INT (window screenshots need 30+, live captions 33+). */
+    /** Build.VERSION.SDK_INT (window screenshots need 30+). */
     val sdkInt: Int,
-    val usage: UsageStatsUi,
     val dialog: SettingsDialog?,
     val showGlobalDisclosure: Boolean,
     val message: SettingsMessage?,
-    /** Delivery choices (instant nudges, reading digest, overlay labels, nudge threshold). */
-    val nudgePreferences: NudgePreferences = DEFAULT_NUDGE_PREFERENCES,
-    /** Instant nudges pop up (heads-up, no sound or vibration); off = quiet delivery. Device only. */
-    val popUpNudges: Boolean = NudgeDeliveryCodec.DEFAULT_POP_UP_NUDGES,
-    val nudgeThresholdDraft: Int? = null,
     /** Always-on reading companion. */
     val alwaysOn: Boolean = false,
-    /** Local reading digest of the last 7 days (null when off or not available yet). Counts only. */
-    val digestSummary: DigestSummary? = null,
 ) {
     /** Apps the gate reads now (effective ALLOWED) among the stored decisions. */
     val allowedAppCount: Int get() = grants.count { it.scanned }
-
-    val displayedThreshold: Int get() = thresholdDraft ?: alertThreshold
-    val displayedNudgeThreshold: Int get() = nudgeThresholdDraft ?: nudgePreferences.nudgeThreshold
 }
 
 private data class Local(
-    val thresholdDraft: Int? = null,
     val dialog: SettingsDialog? = null,
     val showGlobalDisclosure: Boolean = false,
     val message: SettingsMessage? = null,
-    val counters: Map<String, Long> = emptyMap(),
-    val nudgeThresholdDraft: Int? = null,
-    val digestSummary: DigestSummary? = null,
 )
 
 /**
  * Settings. Mode switches always confirm (A→B: "switching stops the session") or go through the
- * affirmative disclosure (B→A). Threshold changes dispatch ALERT_THRESHOLD_SET only, once, on
- * release: they never re-run any analysis. Allowing a sensitive app needs a dialog.
+ * affirmative disclosure (B→A). Allowing a sensitive app needs a dialog.
  */
 class SettingsViewModel(
     private val protection: ProtectionPort,
@@ -190,19 +141,11 @@ class SettingsViewModel(
     private val history: HistoryStore,
     private val captureFeatures: CaptureFeaturesPort,
     private val selectiveConfig: () -> SelectiveAppsConfig,
-    private val pipelineCounters: () -> Map<String, Long>,
-    private val engineAvailable: () -> Boolean,
     private val sdkInt: () -> Int,
     private val nowMs: () -> Long,
     scope: CoroutineScope,
-    /** Nudge delivery choices (ProtectionSettingsStore); null = defaults, read-only. */
-    private val nudgePreferences: NudgePreferencesPort? = null,
-    /** The local reading digest (summary + delete); null = not available. */
-    private val digest: DigestPort? = null,
     /** Our (Unbubble) accessibility service is enabled or connected (recording mode is then not offered). */
     private val accessibilityOn: () -> Boolean = { false },
-    /** "Pop-up nudges" (ProtectionSettingsStore); null = the default, read-only. */
-    private val nudgeDelivery: NudgeDeliveryPort? = null,
     /**
      * Removes the posted nudges and scam alerts (ProtectionNotifications.cancelReadingNotifications), so
      * no copy of a deleted excerpt stays in the shade or on the lock screen after a delete.
@@ -215,37 +158,25 @@ class SettingsViewModel(
      * notifications, the reminder record, the reading flow's memory, video results, history rows and excerpts, the digest).
      */
     private val deleteAllLocalData: () -> Unit = {},
-    /** Entries in the reminder record, counted with the history rows on Settings › Usage. */
-    private val reminderRecordCount: () -> Int = { 0 },
 ) : ViewModel(scope) {
-    private val prefsFlow: StateFlow<NudgePreferences> = nudgePreferences?.nudgePreferences ?: MutableStateFlow(DEFAULT_NUDGE_PREFERENCES)
-    private val popUpFlow: StateFlow<Boolean> = nudgeDelivery?.popUpNudges ?: MutableStateFlow(NudgeDeliveryCodec.DEFAULT_POP_UP_NUDGES)
-
     private val local = MutableStateFlow(Local())
 
-    private data class Stores(val grants: GrantMap, val loaded: Boolean, val wake: Set<String>, val history: List<HistoryRow>, val features: CaptureFeatures)
+    private data class Stores(val grants: GrantMap, val loaded: Boolean, val wake: Set<String>, val features: CaptureFeatures)
 
-    private val stores = combine(grantStore.grants, grantStore.loaded, wakeAppsPort.wakeApps, history.rows, captureFeatures.features, ::Stores)
+    private val stores = combine(grantStore.grants, grantStore.loaded, wakeAppsPort.wakeApps, captureFeatures.features, ::Stores)
 
-    val state: StateFlow<SettingsUiState> = combine(protection.state, stores, local, prefsFlow, popUpFlow, ::compose)
+    val state: StateFlow<SettingsUiState> = combine(protection.state, stores, local, ::compose)
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
             compose(
                 protection.state.value,
-                Stores(grantStore.grants.value, grantStore.loaded.value, wakeAppsPort.wakeApps.value, history.rows.value, captureFeatures.features.value),
+                Stores(grantStore.grants.value, grantStore.loaded.value, wakeAppsPort.wakeApps.value, captureFeatures.features.value),
                 local.value,
-                prefsFlow.value,
-                popUpFlow.value,
             ),
         )
 
-    init {
-        refreshUsage()
-        refreshDigest()
-    }
-
-    private fun compose(ui: ProtectionUiState, st: Stores, l: Local, prefs: NudgePreferences, popUp: Boolean): SettingsUiState {
+    private fun compose(ui: ProtectionUiState, st: Stores, l: Local): SettingsUiState {
         val s = ui.snapshot
         val config = selectiveConfig()
         val now = nowMs()
@@ -266,28 +197,15 @@ class SettingsViewModel(
             sessionLive = isLiveState(s.session.state),
             autoScan = s.settings.autoScan,
             automaticAlerts = s.settings.automaticAlerts,
-            alertThreshold = s.settings.alertThreshold,
-            thresholdDraft = l.thresholdDraft,
             grants = rows,
             grantsLoaded = st.loaded,
             wakeApps = st.wake.sorted(),
             captureFeatures = st.features,
             sdkInt = sdkInt(),
-            usage = UsageStatsUi(
-                historyRows = st.history.size + reminderRecordCount(),
-                manualRequested = l.counters["manual_requested"] ?: 0L,
-                automaticObservations = l.counters["observations"] ?: 0L,
-                automaticScansSent = l.counters["quick_scan_sent"] ?: 0L,
-                engineAvailable = engineAvailable(),
-            ),
             dialog = l.dialog,
             showGlobalDisclosure = l.showGlobalDisclosure,
             message = l.message,
-            nudgePreferences = prefs,
-            popUpNudges = popUp,
-            nudgeThresholdDraft = l.nudgeThresholdDraft,
             alwaysOn = s.settings.alwaysOn,
-            digestSummary = l.digestSummary.takeIf { prefs.readingDigest },
         )
     }
 
@@ -402,7 +320,7 @@ class SettingsViewModel(
         }
     }
 
-    // -- Capture method, window screenshots, live captions ------------------------------------------
+    // -- Capture method, window screenshots, video text --------------------------------------------
 
     /** Applies at the next Start (a live session keeps its own authorization). Recording needs All apps. */
     fun setCaptureMethod(method: CaptureMethod) {
@@ -420,17 +338,6 @@ class SettingsViewModel(
         viewModelScope.launch { captureFeatures.set(f.copy(windowScreenshots = enabled)) }
     }
 
-    /** Turning the experiment ON needs its own disclosure + "Agree"; turning it off is immediate. */
-    fun setLiveCaptions(enabled: Boolean) {
-        val f = captureFeatures.features.value
-        if (f.liveCaptions == enabled) return
-        if (enabled) {
-            local.update { it.copy(dialog = SettingsDialog.ConfirmLiveCaptions) }
-        } else {
-            viewModelScope.launch { captureFeatures.set(f.copy(liveCaptions = false)) }
-        }
-    }
-
     fun setVideoSubtitles(enabled: Boolean) {
         if (enabled) local.update { it.copy(dialog = SettingsDialog.ConfirmVideoSubtitles) }
         else viewModelScope.launch { captureFeatures.set(captureFeatures.features.value.copy(videoSubtitles = false)) }
@@ -443,136 +350,11 @@ class SettingsViewModel(
             videoSubtitles = true, videoConsentVersion = com.cognitivefirewall.android.app.VIDEO_SUBTITLE_CONSENT_VERSION)) }
     }
 
-    fun agreeLiveCaptions() {
-        if (local.value.dialog != SettingsDialog.ConfirmLiveCaptions) return
-        local.update { it.copy(dialog = null) }
-        val f = captureFeatures.features.value
-        viewModelScope.launch { captureFeatures.set(f.copy(liveCaptions = true)) }
-    }
-
-    // -- Nudges, reading digest, overlay labels, always-on -------------------------------------------
-
-    /**
-     * The value most recently requested until the store has it: rapid changes to ANY nudge choice (topic checkboxes,
-     * switches, the threshold) build on each other, so one switch right after a topic tap cannot undo that tap.
-     */
-    private var requestedPrefs: NudgePreferences? = null
-
-    private fun latestPrefs(): NudgePreferences = requestedPrefs ?: prefsFlow.value
-
-    private fun setPrefs(next: NudgePreferences) {
-        val port = nudgePreferences ?: return
-        requestedPrefs = next
-        viewModelScope.launch {
-            try {
-                port.setNudgePreferences(next)
-            } finally {
-                if (requestedPrefs === next) requestedPrefs = null
-            }
-        }
-    }
-
-    fun setInstantNudges(enabled: Boolean) {
-        val p = latestPrefs()
-        if (p.instantNudges != enabled) setPrefs(p.copy(instantNudges = enabled))
-    }
-
-    /** Pop-up (default) or quiet delivery of instant nudges; saved at once, read at the next nudge. */
-    fun setPopUpNudges(enabled: Boolean) {
-        val port = nudgeDelivery ?: return
-        if (popUpFlow.value == enabled) return
-        viewModelScope.launch { port.setPopUpNudges(enabled) }
-    }
-
-    /** Turning the digest off also deletes it. */
-    fun setReadingDigest(enabled: Boolean) {
-        val p = latestPrefs()
-        if (p.readingDigest == enabled) return
-        setPrefs(p.copy(readingDigest = enabled))
-        if (!enabled) {
-            safeRun { digest?.deleteAll() }
-            local.update { it.copy(digestSummary = null) }
-        }
-    }
-
-    /** Turning overlay labels ON needs their own disclosure + "Agree"; turning them off is immediate. */
-    fun setOverlayLabels(enabled: Boolean) {
-        val p = latestPrefs()
-        if (p.overlayLabels == enabled) return
-        if (enabled) local.update { it.copy(dialog = SettingsDialog.ConfirmOverlayLabels) } else setPrefs(p.copy(overlayLabels = false))
-    }
-
-    fun agreeOverlayLabels() {
-        if (local.value.dialog != SettingsDialog.ConfirmOverlayLabels) return
-        local.update { it.copy(dialog = null) }
-        setPrefs(latestPrefs().copy(overlayLabels = true))
-    }
-
-    // -- Topics and the opinion-label switch (local only, never uploaded) ----------------------------
-
-    /** Like [setPrefs], then re-reads the digest summary under the new topic choice. */
-    private fun setTopicPrefs(next: NudgePreferences) {
-        if (nudgePreferences == null) return
-        setPrefs(next)
-        refreshDigest()
-    }
-
-    /** One topic checkbox; saved at once. Unchecking every topic is allowed (scam warnings only). */
-    fun setTopicEnabled(topic: Topic, enabled: Boolean) {
-        val p = latestPrefs()
-        val next = TopicSelection.toggled(p.enabledTopics, topic, enabled)
-        if (next != p.enabledTopics) setTopicPrefs(p.copy(enabledTopics = next))
-    }
-
-    /** "Serious news only" / "All topics" (only on the user's tap). */
-    fun applyTopicPreset(preset: TopicPreset) {
-        val p = latestPrefs()
-        val next = TopicSelection.normalized(preset.topics)
-        if (next != p.enabledTopics) setTopicPrefs(p.copy(enabledTopics = next))
-    }
-
-    /** Opinion / satire / quotation chips on the overlay surface (no consent needed: it only removes labels). */
-    fun setOpinionLabels(enabled: Boolean) {
-        val p = latestPrefs()
-        if (p.opinionLabels != enabled) setTopicPrefs(p.copy(opinionLabels = enabled))
-    }
-
-    fun onNudgeThresholdDrag(value: Float) {
-        local.update { it.copy(nudgeThresholdDraft = value.toInt().coerceIn(0, 100)) }
-    }
-
-    /** On release only; never re-runs any analysis. */
-    fun onNudgeThresholdCommit() {
-        val draft = local.value.nudgeThresholdDraft ?: return
-        local.update { it.copy(nudgeThresholdDraft = null) }
-        val p = latestPrefs()
-        if (draft != p.nudgeThreshold) setPrefs(p.copy(nudgeThreshold = draft))
-    }
+    // -- Always-on ------------------------------------------------------------------------------------
 
     /** ALWAYS_ON_SET (the reducer refuses it outside Global A); never starts or ends a session by itself. */
     fun setAlwaysOn(enabled: Boolean) {
         if (snapshot.settings.alwaysOn != enabled) protection.dispatch(ProtectionEvent.AlwaysOnSet(enabled))
-    }
-
-    fun requestDeleteDigest() {
-        local.update { it.copy(dialog = SettingsDialog.ConfirmDeleteDigest) }
-    }
-
-    fun confirmDeleteDigest() {
-        if (local.value.dialog != SettingsDialog.ConfirmDeleteDigest) return
-        safeRun { digest?.deleteAll() }
-        local.update { it.copy(dialog = null, digestSummary = null, message = SettingsMessage.DIGEST_DELETED) }
-    }
-
-    /** Last 7 days of the local digest (counts only). */
-    fun refreshDigest() {
-        val now = nowMs()
-        val summary = try {
-            digest?.summaryFor(IsoTime.formatMillis(now - 7 * DAY_MS), IsoTime.formatMillis(now + 1), latestPrefs())
-        } catch (_: RuntimeException) {
-            null
-        }
-        local.update { it.copy(digestSummary = summary) }
     }
 
     private inline fun safe(block: () -> Boolean): Boolean = try {
@@ -588,7 +370,7 @@ class SettingsViewModel(
         }
     }
 
-    // -- Auto Scan / Automatic Alerts / threshold --------------------------------------------------
+    // -- Auto Scan / Automatic Alerts --------------------------------------------------------------
 
     fun setAutoScan(enabled: Boolean) {
         protection.dispatch(ProtectionEvent.AutoScanSet(enabled))
@@ -596,19 +378,6 @@ class SettingsViewModel(
 
     fun setAutomaticAlerts(enabled: Boolean) {
         protection.dispatch(ProtectionEvent.AutomaticAlertsSet(enabled))
-    }
-
-    /** While dragging: local only. Nothing is dispatched, nothing is analyzed. */
-    fun onThresholdDrag(value: Float) {
-        val v = value.toInt().coerceIn(0, 100)
-        local.update { it.copy(thresholdDraft = v) }
-    }
-
-    /** On release: ALERT_THRESHOLD_SET once (if changed). It never re-runs any analysis. */
-    fun onThresholdCommit() {
-        val draft = local.value.thresholdDraft ?: return
-        local.update { it.copy(thresholdDraft = null) }
-        if (draft != snapshot.settings.alertThreshold) protection.dispatch(ProtectionEvent.AlertThresholdSet(draft))
     }
 
     // -- Selective Apps grants ---------------------------------------------------------------------
@@ -685,9 +454,9 @@ class SettingsViewModel(
         if (local.value.dialog !is SettingsDialog.ConfirmRevokeConsent) return
         local.update { it.copy(dialog = null) }
         protection.dispatch(ProtectionEvent.DisclosureRevoked)
-        // The experiment was agreed to separately; revoking Global A consent turns it off too.
+        // Video text was agreed to separately; revoking Global A consent turns it off too.
         val f = captureFeatures.features.value
-        viewModelScope.launch { captureFeatures.set(f.copy(liveCaptions = false, videoSubtitles = false, videoConsentVersion = 0)) }
+        viewModelScope.launch { captureFeatures.set(f.copy(videoSubtitles = false, videoConsentVersion = 0)) }
     }
 
     fun requestDeleteAllData() {
@@ -698,7 +467,7 @@ class SettingsViewModel(
     fun confirmDeleteAllData() {
         if (local.value.dialog != SettingsDialog.ConfirmDeleteAllData) return
         safeRun { deleteAllLocalData() }
-        local.update { it.copy(dialog = null, digestSummary = null, message = SettingsMessage.ALL_DATA_DELETED) }
+        local.update { it.copy(dialog = null, message = SettingsMessage.ALL_DATA_DELETED) }
     }
 
     fun requestDeleteHistory() {
@@ -713,16 +482,4 @@ class SettingsViewModel(
         local.update { it.copy(dialog = null, message = SettingsMessage.HISTORY_DELETED) }
     }
 
-    fun refreshUsage() {
-        val counters = try {
-            pipelineCounters()
-        } catch (_: RuntimeException) {
-            emptyMap()
-        }
-        local.update { it.copy(counters = counters) }
-    }
-
-    companion object {
-        private const val DAY_MS = 24 * 60 * 60 * 1000L
-    }
 }

@@ -13,7 +13,7 @@ import org.junit.Test
 /**
  * Bug fix: a process Android starts for the accessibility service (or a receiver, an
  * alarm, the tile, the foreground service) has the phone's language until an Activity runs; the notifications, the
- * overlay chip, the tile label and the coordinator's locale must still follow the stored per-app language.
+ * tile label and the coordinator's locale must still follow the stored per-app language.
  */
 class AppLanguageTest {
     private val policy = AppLanguagePolicy
@@ -45,9 +45,8 @@ class AppLanguageTest {
     }
 
     /**
-     * Review fix 2: the overlay chip's app name is resolved in the scan coordinator's locale ([resourcesIn]), the language
-     * of its label. Each UiLocale maps to the resource language that holds its copy, and back to itself (the round trip
-     * the screens and the notifications use, uiLocaleOf).
+     * Each UiLocale maps to the resource language that holds its copy, and back to itself (the round trip the screens and
+     * the notifications use, uiLocaleOf).
      */
     @Test
     fun eachTextLocaleHasItsResourceLanguage() {
@@ -98,7 +97,7 @@ class AppLanguageTest {
         assertFalse(policy.reuse(first, policy.overrideTags(emptyList(), listOf("en-US"), listOf("en-US")), sameBaseConfig = true))
     }
 
-    /** The Android side: every notification text, the overlay chip, the tile label and the coordinator's locale use it. */
+    /** The Android side: every notification text, the tile label and the coordinator's locale use it. */
     @Test
     fun theNonActivityTextsUseTheAppLanguage() {
         val helper = source("platform/locale/AppLanguage.kt")
@@ -182,14 +181,6 @@ class AppLanguageTest {
         assertTrue(graph.contains("private var selectiveConfig: SelectiveAppsConfig = runtimeSelectiveConfig(readingNeverScan())"))
         assertTrue(graph.contains("selectiveConfig = runtimeSelectiveConfig(runtimeNeverScan() + readingNeverScan())"))
         assertEquals(1, Regex("""DEFAULT_SELECTIVE_APPS_CONFIG\.withRuntimeSurfaces\(""").findAll(graph).count())
-        // The overlay chip: its app name in the coordinator's language, the language of its label, never
-        // the live process or per-app language (one language per chip, also after a service reconnect in the same process).
-        val chip = source("platform/overlay/AccessibilityOverlayChip.kt")
-        assertTrue(chip.contains("private val appName: String = resourcesIn(service.applicationContext, textLocale).getString(R.string.app_name)"))
-        assertTrue(chip.contains("text = listOf(appName, event.label.text).joinToString(\" · \")"))
-        for (live in listOf("AppLanguageContext", "service.getString(", "texts.", "resources.getString(")) assertFalse("chip uses $live", chip.contains(live))
-        assertTrue(source("platform/accessibility/CfAccessibilityService.kt").contains("textLocale = graph.textLocale,"))
-        assertTrue(helper.contains("fun resourcesIn(base: Context, locale: UiLocale): Resources = localizedResources(base, listOf(languageTagOf(locale)))"))
         val tile = source("platform/tile/RecordingTileService.kt")
         assertTrue(tile.contains("label = AppLanguageContext(applicationContext).getString(R.string.tile_recording_label)"))
     }

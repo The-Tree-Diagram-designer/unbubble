@@ -203,9 +203,6 @@ data class NudgeOutcome(val reason: NudgeDecisionReason, val delivered: Boolean)
 
 data class OverlayOutcome(val reason: OverlayDecisionReason, val shown: Boolean)
 
-/** Manual sources available on Android (TS MANUAL_SOURCES ∩ Android). */
-val ANDROID_MANUAL_SOURCES: Set<ContentSource> = setOf(ContentSource.MANUAL_PASTE, ContentSource.ANDROID_SHARE)
-
 /** TS MANUAL_SOURCES (every platform). */
 val MANUAL_SOURCES: Set<ContentSource> = setOf(ContentSource.MANUAL_PASTE, ContentSource.IOS_SHARE, ContentSource.ANDROID_SHARE, ContentSource.IOS_MANUAL_OCR)
 

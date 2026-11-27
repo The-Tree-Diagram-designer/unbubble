@@ -29,17 +29,17 @@ check(appVersionMajor in 0..2099 && appVersionMinor in 0..99 && appVersionPatch 
 
 /*
  * Edition: one code base, two APKs, chosen per Gradle run with -Papp.edition=:
- *  - full (default): layer 1 + layer 2 (the two-layer runtime and its low-memory rule);
- *  - lite: layer 1 only, on every phone. Layer 2 is not in the APK: the lite variants' merged assets go through
- *    LiteModelAssetsTask (drops assets/models/<bundle>/l2/ and rewrites model-bundle.json without it, "edition": "lite"), so the
- *    same staged bundle (drop-in-model.sh) builds both APKs. BuildConfig.EDITION tells the runtime (AppEdition.kt: layer mode
- *    LAYER1_ONLY, reason LITE_EDITION, never a warning) and Settings › About (which edition this is).
+ *  - lite (default; the published build): layer 1 only, on every phone. Layer 2 is not in the APK: the lite
+ *    variants' merged assets go through LiteModelAssetsTask (drops assets/models/<bundle>/l2/ and rewrites
+ *    model-bundle.json without it, "edition": "lite"), so the same staged bundle (drop-in-model.sh) builds both APKs. BuildConfig.EDITION tells the runtime (AppEdition.kt: layer mode
+ *    LAYER1_ONLY, reason LITE_EDITION, never a warning) and Settings › About (which edition this is);
+ *  - full: layer 1 + layer 2 (the two-layer runtime and its low-memory rule); needs a bundle with both layers.
  * Same applicationId and versionCode (one app; installing one edition over the other keeps the user's data, and the app deletes
  * the unused layer-2 copy). versionName is MAJOR.MINOR.PATCH in both editions (no "-lite" marker), the lite APK files are named
  * app-lite-<buildType>*.apk, so a file's name says its edition (AGP empties the output folder on every build: drop-in-model.sh
  * copies each edition's APKs out right after that edition's build).
  */
-val appEdition: String = providers.gradleProperty("app.edition").orNull?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: "full"
+val appEdition: String = providers.gradleProperty("app.edition").orNull?.trim()?.lowercase()?.takeIf { it.isNotEmpty() } ?: "lite"
 check(appEdition == "full" || appEdition == "lite") { "-Papp.edition must be full or lite, not '$appEdition'" }
 val liteEdition: Boolean = appEdition == "lite"
 /** File-name stem of this edition's APKs (base.archivesName): app-<buildType>.apk / app-lite-<buildType>.apk. */
@@ -61,7 +61,9 @@ val releaseSigningProperties: File = providers.environmentVariable("UNBUBBLE_SIG
     ?.let { File(it) } ?: File(System.getProperty("user.home"), ".android-signing/keystore.properties")
 
 val releaseSigning: ReleaseSigning? = if (!releaseSigningProperties.isFile) null else {
-    val repoRoot = rootDir.resolve("../..").canonicalFile
+    // The repository root: the nearest folder above the Gradle root that holds .git (else two levels up).
+    val repoRoot = generateSequence(rootDir.canonicalFile) { it.parentFile }.firstOrNull { File(it, ".git").exists() }
+        ?: rootDir.resolve("../..").canonicalFile
     fun File.insideRepo() = canonicalFile.toPath().startsWith(repoRoot.toPath())
     check(!releaseSigningProperties.insideRepo()) { "Signing properties must live outside the repository: $releaseSigningProperties" }
     val p = Properties().apply { releaseSigningProperties.inputStream().use { load(it) } }
@@ -186,7 +188,7 @@ android.sourceSets.getByName("test").resources.srcDir("../../../packages/contrac
 // ONNX Runtime: exactly ONE version for the whole app, com.microsoft.onnxruntime:onnxruntime-android:1.31.1 from
 // Maven Central (libs.onnxruntime.android; resolved with the normal Maven coordinate, no mavenLocal()).
 // It ships in EVERY build type: PP-OCR v6-tiny (platform/ocr/SharedOcr) is the only OCR engine (window screenshots, recording
-// frames, manual images, video subtitles); the free tier's student still runs in debug builds only. ML Kit and with it every
+// frames, manual images, video subtitles) and it runs the bundled layer-1 model. ML Kit and with it every
 // Google Play services / Firebase / datatransport artifact are gone (nothing may report to Google).
 /** The only ABI the app ships: 64-bit ARM. Kept in step with defaultConfig.ndk.abiFilters; the APK check enforces it. */
 val shippedAbis = listOf("arm64-v8a")
@@ -480,7 +482,7 @@ tasks.matching { it.name == "assembleRelease" }.configureEach {
 
 dependencies {
     // ONNX Runtime 1.31.1 (see above), every build type: the PP-OCR engine's reflection bridge (platform/subtitle/OrtBridge.kt)
-    // and the free tier's student (debug only).
+    // and the bundled layer-1 model.
     implementation(libs.onnxruntime.android)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

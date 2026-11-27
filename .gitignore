@@ -3,3 +3,11 @@ model/release-assets/
 .DS_Store
 node_modules/
 lean/.lake/
+# Secrets and signing keys: never commit (app/.gitignore lists the same for the app folder).
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties

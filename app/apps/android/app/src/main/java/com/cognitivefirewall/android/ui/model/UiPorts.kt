@@ -72,24 +72,6 @@ interface SetupProgressPort {
     fun setSetupStep(step: String?)
 }
 
-/** The on-device reading digest (local-only, counts-only, deletable). */
-interface DigestPort {
-    /** Summary of [start, end) (ISO instants); null when not available yet. */
-    fun summary(start: String, end: String): com.cognitivefirewall.android.core.contracts.DigestSummary?
-
-    /**
-     * The summary counting only nudge rows on topics enabled in [preferences] (core digest
-     * `digestRowCounted`; scam / label rows always count). Default: unfiltered [summary].
-     */
-    fun summaryFor(
-        start: String,
-        end: String,
-        preferences: com.cognitivefirewall.android.core.contracts.NudgePreferences,
-    ): com.cognitivefirewall.android.core.contracts.DigestSummary? = summary(start, end)
-
-    fun deleteAll()
-}
-
 /** An image the user chose or shared (a content Uri on device). Opaque; never logged or persisted. */
 interface ImageRef
 

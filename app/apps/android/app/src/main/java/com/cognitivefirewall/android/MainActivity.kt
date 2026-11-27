@@ -25,13 +25,11 @@ import com.cognitivefirewall.android.platform.notifications.NotificationPermissi
 import com.cognitivefirewall.android.ui.AppPage
 import com.cognitivefirewall.android.ui.AppTab
 import com.cognitivefirewall.android.ui.apps.AppPickerViewModel
-import com.cognitivefirewall.android.ui.digest.DigestViewModel
 import com.cognitivefirewall.android.ui.setup.deviceBrandOf
 import com.cognitivefirewall.android.ui.AppViewModels
 import com.cognitivefirewall.android.ui.CfApp
 import com.cognitivefirewall.android.ui.CfViewModels
 import com.cognitivefirewall.android.ui.NavViewModel
-import com.cognitivefirewall.android.ui.history.HistoryViewModel
 import com.cognitivefirewall.android.ui.home.HomeActions
 import com.cognitivefirewall.android.ui.home.HomeViewModel
 import com.cognitivefirewall.android.ui.manual.ManualAnalysisViewModel
@@ -61,9 +59,7 @@ class MainActivity : ComponentActivity() {
     private val homeVm: HomeViewModel by lazy { provider[HomeViewModel::class.java] }
     private val settingsVm: SettingsViewModel by lazy { provider[SettingsViewModel::class.java] }
     private val manualVm: ManualAnalysisViewModel by lazy { provider[ManualAnalysisViewModel::class.java] }
-    private val historyVm: HistoryViewModel by lazy { provider[HistoryViewModel::class.java] }
     private val pickerVm: AppPickerViewModel by lazy { provider[AppPickerViewModel::class.java] }
-    private val digestVm: DigestViewModel by lazy { provider[DigestViewModel::class.java] }
     private val lookUpOpener by lazy { com.cognitivefirewall.android.platform.search.LookUpOpener(this) }
     private val ephemeralSupported = kotlinx.coroutines.flow.MutableStateFlow(false)
     private val nudgeChannelOff = kotlinx.coroutines.flow.MutableStateFlow(false)
@@ -106,7 +102,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         handleIntent(intent)
-        val vms = AppViewModels(nav, onboardingVm, homeVm, settingsVm, manualVm, historyVm, pickerVm, digestVm, reminderVm)
+        val vms = AppViewModels(nav, onboardingVm, homeVm, settingsVm, manualVm, pickerVm, reminderVm)
         val homeActions = HomeActions(
             onStartTap = { userTap { homeVm.onStartTapped() } },
             onPreConsentContinue = { userTap { homeVm.onPreConsentContinue() } },
@@ -121,7 +117,6 @@ class MainActivity : ComponentActivity() {
             // The digest is the daily list only (no weekly counts page).
             onOpenDigest = { nav.open(AppPage.TODAY) },
             onChooseApps = { nav.open(AppPage.APPS) },
-            onChooseTopics = { nav.open(AppPage.TOPICS) },
             onReviewDisclosure = ::openDisclosureReview,
         )
         val guideActions = GuideActions(
@@ -178,7 +173,6 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         graph.controller.attachConsentUi(consentUi)
         refreshPlatformState()
-        settingsVm.refreshUsage()
         // The ephemeral option shows only where the browser supports it (a package-manager query, nothing started).
         ephemeralSupported.value = lookUpOpener.ephemeralSupported()
         nudgeChannelOff.value = graph.reminderNotifier.nudgeChannelBlocked()

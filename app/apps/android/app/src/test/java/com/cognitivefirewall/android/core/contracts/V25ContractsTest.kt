@@ -153,13 +153,11 @@ class V25ContractsTest {
     }
 
     @Test
-    fun noClaimAndPlatformUnsupportedAreAppendedLastAndServersAreAndroidOnly() {
+    fun noClaimIsAppendedLastAndClientsAreAndroidOnly() {
         assertEquals(ReasonCode.NO_CLAIM, ReasonCode.entries.last())
         assertEquals("no_claim", ReasonCode.NO_CLAIM.wireName())
         assertEquals(AbstainReason.NO_CLAIM, AbstainReason.entries.last())
         assertEquals("no_claim", AbstainReason.NO_CLAIM.wireName())
-        assertEquals(ApiErrorCode.PLATFORM_UNSUPPORTED, ApiErrorCode.entries.last())
-        assertEquals("platform_unsupported", ApiErrorCode.PLATFORM_UNSUPPORTED.wireName())
         assertEquals(listOf(Platform.ANDROID), SUPPORTED_CLIENT_PLATFORMS)
         assertTrue(isSupportedClientPlatform("android"))
         assertFalse(isSupportedClientPlatform("ios"))
@@ -179,7 +177,7 @@ class V25ContractsTest {
         assertNull(contentSourcePlatform(ContentSource.MANUAL_PASTE))
         assertEquals("2.5.1", CONTRACT_VERSION)
         assertEquals("evidence-gap-rubric-2026-10-16.v3", RUBRIC_VERSION)
-        assertEquals("consent-2026-11-21.v6", CONSENT_POLICY_VERSION)
+        assertEquals("consent-2026-11-26.v7", CONSENT_POLICY_VERSION)
         // Same as TS: nudge 75 on factual and mixed claims, scam 80; the factual-claims-only rule is an option, off.
         assertEquals(75, DEFAULT_NUDGE_THRESHOLD)
         assertEquals(80, DEFAULT_ALERT_THRESHOLD)

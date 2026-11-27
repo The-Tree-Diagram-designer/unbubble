@@ -55,7 +55,7 @@ val SELECTIVE_APPS_TEXTS: Map<UiLocale, SelectiveAppsTexts> = mapOf(
         appNotApproved = "Monitoring is off for this app.",
         sensitiveConfirmTitle = "This app shows private conversations",
         sensitiveConfirmBody = "Your private messages, SMS or email in this app will be read on this device. " +
-            "Unbubble tries to remove sensitive details before sending text to Jev, but filtering is not guaranteed.",
+            "Unbubble tries to remove sensitive details before checking the text on this device, but filtering is not guaranteed.",
         sensitiveConfirmAllow = "Allow Anyway",
         sensitiveConfirmCancel = "Cancel",
         notSelectableTitle = "This app cannot be monitored",
@@ -67,7 +67,7 @@ val SELECTIVE_APPS_TEXTS: Map<UiLocale, SelectiveAppsTexts> = mapOf(
         presetNote = "已预先勾选推荐的新闻、社交、视频和浏览器应用。在你确认之前不会读取任何内容。",
         appNotApproved = "此应用的监测已关闭。",
         sensitiveConfirmTitle = "此应用会显示私人对话",
-        sensitiveConfirmBody = "此应用中的私信、短信或邮件会在本设备上被读取。戳泡泡会尽量在向 Jev 发送文本前移除敏感信息，但无法保证过滤完全。",
+        sensitiveConfirmBody = "此应用中的私信、短信或邮件会在本设备上被读取。戳泡泡会尽量在本设备上检查文字之前移除敏感信息，但无法保证过滤完全。",
         sensitiveConfirmAllow = "仍然允许",
         sensitiveConfirmCancel = "取消",
         notSelectableTitle = "无法监测此应用",

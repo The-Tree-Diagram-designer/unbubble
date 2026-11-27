@@ -123,13 +123,6 @@ class AppLanguageContext(base: Context) : ContextWrapper(base) {
     }
 }
 
-/**
- * Resources of [base] in [locale] (the language of a text that was rendered in that locale elsewhere, e.g. the overlay
- * chip's app name next to the scan coordinator's label): one language per chip whatever the process's
- * configuration or the stored per-app language does later.
- */
-fun resourcesIn(base: Context, locale: UiLocale): Resources = localizedResources(base, listOf(languageTagOf(locale)))
-
 /** The resource language of [locale] (values-zh-rCN, values). */
 fun languageTagOf(locale: UiLocale): String = when (locale) {
     UiLocale.ZH_CN -> "zh-CN"

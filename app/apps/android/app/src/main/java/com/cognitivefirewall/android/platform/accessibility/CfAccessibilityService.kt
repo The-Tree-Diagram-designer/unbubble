@@ -16,14 +16,12 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import com.cognitivefirewall.android.CfApplication
 import com.cognitivefirewall.android.app.AppGraph
-import com.cognitivefirewall.android.app.OverlayRelay
 import com.cognitivefirewall.android.core.contracts.IsoTime
 import com.cognitivefirewall.android.core.gating.ForegroundAction
 import com.cognitivefirewall.android.core.gating.ForegroundDecision
 import com.cognitivefirewall.android.core.gating.ForegroundObservation
 import com.cognitivefirewall.android.core.gating.WindowType
 import com.cognitivefirewall.android.core.pipeline.ForegroundWindow
-import com.cognitivefirewall.android.core.pipeline.OverlayLabelEvent
 import com.cognitivefirewall.android.core.pipeline.ReadingEvent
 import com.cognitivefirewall.android.core.pipeline.TextRead
 import com.cognitivefirewall.android.core.pipeline.TextSupplier
@@ -42,7 +40,6 @@ import com.cognitivefirewall.android.platform.experiment.ServiceExperiment
 import com.cognitivefirewall.android.platform.experiment.ReadingTraceBinding
 import com.cognitivefirewall.android.platform.experiment.ServiceExperimentBinding
 import com.cognitivefirewall.android.platform.experiment.ServiceExperimentHost
-import com.cognitivefirewall.android.platform.overlay.AccessibilityOverlayChip
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -61,8 +58,7 @@ import kotlinx.coroutines.launch
  * - node text and node structure: [NodeReadGuard] (AccessibilityNodeAccess.kt), via [ReadingCompanion];
  * - window screenshots for OCR: [WindowShotFrame] / [WindowShotCapture] (only the permitted app's window, API
  *   34+, captured when OCR is invoked; secure windows stay unscanned; any window event between the decision
- *   and the pixels discards them);
- * - live captions (experiment, off by default; never during calls): [CaptionReadGuard].
+ *   and the pixels discards them).
  * In Private Mode or with no mode selected every event is ignored, and so is every event nothing could use
  * right now ([ForegroundMetadataPolicy]). Below API 33 no window root is fetched at all ([RootFetchPolicy]).
  *
@@ -71,8 +67,7 @@ import kotlinx.coroutines.launch
  * content-changed / scrolled events are subscribed at runtime only while it is ([ContentEventSubscription]) and count
  * only when their OS-provided package is that app; a burst is debounced into one read, a new item gets dwell-aligned
  * follow-ups, and then reads stop until something changes (a keep-fresh read only while the pipeline still processes
- * the item). The fixed 1 s tick remains only for the off-by-default live-caption experiment. Screen off / lock,
- * Pause, Stop or any other closed gate cancel everything at once.
+ * the item). Screen off / lock, Pause, Stop or any other closed gate cancel everything at once.
  *
  * Always-on: connecting reports ACCESSIBILITY_SERVICE_AVAILABLE with a fresh id (the reducer decides
  * whether the reading companion resumes); unbind / destroy reports it lost. No ongoing notification.
@@ -89,22 +84,16 @@ class CfAccessibilityService : AccessibilityService() {
 
     @Volatile
     private var nodes: ServiceNodeAccess? = null
-    private var captionAccess: ServiceCaptionNodeAccess? = null
-    private var captionGuard: CaptionReadGuard? = null
 
     @Volatile
     private var reading: ReadingCompanion? = null
     private var shotCapture: WindowShotCapture<Bitmap>? = null
     private var screenshotter: WindowScreenshotter? = null
-    private var captions: LiveCaptionCoordinator? = null
     private var videoSubtitles: ContinuousSubtitleCapture? = null
     private var videoSettingsJob: Job? = null
-    private var overlay: AccessibilityOverlayChip? = null
 
     /** Debug builds only (ServiceExperimentBinding in src/debug); always null in release builds. */
     private var experiment: ServiceExperiment? = null
-    private var ticking = false
-    private val tick = Runnable { onTick() }
 
     // Event-driven reading: this state is main-thread only; the reads themselves run on [reader].
     private val cadence = ReadCadence(ReadCadence.Config(requireScrollSettle = true))
@@ -149,13 +138,11 @@ class CfAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         val graph = (application as? CfApplication)?.graph ?: return
-        val chipHolder = arrayOfNulls<AccessibilityOverlayChip>(1)
-        val windowSampler = WindowSampler(this, ownOverlay = { chipHolder[0]?.shownBounds })
+        val windowSampler = WindowSampler(this)
         val foreground = graph.newForegroundMonitor()
         sampler = windowSampler
         monitor = foreground
         nodes = ServiceNodeAccess(this)
-        captionAccess = ServiceCaptionNodeAccess(this)
         val nodeGuard = NodeReadGuard(
             snapshot = { graph.controller.snapshot },
             gates = { graph.controller.gates() },
@@ -165,28 +152,6 @@ class CfAccessibilityService : AccessibilityService() {
         guard = nodeGuard
         val salt = SecureIds.base64Url(32) // per-connection, memory only: item identities never leave the process
         val keys = ItemKeys { salt }
-        val captionCoordinator = LiveCaptionCoordinator(
-            sdkInt = Build.VERSION.SDK_INT,
-            enabled = { graph.captureFeatures.value.liveCaptions },
-            snapshot = { graph.controller.snapshot },
-            gates = { graph.controller.gates() },
-            pipeline = graph.pipeline,
-            decide = foreground::decide,
-            readCaption = ::guardedCaptionRead,
-            monoNowMs = SystemClock::elapsedRealtime,
-            inCall = { CallState.inCallOrVoip(this) },
-            itemKeyFor = keys::caption,
-            // The caption experiment runs on the legacy engine only (the reading flow does not take caption fragments).
-            engineAvailable = { graph.legacyAnalysisAvailable },
-        )
-        captions = captionCoordinator
-        captionGuard = CaptionReadGuard(
-            snapshot = { graph.controller.snapshot },
-            plan = {
-                val ws = windowSampler.sample(null, null, nowIso(), withOwners = true)
-                captionCoordinator.planFor(ws, null)
-            },
-        )
         val capture = if (ShotApi.of(Build.VERSION.SDK_INT) != ShotApi.NONE) {
             val screenshotter = WindowScreenshotter(this, ocr = graph.ocr, scope = graph.appScope).also { this.screenshotter = it }
             WindowShotCapture(
@@ -228,20 +193,6 @@ class CfAccessibilityService : AccessibilityService() {
             minSampleIntervalMs = COMPANION_BACKSTOP_MS,
         )
         reading = companion
-        val chip = AccessibilityOverlayChip(
-            service = this,
-            anchors = { key -> companion.anchorFor(key) },
-            stillAllowed = { graph.settingsStore.nudgePreferences.value.overlayLabels && graph.controller.gates().canAutoAlert },
-            currentItem = { companion.currentItemKey },
-            textLocale = graph.textLocale,
-        )
-        chipHolder[0] = chip
-        overlay = chip
-        graph.overlayRelay.target = object : OverlayRelay.Target {
-            override fun show(event: OverlayLabelEvent) = chip.show(event)
-
-            override fun clear() = chip.clear()
-        }
         graph.currentForegroundSource = { windowSampler.observe(null, null, nowIso()) }
         graph.currentWindowSource = { activeWindow(windowSampler) }
         graph.frameForegroundSource = ::recordingFrameForeground
@@ -354,14 +305,14 @@ class CfAccessibilityService : AccessibilityService() {
             resetCapture()
             return
         }
-        val ws = windowSampler.sample(eventPackage, eventWindowId, nowIso(), withOwners = graph.captureFeatures.value.liveCaptions)
+        val ws = windowSampler.sample(eventPackage, eventWindowId, nowIso(), withOwners = false)
         val outcome = foreground.onObservation(ws.observation)
         ReadingTraceBinding.diagnostic(2, outcome.decision?.reason?.ordinal?.toLong() ?: -1)
         ReadingTraceBinding.diagnostic(3, ws.observation.otherWindowTypes.orEmpty().fold(0L) { mask, type -> mask or (1L shl type.ordinal) })
         ReadingTraceBinding.diagnostic(15, ForegroundObservationBuilder.diagnosticFlags(eventPackage, ws.windows))
         ReadingTraceBinding.diagnostic(16, ws.windows.count { it.type == WindowType.APPLICATION }.toLong())
         ReadingTraceBinding.diagnostic(17, ws.windows.count { it.type == WindowType.SYSTEM && !it.systemBar }.toLong())
-        onWindows(ws, eventPackage, outcome.decision)
+        onWindows(outcome.decision)
         foregroundRetry.nextDelayMs(outcome.decision?.reason, readingReady())?.let { delay ->
             main.postDelayed(foregroundRetryTimer, delay)
         }
@@ -372,33 +323,8 @@ class CfAccessibilityService : AccessibilityService() {
         foregroundRetry.reset()
     }
 
-    /** 1 s ticks for the live-caption experiment only (off by default); reading is scheduled by [ReadCadence]. */
-    private fun onTick() {
-        ticking = false
-        val graph = (application as? CfApplication)?.graph ?: return
-        val windowSampler = sampler ?: return
-        if (!ForegroundMetadataPolicy.shouldSample(graph.controller.snapshot, graph.controller.gates(), false)) {
-            resetCapture()
-            return
-        }
-        val ws = windowSampler.sample(null, null, nowIso(), withOwners = graph.captureFeatures.value.liveCaptions)
-        captions?.onSample(ws, null)
-        updateTicker()
-    }
-
-    private fun updateTicker() {
-        val want = captions?.wantsTicks == true
-        if (want && !ticking) {
-            ticking = true
-            main.postDelayed(tick, TICK_MS)
-        } else if (!want && ticking) {
-            ticking = false
-            main.removeCallbacks(tick)
-        }
-    }
-
     /** One window event's sample: the monitor's fresh scope-aware decision says whether a permitted app is in front. */
-    private fun onWindows(ws: WindowsSample, eventPackage: String?, decision: ForegroundDecision?) {
+    private fun onWindows(decision: ForegroundDecision?) {
         val pkg = decision?.appId
         val permitted = decision != null && decision.action == ForegroundAction.SCAN && pkg != null && readingReady()
         if (permitted && pkg != null) {
@@ -406,12 +332,8 @@ class CfAccessibilityService : AccessibilityService() {
         } else {
             leaveReading()
         }
-        // The companion's own reset runs on the reader thread: a chip must go now, not after that.
-        overlay?.onCurrentItem(if (permitted) reading?.currentItemKey else null)
-        captions?.onSample(ws, eventPackage)
         updateSubscription()
         scheduleRead()
-        updateTicker()
     }
 
     /** Cheap preconditions (no binder call): Global A, an ACTIVE accessibility session, open gates, an engine. */
@@ -501,7 +423,6 @@ class CfAccessibilityService : AccessibilityService() {
             step == ReadingStep.THROTTLED -> Unit
             else -> cadence.onRead(at, key)
         }
-        overlay?.onCurrentItem(if (left) null else key)
         updateSubscription()
         scheduleRead()
     }
@@ -546,10 +467,7 @@ class CfAccessibilityService : AccessibilityService() {
         videoSubtitles?.refresh()
         cancelForegroundRetry()
         leaveReading()
-        overlay?.removeNow()
-        captions?.clear()
         updateSubscription()
-        updateTicker()
     }
 
     /** The active application window right now, one getWindows() pass (metadata only). Any thread. */
@@ -584,12 +502,6 @@ class CfAccessibilityService : AccessibilityService() {
         val result = g.readIfPermitted(expectedPackage, access, RegionNodeExtractor::extract)
         ReadingTraceBinding.diagnostic(6, (result as? GuardedRead.Refused)?.why?.ordinal?.toLong() ?: -1)
         return result.valueOrNull()
-    }
-
-    private fun guardedCaptionRead(captionWindowId: Int, expectedApp: String): String? {
-        val g = captionGuard ?: return null
-        val access = captionAccess ?: return null
-        return g.readIfPermitted(captionWindowId, expectedApp, access, CaptionTextExtractor::extract)
     }
 
     /**
@@ -632,8 +544,6 @@ class CfAccessibilityService : AccessibilityService() {
         ReadingTraceBinding.diagnostic(19, 0)
         experiment?.let { e -> runCatching { e.close() } }
         experiment = null
-        main.removeCallbacks(tick)
-        ticking = false
         gatesJob?.cancel()
         gatesJob = null
         main.removeCallbacks(readTimer)
@@ -643,16 +553,12 @@ class CfAccessibilityService : AccessibilityService() {
         readInFlight = false
         companionDirty = false
         contentSubscribed = false
-        overlay?.removeNow()
-        overlay = null
         monitor?.reset()
         monitor = null
         sampler?.clear()
         sampler = null
         guard = null
         nodes = null
-        captionGuard = null
-        captionAccess = null
         val companion = reading
         reading = null
         val r = reader
@@ -664,12 +570,9 @@ class CfAccessibilityService : AccessibilityService() {
         shotCapture = null
         screenshotter?.close()
         screenshotter = null
-        captions?.clear()
-        captions = null
         val graph: AppGraph = (application as? CfApplication)?.graph ?: return
         // Free the OCR models (inference in flight finishes first); recording mode or a manual image loads them again.
         graph.ocr.unload()
-        graph.overlayRelay.target = null
         graph.currentForegroundSource = null
         graph.currentWindowSource = null
         graph.frameForegroundSource = null
@@ -679,17 +582,6 @@ class CfAccessibilityService : AccessibilityService() {
     }
 
     private companion object {
-        const val TICK_MS = 1_000L
         const val COMPANION_BACKSTOP_MS = 250L
-    }
-}
-
-/** AudioManager.getMode() (no permission needed) → [CallModes]. Unknown or failing ⇒ "in a call" (fail closed). */
-internal object CallState {
-    fun inCallOrVoip(context: android.content.Context): Boolean = try {
-        val am = context.getSystemService(android.media.AudioManager::class.java)
-        am == null || CallModes.inCall(am.mode)
-    } catch (_: RuntimeException) {
-        true
     }
 }

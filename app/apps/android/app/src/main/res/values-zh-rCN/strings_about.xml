@@ -13,6 +13,8 @@
     <string name="about_models">模型：%1$s</string>
     <!-- %1$s / %2$s = 第一层 / 第二层的模型编号 -->
     <string name="about_model_layers">第一层：%1$s · 第二层：%2$s</string>
+    <!-- %1$s = 第一层的模型编号（不含第二层的版本） -->
+    <string name="about_model_layer1">第一层：%1$s</string>
     <!-- 安装包里没有模型包 -->
     <string name="about_models_none">模型：本版本未包含</string>
     <!-- 打包测试用的占位文件 -->
@@ -27,8 +29,8 @@
     <string name="about_licenses">开源许可</string>
     <!-- 设置页的模型状态，StudentRuntime.status -->
     <string name="settings_model_not_ready">模型：未就绪，不读取也不检查任何内容。</string>
-    <!-- 只用第一层，比如内存小的手机 -->
-    <string name="settings_model_layer1">模型：只用第一层</string>
+    <!-- 第一层模型已加载 -->
+    <string name="settings_model_layer1">模型已就绪</string>
     <!-- 两层都用 -->
     <string name="settings_model_two_layers">模型：两层都用</string>
     <!-- 设置 › 关于和关于页：完整版，BuildConfig.EDITION = full -->

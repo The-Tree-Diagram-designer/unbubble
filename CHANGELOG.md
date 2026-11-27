@@ -8,7 +8,7 @@
 
 - 刷手机时，遇到“当事实说、后果严重（健康安全、钱、权利等）、却没给出真正依据”的句子，标出那一句，用一句话说明缺了什么。
 - 明显的诈骗手法单独弹出“疑似诈骗提醒”；提到可以自己去查的报告或记录时，放进“待核对”。
-- 视频画面上的字幕和文字（实验性，默认关闭，第一次打开 App 时会问）。
+- 视频画面上的字幕和文字（实验性，默认关闭；安卓 14 及以上的手机第一次打开 App 时会问）。
 - 判断规则公开（`law/`），判定部分用 Lean 机器证明验证过（`lean/`）。
 - 第一层手机模型（mmBERT 微调，int8，约 330 MB）。
 
@@ -24,7 +24,7 @@ The first public preview. An Android app that runs entirely on the phone, with n
 - While you scroll, it marks sentences stated as fact, with high stakes (health and safety, money, rights …) and no real evidence,
   and says in one line what is missing.
 - A separate "Possible scam warning" for clear scam tactics; a "You could look this up" note when a post points to a record you can check.
-- Text burned into videos (experimental, off by default; the app asks once during setup).
+- Text burned into videos (experimental, off by default; on Android 14 or newer the app asks once during setup).
 - The rulebook is public (`law/`); its deciding part is checked with machine-verified Lean proofs (`lean/`).
 - Layer-1 phone model (fine-tuned mmBERT, int8, about 330 MB).
 

@@ -84,12 +84,11 @@ object PersistedProtectionCodec {
     )
 }
 
-/** Pure codec for [CaptureFeatures]; unknown/missing values fall back to the defaults (captions OFF). */
+/** Pure codec for [CaptureFeatures]; unknown/missing values fall back to the defaults (video text OFF). */
 object CaptureFeaturesCodec {
-    fun decode(method: String?, windowScreenshots: Boolean?, liveCaptions: Boolean?, videoSubtitles: Boolean? = null, videoConsentVersion: Int? = null): CaptureFeatures = CaptureFeatures(
+    fun decode(method: String?, windowScreenshots: Boolean?, videoSubtitles: Boolean? = null, videoConsentVersion: Int? = null): CaptureFeatures = CaptureFeatures(
         method = CaptureMethod.fromWire(method),
         windowScreenshots = windowScreenshots ?: true,
-        liveCaptions = liveCaptions == true,
         videoSubtitles = videoSubtitles == true && videoConsentVersion == com.cognitivefirewall.android.app.VIDEO_SUBTITLE_CONSENT_VERSION,
         videoConsentVersion = videoConsentVersion ?: 0,
     )
@@ -201,6 +200,7 @@ class ProtectionSettingsStore(
         val WINDOW_SCREENSHOTS = booleanPreferencesKey("window_screenshots")
         val VIDEO_SUBTITLES = booleanPreferencesKey("video_subtitles")
         val VIDEO_CONSENT = intPreferencesKey("video_subtitle_consent")
+        /** Written by earlier builds only; removed at the next save. */
         val LIVE_CAPTIONS = booleanPreferencesKey("live_captions_experiment")
         val INSTANT_NUDGES = booleanPreferencesKey("instant_nudges")
         val READING_DIGEST = booleanPreferencesKey("reading_digest")
@@ -245,16 +245,18 @@ class ProtectionSettingsStore(
     override val nudgePreferences: StateFlow<NudgePreferences> = _nudgePreferences.asStateFlow()
 
     override suspend fun setNudgePreferences(value: NudgePreferences) {
-        if (value.validate().isNotEmpty()) return
+        // There is no topic choice in the app: every topic is always on, whatever a caller passes.
+        val p = value.copy(enabledTopics = DEFAULT_NUDGE_PREFERENCES.enabledTopics)
+        if (p.validate().isNotEmpty()) return
         context.protectionPrefs.edit {
-            it[Keys.INSTANT_NUDGES] = value.instantNudges
-            it[Keys.READING_DIGEST] = value.readingDigest
-            it[Keys.OVERLAY_LABELS] = value.overlayLabels
-            it[Keys.NUDGE_THRESHOLD] = value.nudgeThreshold
-            it[Keys.ENABLED_TOPICS] = NudgePreferencesCodec.encodeTopics(value.enabledTopics)
-            it[Keys.OPINION_LABELS] = value.opinionLabels
+            it[Keys.INSTANT_NUDGES] = p.instantNudges
+            it[Keys.READING_DIGEST] = p.readingDigest
+            it[Keys.OVERLAY_LABELS] = p.overlayLabels
+            it[Keys.NUDGE_THRESHOLD] = p.nudgeThreshold
+            it[Keys.ENABLED_TOPICS] = NudgePreferencesCodec.encodeTopics(p.enabledTopics)
+            it[Keys.OPINION_LABELS] = p.opinionLabels
         }
-        _nudgePreferences.value = value
+        _nudgePreferences.value = p
     }
 
     private val _popUpNudges = MutableStateFlow(NudgeDeliveryCodec.DEFAULT_POP_UP_NUDGES)
@@ -300,14 +302,14 @@ class ProtectionSettingsStore(
 
     private val _captureFeatures = MutableStateFlow(CaptureFeatures())
 
-    /** Capture method / window screenshots / live-caption experiment. Defaults until [load] ran. */
+    /** Capture method / window screenshots / video text. Defaults until [load] ran. */
     override val features: StateFlow<CaptureFeatures> = _captureFeatures.asStateFlow()
 
     override suspend fun set(features: CaptureFeatures) {
         context.protectionPrefs.edit {
             it[Keys.CAPTURE_METHOD] = features.method.wire
             it[Keys.WINDOW_SCREENSHOTS] = features.windowScreenshots
-            it[Keys.LIVE_CAPTIONS] = features.liveCaptions
+            it.remove(Keys.LIVE_CAPTIONS)
             it[Keys.VIDEO_SUBTITLES] = features.videoSubtitles
             it[Keys.VIDEO_CONSENT] = features.videoConsentVersion
         }
@@ -322,14 +324,15 @@ class ProtectionSettingsStore(
     override suspend fun load(): PersistedProtection? {
         val p = context.protectionPrefs.current()
         _wakeApps.value = p[Keys.WAKE_APPS].orEmpty().filter(::isWellFormedPackageName).toSet()
-        _captureFeatures.value = CaptureFeaturesCodec.decode(p[Keys.CAPTURE_METHOD], p[Keys.WINDOW_SCREENSHOTS], p[Keys.LIVE_CAPTIONS], p[Keys.VIDEO_SUBTITLES], p[Keys.VIDEO_CONSENT])
+        _captureFeatures.value = CaptureFeaturesCodec.decode(p[Keys.CAPTURE_METHOD], p[Keys.WINDOW_SCREENSHOTS], p[Keys.VIDEO_SUBTITLES], p[Keys.VIDEO_CONSENT])
         _popUpNudges.value = NudgeDeliveryCodec.decodePopUp(p[Keys.POP_UP_NUDGES], pendingQuiet = pendingQuietSeed)
         _nudgePreferences.value = NudgePreferencesCodec.decode(
             p[Keys.INSTANT_NUDGES],
             p[Keys.READING_DIGEST],
             p[Keys.OVERLAY_LABELS],
             p[Keys.NUDGE_THRESHOLD],
-            p[Keys.ENABLED_TOPICS],
+            // Every topic is on: a topic choice stored by an earlier build is ignored.
+            null,
             p[Keys.OPINION_LABELS],
         )
         if (setupWriteSeq == 0L) _setupStep.value = p[Keys.SETUP_STEP]?.takeIf { SETUP_STEP_NAME.matches(it) }

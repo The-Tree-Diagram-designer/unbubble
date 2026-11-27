@@ -62,7 +62,7 @@ class ThrottlesAndGuardsTest {
     }
 
     @Test
-    fun alertAndPromptLimitersFollowTheTable() {
+    fun alertLimitersFollowTheTable() {
         var now = 1_000_000L
         val a = AlertRateLimiter({ now })
         assertTrue(a.tryAcquire().allowed)
@@ -81,28 +81,11 @@ class ThrottlesAndGuardsTest {
         // Clock moved back: re-anchored, never locked out for longer than one window.
         now -= 5_000_000
         assertTrue(a.check().retryAfterMs <= 600_000)
-        val p = PromptRateLimiter({ now })
-        assertTrue(p.tryAcquire().allowed)
-        assertEquals("min_interval", p.check().rule)
         val rules = throttleRules(DEFAULT_ALERT_THROTTLE)
         assertEquals(listOf("min_interval", "window", "daily"), rules.map { it.name })
         assertEquals(listOf("window", "daily"), throttleRules(DEFAULT_ALERT_THROTTLE.copy(minIntervalMs = 0)).map { it.name })
         val zero = SlidingWindowLimiter(RateLimitRule("z", 1000, 0), { now })
         assertFalse(zero.check().allowed)
-    }
-
-    @Test
-    fun requestRateLimiterPerInstall() {
-        var now = 0L
-        val r = RequestRateLimiter({ now }, RequestRateConfig(maxPerMinute = 2, maxTrackedInstalls = 2))
-        assertTrue(r.tryAcquire("a").allowed)
-        assertTrue(r.tryAcquire("a").allowed)
-        assertEquals("per_minute", r.tryAcquire("a").rule)
-        assertTrue(r.tryAcquire("b").allowed)
-        assertTrue(r.tryAcquire("c").allowed) // evicts the LRU
-        assertEquals(2, r.trackedInstalls)
-        now += 60_000
-        assertTrue(r.check("a").allowed)
     }
 
     @Test
@@ -138,7 +121,7 @@ class ThrottlesAndGuardsTest {
     }
 
     @Test
-    fun budgetHardStopAndPricing() {
+    fun budgetHardStop() {
         var now = 86_400_000L * 20_000 + 5
         val b = DailyBudget({ now }, BudgetConfig(maxRequestsPerDay = 2, maxUsdPerDay = 0.00001))
         assertFalse(b.check().exhausted)
@@ -161,14 +144,10 @@ class ThrottlesAndGuardsTest {
         val usd = DailyBudget({ now }, BudgetConfig(10, 0.0))
         assertEquals(BudgetExhaustedBy.USD, usd.check().exhaustedBy)
 
-        assertEquals(UsageMeter(1_000_000, 0, 0.042, "https://docs.typesafe.ai/models"), estimateCostUsd(1_000_000, 0, DEFAULT_PRICE_CONFIG))
-        assertNull(estimateCostUsd(10, 0, DEFAULT_PRICE_CONFIG.copy(source = "")).estimatedCostUsd)
-        assertNull(estimateCostUsd(10, 5, DEFAULT_PRICE_CONFIG.copy(usdPerMTokOutput = null)).estimatedCostUsd)
-        assertEquals(0.0000042, estimateCostUsd(100, 0, DEFAULT_PRICE_CONFIG.copy(usdPerMTokOutput = null)).estimatedCostUsd!!, 1e-15)
     }
 
     @Test
-    fun backoffAndRetryAfter() {
+    fun backoff() {
         assertEquals(2000L, computeBackoffMs(0, 2000, 300_000, { 1.0 }))
         assertEquals(16_000L, computeBackoffMs(3, 2000, 300_000, { 1.0 }))
         assertEquals(300_000L, computeBackoffMs(30, 2000, 300_000, { 1.0 }))
@@ -177,14 +156,6 @@ class ThrottlesAndGuardsTest {
         assertEquals(4000L, computeBackoffMs(1, 2000, 300_000, { Double.NaN }))
         assertEquals(1000L, computeBackoffMs(0, 2000, 300_000, { 0.5 }))
         assertEquals(900_001L, computeBackoffMs(0, 2000, 300_000, { 0.0 }, retryAfterMs = 900_000.5))
-        assertEquals(5000L, parseRetryAfterMs(" 5 ", 0))
-        assertEquals(9_007_199_254_740_991L, parseRetryAfterMs("99999999999999999999", 0))
-        assertNull(parseRetryAfterMs("-1", 0))
-        assertNull(parseRetryAfterMs(null, 0))
-        assertEquals(1000L, parseRetryAfterMs("Wed, 21 Oct 2015 07:28:01 GMT", 1_445_412_480_000L))
-        assertEquals(0L, parseRetryAfterMs("Wed, 21 Oct 2015 07:28:01 GMT", 1_445_412_490_000L))
-        assertNull(parseRetryAfterMs("not a date", 0))
-        assertTrue(isRetryableStatus(429) && isRetryableStatus(529) && !isRetryableStatus(503))
     }
 
     @Test

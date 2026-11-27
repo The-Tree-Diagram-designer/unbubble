@@ -105,8 +105,6 @@ private const val DAY_MS = 24 * HOUR_MS
 /** Starting parameters (measure before tuning), not validated values. */
 val DEFAULT_ALERT_THROTTLE: ThrottleConfig = ThrottleConfig(minIntervalMs = 30_000, windowMs = 10 * MINUTE_MS, maxPerWindow = 4, maxPerDay = 20)
 
-val DEFAULT_PROMPT_THROTTLE: ThrottleConfig = ThrottleConfig(minIntervalMs = 5 * MINUTE_MS, windowMs = 60 * MINUTE_MS, maxPerWindow = 3, maxPerDay = 6)
-
 fun throttleRules(c: ThrottleConfig): List<RateLimitRule> = buildList {
     if (c.minIntervalMs > 0) add(RateLimitRule("min_interval", c.minIntervalMs, 1))
     add(RateLimitRule("window", c.windowMs, c.maxPerWindow))
@@ -115,36 +113,6 @@ fun throttleRules(c: ThrottleConfig): List<RateLimitRule> = buildList {
 
 /** Automatic alerts. check() before decideAlert, record() only after notifying. */
 class AlertRateLimiter(clock: WallClock, config: ThrottleConfig = DEFAULT_ALERT_THROTTLE) : ComposedRateLimiter(throttleRules(config), clock)
-
-class PromptRateLimiter(clock: WallClock, config: ThrottleConfig = DEFAULT_PROMPT_THROTTLE) : ComposedRateLimiter(throttleRules(config), clock)
-
-data class RequestRateConfig(val maxPerMinute: Int = 20, val maxTrackedInstalls: Int = 10_000) {
-    init {
-        require(maxPerMinute >= 0 && maxTrackedInstalls > 0) { "invalid request rate config" }
-    }
-}
-
-/** Per-install request rate (proxy-side in TS; kept for parity). Keys in memory only; idle pruned first, then LRU. */
-class RequestRateLimiter(private val clock: WallClock, private val config: RequestRateConfig = RequestRateConfig()) {
-    private val rule = RateLimitRule("per_minute", MINUTE_MS, config.maxPerMinute)
-    private val limiters = LinkedHashMap<String, SlidingWindowLimiter>()
-
-    fun check(installId: String): RateLimitVerdict = (limiters[installId] ?: SlidingWindowLimiter(rule, clock)).check()
-
-    fun tryAcquire(installId: String): RateLimitVerdict = limiterFor(installId).tryAcquire()
-
-    val trackedInstalls: Int get() = limiters.size
-
-    private fun limiterFor(installId: String): SlidingWindowLimiter {
-        limiters.remove(installId)?.let {
-            limiters[installId] = it
-            return it
-        }
-        if (limiters.size >= config.maxTrackedInstalls) limiters.entries.removeAll { it.value.count() == 0 }
-        while (limiters.size >= config.maxTrackedInstalls) limiters.remove(limiters.keys.first())
-        return SlidingWindowLimiter(rule, clock).also { limiters[installId] = it }
-    }
-}
 
 // ---------------------------------------------------------------------------------------------
 // nudgeRateLimit.ts

@@ -2,19 +2,15 @@ package com.cognitivefirewall.android.ui.text
 
 import androidx.annotation.StringRes
 import com.cognitivefirewall.android.R
-import com.cognitivefirewall.android.core.contracts.AlertKind
 import com.cognitivefirewall.android.core.contracts.AppGrantStatus
-import com.cognitivefirewall.android.core.contracts.ContentKind
 import com.cognitivefirewall.android.core.contracts.PrivacyMode
 import com.cognitivefirewall.android.core.contracts.ReasonCode
-import com.cognitivefirewall.android.core.contracts.RiskCategory
 import com.cognitivefirewall.android.ui.manual.Limitation
 import com.cognitivefirewall.android.ui.manual.NotAnalyzedReason
 import com.cognitivefirewall.android.ui.model.AnalysisStatus
 import com.cognitivefirewall.android.ui.model.RecordingStatus
 import com.cognitivefirewall.android.ui.model.StartBlocker
 import com.cognitivefirewall.android.ui.settings.SettingsMessage
-import com.cognitivefirewall.android.core.policy.ProblemCategory
 
 /*
  * Closed vocabulary → localized string resource. Every user-visible phrase comes from res/values*;
@@ -87,53 +83,12 @@ fun reasonLabel(code: ReasonCode): Int = when (code) {
 }
 
 @StringRes
-fun categoryLabel(c: RiskCategory): Int = when (c) {
-    RiskCategory.PAYMENT_OR_TRANSFER_REQUEST -> R.string.category_payment_or_transfer_request
-    RiskCategory.CREDENTIAL_OR_OTP_REQUEST -> R.string.category_credential_or_otp_request
-    RiskCategory.IMPERSONATION -> R.string.category_impersonation
-    RiskCategory.URGENCY_OR_SECRECY_PRESSURE -> R.string.category_urgency_or_secrecy_pressure
-    RiskCategory.GUARANTEED_INVESTMENT -> R.string.category_guaranteed_investment
-    RiskCategory.MIRACLE_CURE_OR_HEALTH_MISINFORMATION -> R.string.category_miracle_cure_or_health_misinformation
-    RiskCategory.UNSUPPORTED_EXTRAORDINARY_CLAIM -> R.string.category_unsupported_extraordinary_claim
-    RiskCategory.MISLEADING_CITATION -> R.string.category_misleading_citation
-    RiskCategory.MISSING_CONTEXT -> R.string.category_missing_context
-}
-
-/** Problem category names (the same resources as the notification, platform/notifications problemCopyKey). */
-@StringRes
-fun problemLabel(c: ProblemCategory): Int = when (c) {
-    ProblemCategory.SOURCE -> R.string.problem_source
-    ProblemCategory.NUMBERS -> R.string.problem_numbers
-    ProblemCategory.REASONING -> R.string.problem_reasoning
-    ProblemCategory.EMOTION -> R.string.problem_emotion
-    ProblemCategory.CERTAINTY -> R.string.problem_certainty
-    ProblemCategory.EXTRAORDINARY -> R.string.problem_extraordinary
-    ProblemCategory.CONTEXT -> R.string.problem_context
-}
-
-@StringRes
-fun headlineLabel(kind: AlertKind): Int = when (kind) {
-    AlertKind.POTENTIALLY_MISLEADING -> R.string.headline_potentially_misleading
-    AlertKind.POSSIBLE_SCAM -> R.string.headline_possible_scam
-}
-
-@StringRes
 fun notAnalyzedTitle(reason: NotAnalyzedReason): Int = when (reason) {
     NotAnalyzedReason.NO_ACCESSIBLE_TEXT -> R.string.result_not_analyzed_no_text
     NotAnalyzedReason.IMAGE_UNREADABLE -> R.string.result_image_unreadable
     NotAnalyzedReason.INVALID_INPUT -> R.string.result_invalid_input
     NotAnalyzedReason.CANCELLED -> R.string.result_cancelled
     NotAnalyzedReason.ABSTAINED, NotAnalyzedReason.SENSITIVE_SKIPPED, NotAnalyzedReason.UNAVAILABLE -> R.string.result_not_analyzed
-}
-
-@StringRes
-fun contentKindLabel(kind: ContentKind): Int = when (kind) {
-    ContentKind.FACTUAL_CLAIM -> R.string.result_kind_factual_claim
-    ContentKind.OPINION_OR_COMMENTARY -> R.string.result_kind_opinion_or_commentary
-    ContentKind.MIXED -> R.string.result_kind_mixed
-    ContentKind.NO_CLAIM -> R.string.result_kind_no_claim
-    ContentKind.SATIRE_OR_PARODY -> R.string.result_kind_satire_or_parody
-    ContentKind.QUOTATION_OR_REPORTING -> R.string.result_kind_quotation_or_reporting
 }
 
 @StringRes
@@ -161,7 +116,6 @@ fun grantStatusLabel(effective: AppGrantStatus): Int = when (effective) {
 fun settingsMessageLabel(m: SettingsMessage): Int = when (m) {
     SettingsMessage.RECORDING_NEEDS_ALL_APPS -> R.string.start_blocked_recording_selective
     SettingsMessage.RECORDING_NEEDS_SERVICE_OFF -> R.string.start_blocked_recording_a11y_on
-    SettingsMessage.DIGEST_DELETED -> R.string.msg_digest_deleted
     SettingsMessage.ALL_DATA_DELETED -> R.string.msg_all_data_deleted
     SettingsMessage.METHOD_RESET_TO_READING -> R.string.msg_method_reset_reading
     SettingsMessage.HISTORY_DELETED -> R.string.msg_history_deleted

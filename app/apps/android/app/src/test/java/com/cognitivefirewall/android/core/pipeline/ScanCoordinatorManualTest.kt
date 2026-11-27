@@ -43,7 +43,7 @@ class ScanCoordinatorManualTest {
             assertTrue(p.transport.quick.isEmpty())
             val req = p.transport.manual[0].request
             assertTrue(req.validate().isEmpty())
-            assertEquals(ConsentProof(ConsentProofKind.MANUAL_SHARE, "consent-2026-11-21.v6"), req.envelope.consentProof)
+            assertEquals(ConsentProof(ConsentProofKind.MANUAL_SHARE, "consent-2026-11-26.v7"), req.envelope.consentProof)
             assertEquals(ContentCoverage.USER_SUPPLIED, req.envelope.contentCoverage)
             assertNull(req.envelope.captureSessionId)
             assertNull(req.envelope.appId)

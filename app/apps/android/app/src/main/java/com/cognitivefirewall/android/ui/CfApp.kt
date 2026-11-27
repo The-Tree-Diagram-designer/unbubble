@@ -46,10 +46,6 @@ import com.cognitivefirewall.android.ui.apps.AppPickerViewModel
 import com.cognitivefirewall.android.ui.apps.PickerContext
 import com.cognitivefirewall.android.ui.components.MinTouch
 import com.cognitivefirewall.android.ui.components.spokenAs
-import com.cognitivefirewall.android.ui.digest.DigestScreen
-import com.cognitivefirewall.android.ui.digest.DigestViewModel
-import com.cognitivefirewall.android.ui.history.HistoryScreen
-import com.cognitivefirewall.android.ui.history.HistoryViewModel
 import com.cognitivefirewall.android.ui.home.CompanionStatus
 import com.cognitivefirewall.android.ui.home.HomeActions
 import com.cognitivefirewall.android.ui.home.HomeScreen
@@ -62,7 +58,6 @@ import com.cognitivefirewall.android.ui.onboarding.OnboardingFlow
 import com.cognitivefirewall.android.ui.onboarding.OnboardingViewModel
 import com.cognitivefirewall.android.ui.settings.GuideActions
 import com.cognitivefirewall.android.ui.settings.SettingsScreen
-import com.cognitivefirewall.android.ui.settings.TopicsPage
 import com.cognitivefirewall.android.ui.settings.SettingsViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -75,7 +70,7 @@ enum class AppTab { HOME, ANALYZE, HISTORY, SETTINGS }
  * detail page of [NavViewModel.reminderPostId]; TODAY is today's digest; GUIDE is the plain-language
  * guide "How Unbubble decides".
  */
-enum class AppPage { DIGEST, APPS, TOPICS, REMINDER, TODAY, GUIDE }
+enum class AppPage { APPS, REMINDER, TODAY, GUIDE }
 
 /**
  * Where a tab was when a page covered it: [subTab] = the selected sub-tab (History: 0 = nudges, 1 = to check); [index] /
@@ -184,9 +179,7 @@ class AppViewModels(
     val home: HomeViewModel,
     val settings: SettingsViewModel,
     val manual: ManualAnalysisViewModel,
-    val history: HistoryViewModel,
     val picker: AppPickerViewModel,
-    val digest: DigestViewModel,
     val reminder: com.cognitivefirewall.android.ui.reminder.ReminderViewModel,
 )
 
@@ -214,9 +207,7 @@ fun CfApp(
     val homeState by vms.home.state.collectAsStateWithLifecycle()
     val settingsState by vms.settings.state.collectAsStateWithLifecycle()
     val manualState by vms.manual.state.collectAsStateWithLifecycle()
-    val historyRows by vms.history.rows.collectAsStateWithLifecycle()
     val pickerState by vms.picker.state.collectAsStateWithLifecycle()
-    val digestState by vms.digest.state.collectAsStateWithLifecycle()
     val platformState by platform.collectAsStateWithLifecycle()
     val tab by vms.nav.tab.collectAsStateWithLifecycle()
     val page by vms.nav.page.collectAsStateWithLifecycle()
@@ -252,10 +243,6 @@ fun CfApp(
                 return@Column
             }
             when (page) {
-                AppPage.DIGEST -> {
-                    Box(Modifier.weight(1f)) { DigestScreen(vms.digest, digestState, onBack = vms.nav::closePage) }
-                    return@Column
-                }
                 AppPage.APPS -> {
                     BackHandler { vms.nav.closePage() }
                     Box(Modifier.weight(1f)) {
@@ -268,11 +255,6 @@ fun CfApp(
                             scopeNote = if (settingsState.selectiveApps) null else stringResource(R.string.picker_all_apps_note),
                         )
                     }
-                    return@Column
-                }
-                // Home "Choose topics": the Settings topic editor, full screen.
-                AppPage.TOPICS -> {
-                    Box(Modifier.weight(1f)) { TopicsPage(vms.settings, settingsState, onBack = vms.nav::closePage) }
                     return@Column
                 }
                 AppPage.REMINDER -> {
@@ -336,8 +318,7 @@ fun CfApp(
                         search = com.cognitivefirewall.android.ui.reminder.lookUpSearch(vms.reminder, reminderState, lookUp),
                         onHowItDecides = { vms.nav.open(AppPage.GUIDE) },
                     )
-                    // The reminder record (score-based history rows are still kept by the core and cleared by
-                    // "Delete local history" / "Delete all local data").
+                    // The reminder record.
                     // The list position and the sub-tab come back after a page opened from here -> Back.
                     AppTab.HISTORY -> com.cognitivefirewall.android.ui.reminder.ReminderHistoryScreen(
                         vms.reminder,
@@ -351,7 +332,6 @@ fun CfApp(
                         vms.settings,
                         settingsState,
                         platformState,
-                        homeState.experimental,
                         guide,
                         onChooseApps = { vms.nav.open(AppPage.APPS) },
                         reminderSettings = reminderState.settings,

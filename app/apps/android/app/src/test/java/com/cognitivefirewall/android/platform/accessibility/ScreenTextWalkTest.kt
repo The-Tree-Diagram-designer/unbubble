@@ -1,7 +1,6 @@
 package com.cognitivefirewall.android.platform.accessibility
 
 import com.cognitivefirewall.android.platform.capture.IntRect
-import com.cognitivefirewall.android.platform.overlay.OverlayPlacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -911,7 +910,7 @@ class ScreenTextWalkTest {
     // ------------------------------------- structure and keys
 
     @Test
-    fun theStructureReadKeepsInputFieldsOfExcludedRegionsForTheChipWithoutReadingTheRegions() {
+    fun theStructureReadKeepsInputFieldsOfExcludedRegionsWithoutReadingTheRegions() {
         fun build(withFields: Boolean): FakeNode {
             val p = WebPage(0)
             val navKids = mutableListOf(p.link(0, 100, para("NAV1", 20)))
@@ -934,13 +933,6 @@ class ScreenTextWalkTest {
         // The fields carry no text, so the item key is the key of the same page without them.
         val keys = ItemKeys { "salt" }
         assertEquals(keys.text("com.android.chrome", 7, structureOf(build(withFields = false))), keys.text("com.android.chrome", 7, s))
-        // The chip never covers them: above the content would hit the search box, so it goes below.
-        val window = IntRect(0, 0, 1080, 2400)
-        val content = s.filter { it.textChars > 0 }.map { it.bounds }.reduce { a, b -> IntRect(minOf(a.left, b.left), minOf(a.top, b.top), maxOf(a.right, b.right), maxOf(a.bottom, b.bottom)) }
-        val avoid = s.filter { it.editable }.map { it.bounds }
-        val chip = OverlayPlacement.place(ItemAnchor("com.android.chrome", 7, content, window, avoid), 400, 60)!!
-        assertTrue(avoid.none { it.intersects(chip) })
-        assertNotEquals(content.top - OverlayPlacement.MARGIN_PX - 60, chip.top)
         // The text read is unchanged: no nav, no comments, no fields.
         assertEquals(listOf("P1", "P2"), markers(textOf(build(withFields = true))))
     }

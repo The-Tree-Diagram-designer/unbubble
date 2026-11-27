@@ -25,8 +25,6 @@ data class CaptureFeatures(
     val method: CaptureMethod = CaptureMethod.READING_COMPANION,
     /** Accessibility window screenshots for OCR of image/video regions (default on; covered by the Global A disclosure). */
     val windowScreenshots: Boolean = true,
-    /** EXPERIMENT: read system live-caption windows. Off by default; enabled only after its own disclosure. */
-    val liveCaptions: Boolean = false,
     val videoSubtitles: Boolean = false,
     val videoConsentVersion: Int = 0,
 )

@@ -25,8 +25,6 @@ import com.cognitivefirewall.android.core.pipeline.HistoryExcerptRecorder
 import com.cognitivefirewall.android.core.pipeline.NudgeSink
 import com.cognitivefirewall.android.core.pipeline.OcrEngine
 import com.cognitivefirewall.android.core.pipeline.OcrResult
-import com.cognitivefirewall.android.core.pipeline.OverlayLabelEvent
-import com.cognitivefirewall.android.core.pipeline.OverlaySink
 import com.cognitivefirewall.android.core.pipeline.PipelineClock
 import com.cognitivefirewall.android.core.pipeline.ScanCoordinator
 import com.cognitivefirewall.android.core.pipeline.ScanCoordinatorConfig
@@ -181,22 +179,22 @@ class AppGraph(context: Context) {
     private val pipelineDispatcher = Executors.newSingleThreadExecutor { r -> Thread(r, "cf-pipeline").apply { isDaemon = true } }.asCoroutineDispatcher()
 
     /**
-     * Free tier: the on-device path (pre-split -> mmBERT student -> doubt layer -> law program; nothing leaves the
-     * phone). Its model is not shipped: release builds have none (FreeTierBinding), debug builds use one a developer pushed
-     * into app-private storage.
+     * The older single-claim on-device path (STUDENT-02 student -> doubt layer -> law program). Release builds never use it
+     * (FreeTierBinding); debug builds can, with a model a developer pushed into app-private storage. The shipped model runs
+     * in the reading flow instead.
      */
     private val onDeviceTransport = OnDeviceScanTransport({ FreeTierBinding.installed(app) }, { FreeTierBinding.analyzer(app) }, power = { FreeTierBinding.power(app) })
 
     /**
      * The LEGACY engine (single-claim tiers). No relay and no remote inference, and the app has no network
      * permission. NONE = [NoAnalysisEngine]; ON_DEVICE = the old STUDENT-02 free tier above (debug builds only, `cmd tier`).
-     * It serves only the caption and video-subtitle experiments (both off by default, each behind its own
-     * consent) and manual analysis while the reading flow has no model. Release builds: always NONE.
+     * It serves manual analysis and the older video-text path only while the reading flow has no model. Release builds:
+     * always NONE.
      */
     private val legacyEngine: com.cognitivefirewall.android.core.pipeline.ScanTransport =
         TierSwitchTransport(none = NoAnalysisEngine, onDevice = onDeviceTransport) { FreeTierBinding.tier(app) }
 
-    /** Whether the legacy engine can run (the caption / video-subtitle experiments start only then). */
+    /** Whether the legacy engine can run (release builds: never). */
     val legacyAnalysisAvailable: Boolean get() = legacyEngine.available
 
     /**
@@ -304,9 +302,6 @@ class AppGraph(context: Context) {
     @Volatile
     var currentWindowSource: (() -> ForegroundWindow?)? = null
 
-    /** Forwards overlay chips to the connected service (TYPE_ACCESSIBILITY_OVERLAY needs its context). */
-    val overlayRelay = OverlayRelay()
-
     val capturePort = AndroidCapturePort(app)
     val notifications = ProtectionNotifications(app, appLabels)
     val accessibilityState = AccessibilityServiceState()
@@ -389,11 +384,10 @@ class AppGraph(context: Context) {
                 // Saved under the history lock: a delete can never land between the row and its excerpt.
                 excerpts = HistoryExcerptRecorder(historyStore::saveExcerpt),
                 nudgeSink = nudgeSink,
-                overlaySink = overlayRelay,
-                // Overlay labels are not in v1 (no entry anywhere); the pipeline never sees them on.
+                // There is no overlay sink: the pipeline never sees overlay labels on.
                 nudgePreferences = { settingsStore.nudgePreferences.value.copy(overlayLabels = false) },
                 digest = digest,
-                // The app's language at process start ([textLocale]; the overlay chip's app name uses the same).
+                // The app's language at process start ([textLocale]).
                 config = ScanCoordinatorConfig(locale = textLocale),
                 readingFlow = readingFlow,
             ),
@@ -452,9 +446,6 @@ class AppGraph(context: Context) {
         if (p != null) p.clearReading() else readingFlow.clear()
         readingState.clearAll() // also when the flow was never built (nothing in memory, maybe something stored)
     }
-
-    /** The local reading digest (null until the pipeline started). */
-    val readingDigest: DigestRecorder? get() = pipelineHolder.digest
 
     val controller = ProtectionController(
         store = settingsStore,
@@ -540,8 +531,8 @@ class AppGraph(context: Context) {
     }
 
     // ---------------------------------------------------------------------------------------------
-    // Reminder screens: the reminder record and the device-only reminder settings. The core layer does
-    // not emit per-claim results yet; debug builds deliver SAMPLE posts (debug/reminder). See ui/reminder.
+    // Reminder screens: the reminder record and the device-only reminder settings (posts come from the reading flow;
+    // debug builds can also deliver sample posts, debug/reminder). See ui/reminder.
     // ---------------------------------------------------------------------------------------------
 
     /** The reminder record ("提醒记录"): marked sentences, app, time, reason keys; app-private, deletable, never backed up. */
@@ -562,8 +553,8 @@ class AppGraph(context: Context) {
     private val digestAlarm = com.cognitivefirewall.android.platform.reminder.DailyDigestAlarm(app)
 
     /**
-     * Delivers one post as the core will once it emits per-claim results (today: debug SAMPLE posts only): keeps it in the
-     * record, then notifies as ReminderDeliveryPolicy says (the one place delivery is decided). Returns a text-free outcome.
+     * Delivers one post (from the reading flow, or a debug sample post): keeps it in the record, then notifies as
+     * ReminderDeliveryPolicy says (the one place delivery is decided). Returns a text-free outcome.
      */
     suspend fun deliverReminder(post: com.cognitivefirewall.android.ui.reminder.ReminderPostUi, holdMs: Long = 0L): String {
         reminderRecords.add(post)
@@ -679,24 +670,4 @@ object AndroidPipelineClock : PipelineClock {
     override fun now(): Long = System.currentTimeMillis()
 
     override fun monotonic(): Long = SystemClock.elapsedRealtime()
-}
-
-/** Overlay sink forwarding to the connected service's chip; with no service, [show] fails (counted, nothing shown). */
-class OverlayRelay : OverlaySink {
-    interface Target {
-        fun show(event: OverlayLabelEvent)
-
-        fun clear()
-    }
-
-    @Volatile
-    var target: Target? = null
-
-    override fun show(event: OverlayLabelEvent) {
-        (target ?: error("no overlay host")).show(event)
-    }
-
-    override fun clear() {
-        target?.clear()
-    }
 }

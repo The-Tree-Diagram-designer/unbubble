@@ -205,12 +205,11 @@ class DataLayerTest {
     }
 
     @Test
-    fun captureFeaturesDefaultToReadingCompanionWithScreenshotsAndCaptionsOff() {
-        assertEquals(CaptureFeatures(CaptureMethod.READING_COMPANION, windowScreenshots = true, liveCaptions = false), CaptureFeaturesCodec.decode(null, null, null))
-        assertEquals(CaptureMethod.READING_COMPANION, CaptureFeaturesCodec.decode("garbage", null, null).method)
-        assertEquals(CaptureMethod.SCREEN_RECORDING, CaptureFeaturesCodec.decode("screen_recording", false, true).method)
-        assertTrue(CaptureFeaturesCodec.decode(null, null, true).liveCaptions)
-        assertFalse(CaptureFeaturesCodec.decode(null, false, null).windowScreenshots)
+    fun captureFeaturesDefaultToReadingCompanionWithScreenshotsOnAndVideoTextOff() {
+        assertEquals(CaptureFeatures(CaptureMethod.READING_COMPANION, windowScreenshots = true, videoSubtitles = false), CaptureFeaturesCodec.decode(null, null))
+        assertEquals(CaptureMethod.READING_COMPANION, CaptureFeaturesCodec.decode("garbage", null).method)
+        assertEquals(CaptureMethod.SCREEN_RECORDING, CaptureFeaturesCodec.decode("screen_recording", false).method)
+        assertFalse(CaptureFeaturesCodec.decode(null, false).windowScreenshots)
     }
 
     @Test

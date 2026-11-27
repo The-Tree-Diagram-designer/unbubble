@@ -73,16 +73,6 @@ class ItemKeys(private val salt: () -> String) {
         }
         return "ti_" + Base64.getUrlEncoder().withoutPadding().encodeToString(md.digest().copyOf(16))
     }
-
-    /** Caption surface: package underneath + caption window id. */
-    fun caption(appId: String, captionWindowId: Int): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        for (part in listOf(salt(), "caption", appId, captionWindowId.toString())) {
-            md.update(part.toByteArray(Charsets.UTF_8))
-            md.update(0)
-        }
-        return "cs_" + Base64.getUrlEncoder().withoutPadding().encodeToString(md.digest().copyOf(16))
-    }
 }
 
 /**

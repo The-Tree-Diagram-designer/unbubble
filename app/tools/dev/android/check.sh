@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Usage: tools/dev/android/check.sh
 # Offline Android gate: merged manifests (debug + release, so ManifestPolicyTest checks the RELEASE manifest too: no INTERNET),
-# unit tests + lint + debug APKs (app, and the testbed when its fixtures exist) + the release APK (signed if a key is set up). Prints a summary.
+# unit tests + lint + the debug APK + the release APK (signed if a key is set up). Prints a summary.
 # Waits up to 20 min if another Gradle build is running. Results here are build/unit results only.
 # CF_GRADLE_PROPS (optional): extra Gradle arguments for both invocations, e.g. "-Pmodels.requireReal=true" (drop-in-model.sh),
 # "-Papp.edition=lite" (the lite edition: layer 1 only, APKs app-lite-*.apk).
@@ -21,12 +21,9 @@ rc=0
 # The merged manifests first (a separate invocation, so they exist before any test reads them).
 # shellcheck disable=SC2086
 ./gradlew ${CF_GRADLE_OFFLINE:-} --no-daemon --console=plain ${CF_GRADLE_PROPS:-} :app:processDebugMainManifest :app:processReleaseMainManifest || rc=$?
-# The emulator testbed builds its feed from test fixtures that are not part of the public repository; skip it without them.
-TESTBED=""
-[ -f "$ROOT/tests/fixtures/en/claims.jsonl" ] && TESTBED=":testbed:assembleDebug"
 # shellcheck disable=SC2086
 ./gradlew ${CF_GRADLE_OFFLINE:-} --no-daemon --console=plain --continue ${CF_GRADLE_PROPS:-} \
-  :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease $TESTBED || rc=$?
+  :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease || rc=$?
 echo; echo "== summary (gradle exit $rc) =="
 ED="$(printf '%s' "${CF_GRADLE_PROPS:-}" | sed -n 's/.*-Papp\.edition=\([a-z]*\).*/\1/p')"
 echo "edition: ${ED:-full} (APKs of this run: app${ED:+$([ "$ED" = lite ] && echo -lite)}-<type>*.apk)"
@@ -44,7 +41,7 @@ try:
     print("lint:", c or "no issues")
 except Exception as ex: print("lint: no report", ex)
 PY
-for a in $(find app/build/outputs/apk testbed/build/outputs/apk -name '*.apk' 2>/dev/null | sort); do
+for a in $(find app/build/outputs/apk -name '*.apk' 2>/dev/null | sort); do
   echo "$(shasum -a 256 "$a" | cut -c1-64)  apps/android/$a"
 done
 exit $rc

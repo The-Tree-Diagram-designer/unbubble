@@ -22,6 +22,13 @@ enum class DeliveryMode {
 /** The engine the user picked once (normal results page with AI overviews). */
 enum class SearchEngine { GOOGLE, BING, BAIDU, DUCKDUCKGO }
 
+/** The engines offered for [offerBaidu] (true only in the Chinese UI, resource look_up_offers_baidu), in display order. */
+fun offeredEngines(offerBaidu: Boolean): List<SearchEngine> =
+    if (offerBaidu) SearchEngine.entries else SearchEngine.entries.filter { it != SearchEngine.BAIDU }
+
+/** The stored engine when this UI offers it; null otherwise (Baidu picked in the Chinese UI, now English: ask again). */
+fun usableEngine(stored: SearchEngine?, offerBaidu: Boolean): SearchEngine? = stored?.takeIf { it in offeredEngines(offerBaidu) }
+
 data class ReminderSettings(
     val deliveryMode: DeliveryMode = DeliveryMode.ALL,
     /** Per-item notifications for "you could look this up" items (default off: list + digest only). */

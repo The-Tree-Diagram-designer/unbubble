@@ -41,4 +41,4 @@ November 2026; "stated" means it is taken from the project's records and was not
 7. Lean 4 (toolchain pinned in lean/lean-toolchain) is a build tool and is not included. lean/ uses no Mathlib.
 
 Not included in this release: the layer-2 model and its base models (BidirLM-0.6B-Base, Qwen3-0.6B-Base,
-Qwen3Guard-Gen-0.6B) mentioned in the app's license screen.
+Qwen3Guard-Gen-0.6B). The app's license screen names them only for builds that carry layer 2.

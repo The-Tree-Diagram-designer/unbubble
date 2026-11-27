@@ -64,9 +64,6 @@ class ReadingNotificationContentTest {
             assertTrue("notificationCopyRes maps ${key.name}", src.contains("NotificationCopyKey.${key.name} -> R.string.${key.resName}"))
         }
         for (c in ProblemCategory.entries) assertEquals("problem_${c.code}", problemCopyKey(c).resName)
-        // The History card names the problems with the same resources.
-        val labels = source("ui/text/Labels.kt")
-        for (c in ProblemCategory.entries) assertTrue(labels.contains("ProblemCategory.${c.name} -> R.string.problem_${c.code}"))
     }
 
     @Test
@@ -156,25 +153,6 @@ class ReadingNotificationContentTest {
         val scam = com.cognitivefirewall.android.core.pipeline.scamRisk()
         assertEquals(com.cognitivefirewall.android.core.policy.formatAlert(scam, UiLocale.ZH_CN).body, alertReasonsIn(scam, UiLocale.ZH_CN))
         assertTrue(alertReasonsIn(scam, UiLocale.ZH_CN) != alertReasonsIn(scam, UiLocale.EN_US))
-    }
-
-    /** The onboarding example is built by the same function as the real notification, from the example resources. */
-    @Test
-    fun onboardingPreviewIsTheRealNotificationContent() {
-        val z = com.cognitivefirewall.android.ui.onboarding.instantNudgePreview(zh, UiLocale.ZH_CN, zh.strings.getValue("nudge_preview_app"), zh.strings.getValue("nudge_preview_excerpt"))
-        assertEquals("存疑 82 · 新闻应用", z.fallbackTitle)
-        assertEquals("新闻应用 · 研究表明这种茶三天就能治好感冒，医生都…", z.itemLine)
-        assertEquals("发现的问题：来源不明 · 数字缺少参照", z.details)
-        assertEquals("这个说法出自哪里？", z.question)
-        val e = com.cognitivefirewall.android.ui.onboarding.instantNudgePreview(en, UiLocale.EN_US, en.strings.getValue("nudge_preview_app"), en.strings.getValue("nudge_preview_excerpt"))
-        assertEquals("Unverified 82 · News app", e.fallbackTitle)
-        assertEquals("Unverified 82 out of 100", e.scoreDescription)
-        assertEquals("Where does this claim come from?", e.question)
-        // The example excerpts are what itemExcerptOf would build (at most ~30 characters plus the ellipsis).
-        for (copy in listOf(en, zh)) {
-            val ex = copy.strings.getValue("nudge_preview_excerpt")
-            assertTrue(ex, com.cognitivefirewall.android.core.text.graphemeClusters(ex.removeSuffix("…")).size <= 30)
-        }
     }
 
     /**

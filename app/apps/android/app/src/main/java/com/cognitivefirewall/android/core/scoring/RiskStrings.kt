@@ -55,7 +55,6 @@ enum class RiskUiString(val tsKey: String, val copy: Localized) {
     NOT_FACT_CHECKED("notFactChecked", l("Not fact-checked", "未经事实核查")),
     NO_INDEPENDENT_FACT_CHECK("noIndependentFactCheck", l("No independent fact-check performed", "未进行独立事实核查")),
     ANALYZE_THIS_CONTENT("analyzeThisContent", l("Analyze This Content", "分析此内容")),
-    ANALYZE_WITH_JEV("analyzeWithJev", l("Analyze with Jev", "使用 Jev 分析")),
     NOT_ANALYZED_NO_TEXT("notAnalyzedNoText", l("Not analyzed — no accessible text", "未分析——没有可读取的文字")),
     SUSPICION_LABEL("suspicionLabel", l("Suspicion", "可疑度")),
     NOT_RATED("notRated", l("Not rated", "未评分")),

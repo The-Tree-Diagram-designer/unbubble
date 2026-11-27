@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.stringResource
 import com.cognitivefirewall.android.R
 import com.cognitivefirewall.android.ui.components.ChoiceCard
@@ -77,12 +78,14 @@ private fun ModeCard(mode: DeliveryMode, title: Int, body: Int, settings: Remind
  */
 @Composable
 fun LookUpSettingsSection(settings: ReminderSettings, ephemeralSupported: Boolean, onChange: ((ReminderSettings) -> ReminderSettings) -> Unit) {
+    val offerBaidu = booleanResource(R.bool.look_up_offers_baidu)
+    val current = usableEngine(settings.searchEngine, offerBaidu)
     Section(stringResource(R.string.look_up_button)) {
         Text(stringResource(R.string.look_up_engine_label), style = MaterialTheme.typography.titleSmall)
-        if (settings.searchEngine == null) NoteText(stringResource(R.string.look_up_engine_none))
+        if (current == null) NoteText(stringResource(R.string.look_up_engine_none))
         Column(Modifier.fillMaxWidth().selectableGroup()) {
-            for (engine in SearchEngine.entries) {
-                val selected = settings.searchEngine == engine
+            for (engine in offeredEngines(offerBaidu)) {
+                val selected = current == engine
                 Row(
                     Modifier
                         .fillMaxWidth()

@@ -75,7 +75,9 @@ internal fun AboutScreen(onLicenses: () -> Unit, onHowItDecides: () -> Unit, onB
             ModelsInfo.None -> BodyText(stringResource(R.string.about_models_none))
             is ModelsInfo.Bundle -> if (m.bundle.placeholder) BodyText(stringResource(R.string.about_models_placeholder)) else {
                 BodyText(stringResource(R.string.about_models, "${m.bundle.bundle} · ${m.bundle.version}"))
-                NoteText(stringResource(R.string.about_model_layers, m.bundle.layer(ModelLayer.L1)?.student ?: "—", m.bundle.layer(ModelLayer.L2)?.student ?: "—"))
+                val l1 = m.bundle.layer(ModelLayer.L1)?.student ?: "—"
+                val l2 = m.bundle.layer(ModelLayer.L2)?.student
+                NoteText(if (l2 == null) stringResource(R.string.about_model_layer1, l1) else stringResource(R.string.about_model_layers, l1, l2))
             }
         }
         BodyText(stringResource(R.string.about_law, LawEngine.LAUNCH_LAW))

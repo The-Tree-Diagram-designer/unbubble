@@ -26,7 +26,7 @@ import com.cognitivefirewall.android.ui.components.NumberedStep
 import com.cognitivefirewall.android.ui.components.Section
 
 /*
- * Shared setup guidance (onboarding step 5 and Settings › Permissions › Accessibility): how to turn the service on,
+ * Shared setup guidance (onboarding step 6 and Settings › Permissions › Accessibility): how to turn the service on,
  * Pixel / stock Android notes (restricted settings, Advanced Protection, Play Protect, the OS reminder) and the
  * per-brand autostart / battery guide. Text only; every system screen opens from the caller's own button.
  */

@@ -21,7 +21,6 @@ import com.cognitivefirewall.android.ui.components.PrimaryButton
 import com.cognitivefirewall.android.ui.components.BodyText
 import com.cognitivefirewall.android.ui.components.MinTouch
 import com.cognitivefirewall.android.ui.components.NoteText
-import com.cognitivefirewall.android.ui.components.NoticeCard
 import com.cognitivefirewall.android.ui.components.RejectObscuredTouches
 import com.cognitivefirewall.android.ui.components.ScreenTitle
 import com.cognitivefirewall.android.ui.model.PlatformStatus
@@ -30,7 +29,7 @@ import com.cognitivefirewall.android.ui.setup.BatteryGuide
 import com.cognitivefirewall.android.ui.setup.PixelNotes
 
 /** Which permission guide is open. Each shows its prominent disclosure BEFORE any system screen. */
-enum class PermissionGuide { NOTIFICATIONS, ACCESSIBILITY, USAGE_ACCESS }
+enum class PermissionGuide { NOTIFICATIONS, ACCESSIBILITY }
 
 /** System screens the guides can open. Called only from the guide's own button (a user tap). */
 class GuideActions(
@@ -87,12 +86,6 @@ fun PermissionGuideScreen(guide: PermissionGuide, platform: PlatformStatus, acti
                 // Sideloaded builds on Android 13+: "Restricted setting" must be allowed in App info first (Pixel notes).
                 PixelNotes(showRestricted = platform.showRestrictedSettingsHelp, onOpenAppInfo = actions.openAppInfo)
                 BatteryGuide(platform.brand, onOpenAppInfo = actions.openAppInfo, onOpenBatterySettings = actions.openBatterySettings)
-            }
-            PermissionGuide.USAGE_ACCESS -> {
-                ScreenTitle(stringResource(R.string.guide_usage_title))
-                BodyText(stringResource(R.string.guide_usage_body))
-                // Not declared in the manifest (least privilege): there is no settings button on purpose.
-                NoticeCard(stringResource(R.string.perm_status_not_used))
             }
         }
         SecondaryButton(onClick = onBack, modifier = FullWidth) { Text(stringResource(R.string.action_back)) }

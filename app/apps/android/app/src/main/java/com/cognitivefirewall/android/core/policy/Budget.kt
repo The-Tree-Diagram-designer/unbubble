@@ -4,33 +4,16 @@ import com.cognitivefirewall.android.core.contracts.UsageMeter
 import kotlin.math.roundToLong
 
 /*
- * Port of the TypeScript reference budget rules: cost estimates from provider-reported
- * tokens only, and the on-device daily hard stop for automatic scans (resets at the UTC day boundary; a clock
- * moving back never restores spent budget). Not thread-safe: confine to one thread.
+ * The on-device daily hard stop for automatic scans (resets at the UTC day boundary; a clock moving back never restores
+ * spent budget). Not thread-safe: confine to one thread.
  */
 
 private const val DAY_MS = 24 * 60 * 60 * 1000L
-
-/** USD per 1M tokens; null = unknown. A price without a source is treated as unknown. */
-data class PriceConfig(val usdPerMTokInput: Double?, val usdPerMTokOutput: Double?, val source: String?, val checkedAt: String? = null)
-
-/** Configuration (re-check the source before relying on it). */
-val DEFAULT_PRICE_CONFIG: PriceConfig = PriceConfig(0.042, 0.0, "https://docs.typesafe.ai/models", "2026-10-15")
 
 private fun isPrice(p: Double?): Boolean = p != null && p.isFinite() && p >= 0
 
 /** round(x * 1e12) / 1e12: removes float noise without biasing totals. */
 internal fun roundUsd(usd: Double): Double = (usd * 1e12).roundToLong() / 1e12
-
-fun estimateCostUsd(inputTokens: Long, outputTokens: Long, price: PriceConfig): UsageMeter {
-    require(inputTokens >= 0 && outputTokens >= 0) { "token counts must be non-negative integers reported by the provider" }
-    val source = price.source.let { s -> if (s.isNullOrEmpty()) null else s.take(200) }
-    val outputKnown = isPrice(price.usdPerMTokOutput) || outputTokens == 0L
-    if (source == null || !isPrice(price.usdPerMTokInput) || !outputKnown) return UsageMeter(inputTokens, outputTokens, null, null)
-    val outputPrice = if (isPrice(price.usdPerMTokOutput)) price.usdPerMTokOutput!! else 0.0
-    val usd = (inputTokens * price.usdPerMTokInput!! + outputTokens * outputPrice) / 1_000_000
-    return UsageMeter(inputTokens, outputTokens, roundUsd(usd), source)
-}
 
 data class BudgetConfig(val maxRequestsPerDay: Int, val maxUsdPerDay: Double?) {
     init {

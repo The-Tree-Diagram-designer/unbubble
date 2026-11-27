@@ -8,7 +8,6 @@ import com.cognitivefirewall.android.core.contracts.CaptureSessionState
 import com.cognitivefirewall.android.core.contracts.IsoTime
 import com.cognitivefirewall.android.core.contracts.PrivacyMode
 import com.cognitivefirewall.android.core.contracts.ProtectionEvent
-import com.cognitivefirewall.android.core.contracts.Topic
 import com.cognitivefirewall.android.core.gating.DEFAULT_SELECTIVE_APPS_CONFIG
 import com.cognitivefirewall.android.core.gating.GrantAction
 import com.cognitivefirewall.android.core.gating.GrantActionRequest
@@ -101,20 +100,5 @@ class HomeCardTest {
     fun privateModeShowsThePrivateLine() = runTest(UnconfinedTestDispatcher()) {
         val f = fixture(PRIVATE_READY)
         assertEquals(CompanionStatus.PRIVATE_MODE, f.vm.state.value.companion)
-    }
-
-    /** The card says which topics are checked, live from the stored choice. */
-    @Test
-    fun theCardShowsWhichTopicsAreOn() = runTest(UnconfinedTestDispatcher()) {
-        val h = bootedHarness(backgroundScope, GLOBAL_READY.copy(selectiveApps = true))
-        val prefs = MutableStateFlow(com.cognitivefirewall.android.core.contracts.DEFAULT_NUDGE_PREFERENCES)
-        val vm = HomeViewModel(RecordingProtectionPort(h.controller), platform(), MutableStateFlow(CaptureFeatures()), engineAvailable = { true }, scope = backgroundScope, nudgePreferences = prefs)
-        assertTrue(vm.state.value.topics.all)
-        prefs.value = prefs.value.copy(enabledTopics = com.cognitivefirewall.android.core.contracts.SERIOUS_NEWS_TOPICS.reversed())
-        val t = vm.state.value.topics
-        assertEquals(5, t.enabledCount)
-        assertEquals(listOf(Topic.POLITICS_GOVERNMENT, Topic.INTERNATIONAL, Topic.ECONOMY_FINANCE), t.named)
-        prefs.value = prefs.value.copy(enabledTopics = emptyList())
-        assertTrue(vm.state.value.topics.none)
     }
 }

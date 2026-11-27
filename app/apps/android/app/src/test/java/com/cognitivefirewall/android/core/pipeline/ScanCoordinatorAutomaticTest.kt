@@ -41,7 +41,7 @@ class ScanCoordinatorAutomaticTest {
         val request = p.transport.quick[0].request
         assertTrue(request.validate().isEmpty())
         val env = request.envelope
-        assertEquals(ConsentProof(ConsentProofKind.GLOBAL_CAPTURE, "consent-2026-11-21.v6", FAKE_SESSION_ID), env.consentProof)
+        assertEquals(ConsentProof(ConsentProofKind.GLOBAL_CAPTURE, "consent-2026-11-26.v7", FAKE_SESSION_ID), env.consentProof)
         assertEquals(FAKE_SESSION_ID, env.captureSessionId)
         assertNull(env.appId)
         assertEquals(ContentCoverage.VISIBLE_TEXT, env.contentCoverage)

@@ -221,15 +221,3 @@ class WindowEventClock(private val monoNowMs: () -> Long) {
     /** Monotonic time of the last window event, or null if none was seen since the service connected. */
     fun lastEventAt(): Long? = lastAt
 }
-
-/**
- * Our own overlay chip (TYPE_ACCESSIBILITY_OVERLAY) must not count as a window covering the app (it would block the
- * very app it labels). Pure: only an accessibility-overlay window whose bounds are EXACTLY the chip's is dropped; any
- * other overlay still blocks (fail closed). [UNVERIFIED] that getWindows() reports the chip with these bounds.
- */
-object OwnOverlayFilter {
-    fun exclude(windows: List<WindowSample>, ownBounds: com.cognitivefirewall.android.platform.capture.IntRect?): List<WindowSample> {
-        if (ownBounds == null) return windows
-        return windows.filterNot { it.type == WindowType.ACCESSIBILITY_OVERLAY && it.bounds == ownBounds }
-    }
-}

@@ -5,7 +5,7 @@
 
 ## What is here
 
-- `apps/android/` — the app (`:app`, Kotlin + Jetpack Compose) and a debug-only emulator testbed (`:testbed`).
+- `apps/android/` — the app (`:app`, Kotlin + Jetpack Compose).
 - `packages/contracts/vectors/` and `packages/contracts/src/version.ts` — shared test vectors and version stamps the
   Android unit tests read.
 - `tools/dev/android/` — `check.sh` (unit tests, lint, debug and release APKs), `drop-in-model.sh` (put a model kit into
@@ -37,13 +37,15 @@ Put the kit files (`student-manifest-2.l1-base.json`, `tokenizer.l1-base.json`, 
 folder, then:
 
 ```bash
-bash tools/dev/android/drop-in-model.sh /path/to/kit-folder        # checks, assembles, tests, builds
-bash tools/dev/android/drop-in-model.sh --status                   # what is bundled now
-bash tools/dev/android/drop-in-model.sh --restore-placeholder      # back to the placeholder
+bash tools/dev/android/drop-in-model.sh --l1-only /path/to/kit-folder   # checks, assembles, tests, builds
+bash tools/dev/android/drop-in-model.sh --status                      # what is bundled now
+bash tools/dev/android/drop-in-model.sh --restore-placeholder         # back to the placeholder
 ```
 
 Optional: `CF_ORT_PYTHON=/path/to/python3` (with `onnxruntime` and `numpy`) enables the desktop ONNX Runtime cross-check.
-The app ships one APK with the layer-1 model.
+The published kit has layer 1 only, so `--l1-only` is needed: it builds the lite edition (the default edition of every build),
+whose APKs are named `app-lite-debug.apk` and `app-lite-release.apk` (copied, with their SHA-256 sums, to
+`apps/android/build/model-dropin/out/<version>/`). The full edition (`-Papp.edition=full`) needs a kit with both layers.
 
 ## Release signing
 

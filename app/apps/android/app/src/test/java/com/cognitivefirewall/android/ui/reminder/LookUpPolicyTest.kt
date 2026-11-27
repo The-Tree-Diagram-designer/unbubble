@@ -24,6 +24,21 @@ class LookUpPolicyTest {
         for (e in SearchEngine.entries) assertFalse("no light variant", SearchUrls.url(e, "x").contains("udm="))
     }
 
+    /** Baidu is offered only in the Chinese UI; a stored Baidu choice is not used in the English UI (it asks again). */
+    @Test
+    fun baiduIsOfferedOnlyInTheChineseUi() {
+        assertEquals(listOf(SearchEngine.GOOGLE, SearchEngine.BING, SearchEngine.DUCKDUCKGO), offeredEngines(offerBaidu = false))
+        assertEquals(SearchEngine.entries.toList(), offeredEngines(offerBaidu = true))
+        assertEquals(null, usableEngine(SearchEngine.BAIDU, offerBaidu = false))
+        assertEquals(SearchEngine.BAIDU, usableEngine(SearchEngine.BAIDU, offerBaidu = true))
+        assertEquals(SearchEngine.BING, usableEngine(SearchEngine.BING, offerBaidu = false))
+        assertEquals(null, usableEngine(null, offerBaidu = true))
+        fun offers(dir: String): String = File(appDir, "src/main/res/$dir/bools.xml").readText()
+            .substringAfter("name=\"look_up_offers_baidu\">").substringBefore("<")
+        assertEquals("false", offers("values"))
+        assertEquals("true", offers("values-zh-rCN"))
+    }
+
     @Test
     fun noWarmUpNoPrefetchNoBindingAnywhere() {
         val sources = listOf("main", "debug", "release").flatMap { set ->

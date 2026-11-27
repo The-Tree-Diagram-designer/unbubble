@@ -52,7 +52,6 @@ import com.cognitivefirewall.android.ui.settings.GuideActions
 import com.cognitivefirewall.android.ui.setup.AccessibilitySteps
 import com.cognitivefirewall.android.ui.setup.BatteryGuide
 import com.cognitivefirewall.android.ui.setup.PixelNotes
-import com.cognitivefirewall.android.ui.topics.TopicsEditor
 import com.cognitivefirewall.android.ui.uiLocaleOf
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
@@ -101,7 +100,6 @@ fun OnboardingFlow(
         OnboardingStep.GLOBAL_DISCLOSURE -> {
             BackHandler { vm.declineGlobalDisclosure() }
             GlobalDisclosureScreen(
-                experimental = state.globalExperimental,
                 error = state.error,
                 onAgree = vm::agreeToGlobalDisclosure,
                 onNotNow = vm::declineGlobalDisclosure,
@@ -118,10 +116,6 @@ fun OnboardingFlow(
             step = step,
             scopeNote = stringResource(R.string.picker_scope_note),
         )
-        OnboardingStep.TOPICS -> {
-            BackHandler { vm.back() }
-            TopicsStepScreen(vm, state)
-        }
         OnboardingStep.NUDGES -> {
             BackHandler { vm.back() }
             NudgeChoiceScreen(vm, state, guide, reminderSettings, onReminderSettings)
@@ -189,7 +183,6 @@ private fun ChooseModeScreen(vm: OnboardingViewModel, state: OnboardingUiState) 
  */
 @Composable
 fun GlobalDisclosureScreen(
-    experimental: Boolean,
     error: OnboardingError?,
     onAgree: () -> Unit,
     onNotNow: () -> Unit,
@@ -226,7 +219,7 @@ private fun SubHeading(text: String) {
 }
 
 /**
- * What may be read (chosen apps, window screenshots on Android 14+, live captions experiment, overlay labels), that it
+ * What may be read (chosen apps, window screenshots on Android 14+, video text), that it
  * runs in the background also after a restart with nothing in the status bar, what stays on the device (digest), what
  * is kept (the flagged sentences, where they appear; all on the phone), best-effort redaction, how to pause / stop.
  */
@@ -244,9 +237,6 @@ fun DisclosureSections() {
     BodyText(stringResource(R.string.history_record_note))
     SubHeading(stringResource(R.string.disclosure_kept_title))
     BodyText(stringResource(R.string.disclosure_kept_body))
-    SubHeading(stringResource(R.string.disclosure_captions_title))
-    BodyText(stringResource(R.string.disclosure_captions_body))
-    // Overlay labels are not offered in this version, so the disclosure does not describe them.
     SubHeading(stringResource(R.string.disclosure_filter_title))
     BodyText(stringResource(R.string.disclosure_filter_body))
     SubHeading(stringResource(R.string.disclosure_stop_title))
@@ -254,26 +244,7 @@ fun DisclosureSections() {
 }
 
 /**
- * Step 4 "What should we check?": every topic checked by default, the two presets, the notes that scam
- * warnings ignore topics and that topics are estimated automatically and can be wrong. Saved (on device) on Continue.
- */
-@Composable
-private fun TopicsStepScreen(vm: OnboardingViewModel, state: OnboardingUiState) {
-    ScrollColumn {
-        StepLine(state.stepNumber, state.stepCount)
-        ScreenTitle(stringResource(R.string.topics_step_title))
-        BodyText(stringResource(R.string.topics_intro))
-        Section(null) {
-            TopicsEditor(state.nudgeDraft.enabledTopics, onToggle = vm::setTopicDraft, onPreset = vm::applyTopicPresetDraft)
-        }
-        NoteText(stringResource(R.string.topics_step_note))
-        PrimaryButton(onClick = vm::continueFromTopics, modifier = FullWidth) { Text(stringResource(R.string.action_continue)) }
-        SecondaryButton(onClick = vm::back, modifier = FullWidth) { Text(stringResource(R.string.action_back)) }
-    }
-}
-
-/**
- * Step 5: what a nudge is (OB1 / OB2), when nudges pop up (the three modes; default "all"), and whether to get the daily
+ * Step 4: what a nudge is (OB1 / OB2), when nudges pop up (the three modes; default "all"), and whether to get the daily
  * digest (off unless the user turns it on here). No overlay labels, no weekly digest preview and no score.
  */
 @Composable
@@ -341,7 +312,7 @@ private fun NudgeChoiceScreen(
 }
 
 /**
- * Step 6: send one sample nudge and ask whether it popped up at the top; if not, the per-brand steps to turn on
+ * Step 5: send one sample nudge and ask whether it popped up at the top; if not, the per-brand steps to turn on
  * banners for the nudge channel (not checked on every phone), with a button to that channel's settings.
  */
 @Composable
@@ -388,7 +359,7 @@ private fun bannerSteps(brand: com.cognitivefirewall.android.ui.setup.DeviceBran
 }
 
 /**
- * Step 8: keep it running: turn off "Pause app activity if unused" (Android may otherwise pause the app and take
+ * Step 7: keep it running: turn off "Pause app activity if unused" (Android may otherwise pause the app and take
  * back its permissions) and the per-brand battery guide. The "allow restricted
  * settings" help for sideloaded installs stays on the accessibility step, where Android shows that block.
  */

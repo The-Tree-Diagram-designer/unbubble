@@ -22,12 +22,12 @@ line in either language (see "Results" below and `../eval/`). Use it to study th
 
 | File | Where | sha256 |
 |---|---|---|
-| `student05-l1-base.int8b32a4.onnx` (327.6 MB) | `release-assets/` — **not in git** (over GitHub's 100 MB file limit). Attach it to a GitHub Release, or track it with Git LFS. | `506b7574a5c4c6eaca53717412bb099570fe3c92997f9034b8e5fae1b3e47777` |
+| `student05-l1-base.int8b32a4.onnx` (327.6 MB) | **Not in git** (over GitHub's 100 MB file limit): a file of the GitHub Release. | `506b7574a5c4c6eaca53717412bb099570fe3c92997f9034b8e5fae1b3e47777` |
 | `tokenizer.l1-base.json` | `kit/` | `197d4cc5…9178356` |
 | `student-manifest-2.l1-base.json` (heads, calibration temperatures, frozen thresholds, input layout) | `kit/` | `fc93725b…fa5f2e9` |
 | `text-golden-…jsonl`, `decoder-golden-…jsonl` (synthetic inputs and the expected model outputs, for checking a port) | `kit/` | see `SHA256SUMS` |
 
-To build the app with this model: `../app/tools/dev/android/drop-in-model.sh <folder holding the kit files and the .onnx>`
+To build the app with this model: `../app/tools/dev/android/drop-in-model.sh --l1-only <folder holding the kit files and the .onnx>`
 (see `../app/BUILDING.md`).
 
 ## How it was trained (plain words)
@@ -83,8 +83,8 @@ value" judgment reaches precision 84.6% and recall 74.9%. Results on every other
 
 ### Note: layer 2 and the two-layer cascade
 
-The app can run an optional second layer: a second model of the same kind, trained separately, with a provisional decision. Its
-model file is **not part of this release**. On the same sealed exam, layer 2 alone gave 116 nudges, 57 correct (precision 49.1%,
+The app's code can run an optional second layer (the full edition): a second model of the same kind, trained separately, with a
+provisional decision. The 0.1 preview APK does not include it, and its model file is **not part of this release**. On the same sealed exam, layer 2 alone gave 116 nudges, 57 correct (precision 49.1%,
 recall 36.5%, level-5 recall 35/73, evidence-call precision 56.0%); the cascade (units where layer 1 is not quiet, 19.2%, are passed
 to layer 2, whose verdict replaces layer 1's) gave 85 nudges, 46 correct (precision 54.1%, recall 29.5%, level-5 recall 31/73,
 evidence-call precision 62.4%). Neither meets the acceptance line in either language. Per-language numbers and the other test sets

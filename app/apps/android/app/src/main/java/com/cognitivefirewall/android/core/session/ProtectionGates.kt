@@ -34,14 +34,6 @@ fun globalPrerequisiteRejection(snapshot: ProtectionSnapshot): RejectionReason? 
 }
 
 /**
- * Authorization a user start requests when it names none: the accessibility reading
- * companion on Android (both scopes), ScreenCaptureKit on iOS.
- */
-@Deprecated("since contract 2.5.0 Selective Apps no longer selects the authorization; use requestedAuthorization")
-@Suppress("UNUSED_PARAMETER")
-fun sessionAuthorization(platform: Platform, selectiveApps: Boolean = false): SessionAuthorization = defaultSessionAuthorization(platform)
-
-/**
  * The authorization a START_SESSION_REQUESTED{authorization?} asks for in this snapshot, or null when the
  * request is malformed for it: iOS naming any (Android) authorization, or recording mode
  * (ANDROID_MEDIA_PROJECTION) under Selective Apps. Full-display frames cannot honour an allowlist, so

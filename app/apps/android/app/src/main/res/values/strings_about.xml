@@ -14,6 +14,8 @@
     <string name="about_models">Models: %1$s</string>
     <!-- %1$s / %2$s = the student ids of layer 1 / layer 2 -->
     <string name="about_model_layers">Layer 1: %1$s · Layer 2: %2$s</string>
+    <!-- %1$s = the student id of layer 1 (a build without a second layer) -->
+    <string name="about_model_layer1">Layer 1: %1$s</string>
     <!-- APK without a model bundle -->
     <string name="about_models_none">Models: not included in this build</string>
     <!-- The packaging placeholder bundle -->
@@ -28,8 +30,8 @@
     <string name="about_licenses">Open-source licenses</string>
     <!-- Settings: model state, StudentRuntime.status -->
     <string name="settings_model_not_ready">Model: not ready. Nothing is read or checked.</string>
-    <!-- Settings: layer 1 only, e.g. a low-memory phone -->
-    <string name="settings_model_layer1">Model: first layer only</string>
+    <!-- Settings: the layer-1 model is loaded -->
+    <string name="settings_model_layer1">Model ready</string>
     <!-- Settings: both layers -->
     <string name="settings_model_two_layers">Model: both layers</string>
     <!-- Settings › About and the About page: the full edition, BuildConfig.EDITION = full -->

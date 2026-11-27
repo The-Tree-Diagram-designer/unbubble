@@ -36,8 +36,8 @@ chmod 600 ~/.android-signing/keystore.properties
 
 - 放在仓库里的密钥或配置会被 Gradle 拒绝；`.gitignore` 也排除了 `*.jks`、`*.keystore`、`keystore.properties`。
   A key or properties file inside the repository is refused by Gradle, and `.gitignore` excludes `*.jks`, `*.keystore` and `keystore.properties`.
-- 没有这个文件时，release APK 会以**未签名**的形式生成（`app-release-unsigned.apk`）。
-  Without the file the release APK is built **unsigned** (`app-release-unsigned.apk`).
+- 没有这个文件时，release APK 会以**未签名**的形式生成（`app-lite-release-unsigned.apk`）。
+  Without the file the release APK is built **unsigned** (`app-lite-release-unsigned.apk`).
 
 ## 3. 打包 / Build
 
@@ -46,7 +46,7 @@ chmod 600 ~/.android-signing/keystore.properties
 ## 4. 核对 / Check
 
 ```
-apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+apksigner verify --print-certs app/build/outputs/apk/release/app-lite-release.apk
 ```
 
 把证书的 SHA-256 指纹和你自己记下的一致，再发布。/ Compare the certificate SHA-256 with the one you recorded before publishing.

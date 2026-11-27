@@ -24,9 +24,9 @@ class GuideRawCopiesTest {
 
     companion object {
         /** res/raw/how_it_works.md. */
-        const val EN_SHA256 = "c9d35ce9bbe6d2ad623d7be23b0bdbc2a33fd6368629e5b0d32d0aa12b482e92"
+        const val EN_SHA256 = "4e2c241c2404b0a1270972535b3362acd4fbada1d7d9ac81746d70ad7942b7eb"
 
         /** res/raw-zh-rCN/how_it_works.md. */
-        const val ZH_SHA256 = "20af2f41efdfaaef045f41964a3bff58d225aab3ef2cae0e863690eec874578d"
+        const val ZH_SHA256 = "5b8dd261fe58d2fac8c8a263911201cfbb7e4411b3bbb0b40549ca7339445f4d"
     }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Whether the look-up search engine choices include Baidu: only in the Chinese UI. -->
+    <bool name="look_up_offers_baidu">false</bool>
+</resources>

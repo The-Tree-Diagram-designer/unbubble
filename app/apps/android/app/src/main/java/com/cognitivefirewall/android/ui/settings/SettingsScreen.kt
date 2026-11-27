@@ -52,26 +52,24 @@ import com.cognitivefirewall.android.ui.model.PlatformStatus
 import com.cognitivefirewall.android.ui.onboarding.GlobalDisclosureScreen
 import com.cognitivefirewall.android.ui.onboarding.PrivacyDetailsScreen
 import com.cognitivefirewall.android.ui.text.grantStatusLabel
-import com.cognitivefirewall.android.ui.topics.TopicsEditor
 import com.cognitivefirewall.android.ui.text.settingsMessageLabel
 
-private enum class SettingsPage { MAIN, PRIVACY_DETAILS, GUIDE_NOTIFICATIONS, GUIDE_ACCESSIBILITY, GUIDE_USAGE_ACCESS, ABOUT, LICENSES, HOW_IT_DECIDES }
+private enum class SettingsPage { MAIN, PRIVACY_DETAILS, GUIDE_NOTIFICATIONS, GUIDE_ACCESSIBILITY, ABOUT, LICENSES, HOW_IT_DECIDES }
 
 private val FullWidth = Modifier
     .fillMaxWidth()
     .heightIn(min = MinTouch)
 
 /**
- * Settings, in the order people look for things: mode, apps + scope, nudge delivery + thresholds, how the reading
- * companion runs (always-on, window screenshots, live captions, method), permissions, privacy + delete data,
- * advanced (developer fallbacks, wake apps, counters), about. [onChooseApps] opens the app picker page.
+ * Settings, in the order people look for things: mode, apps + scope, nudge delivery, how the reading companion runs
+ * (always-on, window screenshots, video text, method), permissions, privacy + delete data, advanced (wake apps; the
+ * package-name fallback in debug builds only), about. [onChooseApps] opens the app picker page.
  */
 @Composable
 fun SettingsScreen(
     vm: SettingsViewModel,
     state: SettingsUiState,
     platform: PlatformStatus,
-    experimental: Boolean,
     guideActions: GuideActions,
     onChooseApps: () -> Unit = {},
     /** The reminder settings (pop-up modes, to-check delivery, digest notification, search engine). */
@@ -88,7 +86,6 @@ fun SettingsScreen(
     if (state.showGlobalDisclosure) {
         androidx.activity.compose.BackHandler { vm.declineGlobalDisclosure() }
         GlobalDisclosureScreen(
-            experimental = experimental,
             error = null,
             onAgree = vm::agreeGlobalDisclosure,
             onNotNow = vm::declineGlobalDisclosure,
@@ -100,7 +97,6 @@ fun SettingsScreen(
         SettingsPage.PRIVACY_DETAILS -> return PrivacyDetailsScreen(onBack = back)
         SettingsPage.GUIDE_NOTIFICATIONS -> return PermissionGuideScreen(PermissionGuide.NOTIFICATIONS, platform, guideActions, back)
         SettingsPage.GUIDE_ACCESSIBILITY -> return PermissionGuideScreen(PermissionGuide.ACCESSIBILITY, platform, guideActions, back)
-        SettingsPage.GUIDE_USAGE_ACCESS -> return PermissionGuideScreen(PermissionGuide.USAGE_ACCESS, platform, guideActions, back)
         // About (version, models, law, offline) and its open-source licenses page (AboutScreens.kt).
         SettingsPage.ABOUT -> return AboutScreen(
             onLicenses = { page = SettingsPage.LICENSES.name },
@@ -123,23 +119,22 @@ fun SettingsScreen(
     ) {
         ScreenTitle(stringResource(R.string.settings_title))
         state.message?.let { MessageCard(stringResource(settingsMessageLabel(it)), onDismiss = vm::dismissMessage) }
-        ModeSection(vm, state, experimental)
+        ModeSection(vm, state)
         if (state.mode == PrivacyMode.GLOBAL_PROTECTION) AppsSection(vm, state, onChooseApps)
         // The three pop-up modes (no instant / pop-up switches, no threshold sliders).
         reminderSettings?.let { com.cognitivefirewall.android.ui.reminder.ReminderSettingsSection(it, onReminderSettings, wrongMarks) }
         lookUpSettings?.invoke()
-        // No overlay labels and no weekly digest counts in this version, so the "Nudges" section (digest counts switch,
-        // overlay and opinion labels) has no entry.
-        TopicsSection(vm, state)
         AlertsSection(vm, state)
         if (state.mode == PrivacyMode.GLOBAL_PROTECTION) CaptureSection(vm, state, platform)
         PermissionsSection(platform) { page = it.name }
         PrivacySection(vm, state) { page = SettingsPage.PRIVACY_DETAILS.name }
         if (state.mode == PrivacyMode.GLOBAL_PROTECTION) {
-            GrantsSection(vm, state)
-            WakeAppsSection(vm, state)
+            // Typed package names are a developer tool: debug builds only (the picker is the way to choose apps).
+            if (com.cognitivefirewall.android.BuildConfig.DEBUG) GrantsSection(vm, state)
+            if (wakeAppsSectionShown(com.cognitivefirewall.android.BuildConfig.DEBUG, state.wakeApps)) {
+                WakeAppsSection(vm, state, canAdd = com.cognitivefirewall.android.BuildConfig.DEBUG)
+            }
         }
-        UsageSection(vm, state)
         Section(stringResource(R.string.settings_about_title)) {
             // The model state (StudentRuntime.status via PlatformStatus.model).
             BodyText(stringResource(modelStateLabel(platform.model)))
@@ -153,8 +148,7 @@ fun SettingsScreen(
 }
 
 @Composable
-@Suppress("UNUSED_PARAMETER")
-private fun ModeSection(vm: SettingsViewModel, state: SettingsUiState, experimental: Boolean) {
+private fun ModeSection(vm: SettingsViewModel, state: SettingsUiState) {
     Section(stringResource(R.string.settings_mode_section)) {
         NoteText(stringResource(R.string.settings_mode_switch_note))
         // Selected = the mode the user already chose (never a default). Tapping the other one asks first.
@@ -217,57 +211,6 @@ private fun AppsSection(vm: SettingsViewModel, state: SettingsUiState, onChooseA
     }
 }
 
-/**
- * Each delivery form is user-selectable; the digest stays on this device. Nudge threshold default 75 on factual and mixed
- * claims; the note says the default balances catching more claims against occasional false
- * prompts and that raising it shows fewer prompts.
- */
-@Composable
-private fun NudgesSection(vm: SettingsViewModel, state: SettingsUiState) {
-    val p = state.nudgePreferences
-    Section(stringResource(R.string.settings_nudges_title)) {
-        // "Instant nudges" and "Pop-up nudges" are covered by the pop-up modes (ReminderSettingsSection).
-        SwitchRow(stringResource(R.string.settings_reading_digest), stringResource(R.string.settings_reading_digest_desc), p.readingDigest, onChange = vm::setReadingDigest)
-        state.digestSummary?.let { d ->
-            NoteText(stringResource(R.string.settings_digest_summary, d.itemsAnalyzed.toInt(), d.nudges.toInt(), d.opinionLabels.toInt(), d.scamAlerts.toInt()))
-        }
-        SwitchRow(stringResource(R.string.settings_overlay_labels), stringResource(R.string.settings_overlay_labels_desc), p.overlayLabels, onChange = vm::setOverlayLabels)
-        // Opinion / satire / quotation chips can be switched off separately (overlay surface only).
-        SwitchRow(stringResource(R.string.settings_opinion_labels), stringResource(R.string.settings_opinion_labels_desc), p.opinionLabels, enabled = p.overlayLabels, onChange = vm::setOpinionLabels)
-        // No evidence-gap threshold slider (the law path has no score); the stored value is untouched.
-    }
-}
-
-/** Which topics get nudges, labels and digest entries (saved at once, on this device only). */
-@Composable
-private fun TopicsSection(vm: SettingsViewModel, state: SettingsUiState) {
-    Section(stringResource(R.string.topics_title)) {
-        NoteText(stringResource(R.string.topics_intro))
-        TopicsEditor(state.nudgePreferences.enabledTopics, onToggle = vm::setTopicEnabled, onPreset = vm::applyTopicPreset)
-    }
-}
-
-/** The Home "Choose topics" page: the same editor as Settings, full screen. */
-@Composable
-fun TopicsPage(vm: SettingsViewModel, state: SettingsUiState, onBack: () -> Unit) {
-    androidx.activity.compose.BackHandler(onBack = onBack)
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        ScreenTitle(stringResource(R.string.topics_title))
-        BodyText(stringResource(R.string.topics_intro))
-        Section(null) { TopicsEditor(state.nudgePreferences.enabledTopics, onToggle = vm::setTopicEnabled, onPreset = vm::applyTopicPreset) }
-        NoteText(stringResource(R.string.topics_step_note))
-        SecondaryButton(onClick = onBack, modifier = FullWidth) { Text(stringResource(R.string.action_back)) }
-    }
-}
-
-private const val CAPTIONS_API = 33
-
 /** Scam warnings: their own switch and threshold (default 80, precision first), separate from nudges. */
 @Composable
 private fun AlertsSection(vm: SettingsViewModel, state: SettingsUiState) {
@@ -277,7 +220,7 @@ private fun AlertsSection(vm: SettingsViewModel, state: SettingsUiState) {
     }
 }
 
-/** How the reading companion runs: always-on, Auto Scan, window screenshots, live captions, capture method. */
+/** How the reading companion runs: always-on, Auto Scan, window screenshots, video text, capture method. */
 @Composable
 private fun CaptureSection(vm: SettingsViewModel, state: SettingsUiState, platform: PlatformStatus) {
     val f = state.captureFeatures
@@ -308,14 +251,6 @@ private fun CaptureSection(vm: SettingsViewModel, state: SettingsUiState, platfo
             enabled = WindowShotPlanner.supported(state.sdkInt),
             onChange = vm::setVideoSubtitles,
         )
-        SwitchRow(
-            title = stringResource(R.string.settings_live_captions),
-            description = stringResource(R.string.settings_live_captions_desc),
-            checked = f.liveCaptions,
-            enabled = state.sdkInt >= CAPTIONS_API,
-            onChange = vm::setLiveCaptions,
-        )
-        if (state.sdkInt in 1 until CAPTIONS_API) NoteText(stringResource(R.string.settings_live_captions_unsupported))
         HorizontalDivider()
         Text(stringResource(R.string.settings_method_title), style = MaterialTheme.typography.titleSmall)
         NoteText(stringResource(R.string.settings_capture_note))
@@ -383,8 +318,14 @@ private fun GrantsSection(vm: SettingsViewModel, state: SettingsUiState) {
     }
 }
 
+/**
+ * Wake apps are added by typing a package name, a developer tool: debug builds show the whole section; release builds
+ * show it only to list and remove wake apps that are already stored (there is no other way to add one).
+ */
+internal fun wakeAppsSectionShown(debugBuild: Boolean, stored: Collection<String>): Boolean = debugBuild || stored.isNotEmpty()
+
 @Composable
-private fun WakeAppsSection(vm: SettingsViewModel, state: SettingsUiState) {
+private fun WakeAppsSection(vm: SettingsViewModel, state: SettingsUiState, canAdd: Boolean) {
     var pkg by remember { mutableStateOf("") }
     Section(stringResource(R.string.settings_wake_title)) {
         NoteText(stringResource(R.string.settings_wake_desc))
@@ -397,22 +338,24 @@ private fun WakeAppsSection(vm: SettingsViewModel, state: SettingsUiState) {
                 TextButton(onClick = { vm.removeWakeApp(p) }, modifier = Modifier.heightIn(min = MinTouch)) { Text(stringResource(R.string.action_remove)) }
             }
         }
-        OutlinedTextField(
-            value = pkg,
-            onValueChange = { pkg = it.take(256) },
-            label = { Text(stringResource(R.string.wake_add_label)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        SecondaryButton(
-            onClick = {
-                vm.addWakeApp(pkg)
-                pkg = ""
-            },
-            enabled = pkg.isNotBlank(),
-            modifier = FullWidth,
-        ) { Text(stringResource(R.string.action_add)) }
+        if (canAdd) {
+            OutlinedTextField(
+                value = pkg,
+                onValueChange = { pkg = it.take(256) },
+                label = { Text(stringResource(R.string.wake_add_label)) },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SecondaryButton(
+                onClick = {
+                    vm.addWakeApp(pkg)
+                    pkg = ""
+                },
+                enabled = pkg.isNotBlank(),
+                modifier = FullWidth,
+            ) { Text(stringResource(R.string.action_add)) }
+        }
     }
 }
 
@@ -428,10 +371,6 @@ private fun PermissionsSection(platform: PlatformStatus, open: (SettingsPage) ->
             status = stringResource(accessibilityStatusLabel(platform)),
         ) { open(SettingsPage.GUIDE_ACCESSIBILITY) }
         if (platform.showRestrictedSettingsHelp) NoteText(stringResource(R.string.guide_restricted_title))
-        PermissionRow(
-            name = stringResource(R.string.perm_usage_access),
-            status = stringResource(R.string.perm_status_not_used),
-        ) { open(SettingsPage.GUIDE_USAGE_ACCESS) }
     }
 }
 
@@ -462,18 +401,6 @@ private fun PrivacySection(vm: SettingsViewModel, state: SettingsUiState, openDe
         // No separate digest-count delete ("Delete all local data" clears those counts).
         SecondaryButton(onClick = vm::requestDeleteAllData, modifier = FullWidth) { Text(stringResource(R.string.action_delete_all_data)) }
         NoteText(stringResource(R.string.settings_history_note))
-    }
-}
-
-@Composable
-private fun UsageSection(vm: SettingsViewModel, state: SettingsUiState) {
-    val u = state.usage
-    Section(stringResource(R.string.settings_usage_title)) {
-        BodyText(stringResource(R.string.usage_history_rows, u.historyRows))
-        BodyText(stringResource(R.string.usage_manual, u.manualRequested.toInt()))
-        BodyText(stringResource(R.string.usage_auto_observations, u.automaticObservations.toInt()))
-        NoteText(stringResource(R.string.usage_note))
-        TextButton(onClick = vm::refreshUsage, modifier = Modifier.heightIn(min = MinTouch)) { Text(stringResource(R.string.action_refresh)) }
     }
 }
 
@@ -511,14 +438,6 @@ private fun SettingsDialogs(vm: SettingsViewModel, state: SettingsUiState) {
             onDismiss = vm::dismissDialog,
             consent = true,
         )
-        SettingsDialog.ConfirmLiveCaptions -> ConfirmDialog(
-            title = stringResource(R.string.dialog_live_captions_title),
-            body = stringResource(R.string.dialog_live_captions_body),
-            confirmLabel = stringResource(R.string.action_agree),
-            onConfirm = vm::agreeLiveCaptions,
-            onDismiss = vm::dismissDialog,
-            consent = true,
-        )
         is SettingsDialog.ConfirmSensitiveAllow -> ConfirmDialog(
             title = stringResource(R.string.sensitive_confirm_title),
             body = d.appId + "\n\n" + stringResource(R.string.sensitive_confirm_body),
@@ -526,21 +445,6 @@ private fun SettingsDialogs(vm: SettingsViewModel, state: SettingsUiState) {
             onConfirm = vm::confirmSensitiveAllow,
             onDismiss = vm::dismissDialog,
             consent = true,
-        )
-        SettingsDialog.ConfirmOverlayLabels -> ConfirmDialog(
-            title = stringResource(R.string.dialog_overlay_title),
-            body = stringResource(R.string.dialog_overlay_body),
-            confirmLabel = stringResource(R.string.action_agree),
-            onConfirm = vm::agreeOverlayLabels,
-            onDismiss = vm::dismissDialog,
-            consent = true,
-        )
-        SettingsDialog.ConfirmDeleteDigest -> ConfirmDialog(
-            title = stringResource(R.string.settings_delete_digest),
-            body = stringResource(R.string.digest_delete_body),
-            confirmLabel = stringResource(R.string.action_delete),
-            onConfirm = vm::confirmDeleteDigest,
-            onDismiss = vm::dismissDialog,
         )
         SettingsDialog.ConfirmDeleteHistory -> ConfirmDialog(
             title = stringResource(R.string.dialog_delete_history_title),

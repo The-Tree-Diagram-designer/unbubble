@@ -55,7 +55,7 @@ fun <T> GuardedRead<T>.valueOrNull(): T? = (this as? GuardedRead.Read<T>)?.value
  * After the read everything is re-checked; if the foreground, the gates or the epoch changed during the
  * read, the result is discarded (never returned). This is the single guarded function for reads of the
  * foreground app's nodes: visible text, and node structure (bounds/class/text length) for window
- * screenshots. Caption windows have their own guard ([CaptionReadGuard]).
+ * screenshots.
  */
 class NodeReadGuard(
     private val snapshot: () -> ProtectionSnapshot,
@@ -95,42 +95,5 @@ class NodeReadGuard(
             return GuardedRead.Refused(NodeReadRefusal.CHANGED_DURING_READ)
         }
         return GuardedRead.Read(value)
-    }
-}
-
-/** Node access for ONE caption window (by AccessibilityWindowInfo id). Production: AccessibilityNodeAccess.kt. */
-interface CaptionNodeAccess<N> {
-    /** The root of window [windowId] if it is still listed (content of that window only). */
-    fun windowRoot(windowId: Int): N?
-
-    fun packageOf(node: N): String?
-
-    fun release(node: N)
-}
-
-/**
- * The live-caption experiment's read path. The caption window's text may be read
- * ONLY when, at that instant, [plan] (a fresh getWindows() sample + LiveCaptionPolicy) still says Read for
- * the same caption window and the same permitted app underneath, and the retrieved root belongs to an
- * active caption source. Everything is re-checked after the read (app switch, lock, pause, new epoch).
- */
-class CaptionReadGuard(
-    private val snapshot: () -> ProtectionSnapshot,
-    private val plan: () -> CaptionPlan,
-) {
-    fun <N> readIfPermitted(captionWindowId: Int, expectedApp: String, access: CaptionNodeAccess<N>, read: (N) -> String?): String? {
-        fun stillPermitted(): Boolean = plan().let { it is CaptionPlan.Read && it.captionWindowId == captionWindowId && it.appId == expectedApp }
-        if (!stillPermitted()) return null
-        val epoch = snapshot().session.epoch
-        val root = access.windowRoot(captionWindowId) ?: return null
-        val text: String?
-        try {
-            if (access.packageOf(root) !in CaptionSources.ACTIVE_PACKAGES) return null
-            text = read(root)
-        } finally {
-            access.release(root)
-        }
-        if (snapshot().session.epoch != epoch || !stillPermitted()) return null
-        return text
     }
 }

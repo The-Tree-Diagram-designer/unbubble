@@ -2,10 +2,10 @@ Unbubble uses the open-source software and models below. Everything runs on this
 
 == 1. Unbubble's own on-device models ==
 
-Unbubble models (STUDENT-05, layer 1 and layer 2 weights bundled in this app)
+Unbubble models (STUDENT-05; this app bundles the layer-1 weights)
 License: Apache License 2.0 (see "Apache License 2.0" below). These weights are modified versions of the base models in section 3: we fine-tuned them on our own labelled data, added new output heads, quantized them to int8 and exported them to ONNX.
 - Layer 1 is fine-tuned from jhu-clsp/mmBERT (MIT License).
-- Layer 2 is fine-tuned from BidirLM/BidirLM-0.6B-Base (Apache License 2.0); if this build carries the merged variant, it is also merged with Qwen/Qwen3Guard-Gen-0.6B, with Qwen/Qwen3-0.6B-Base as the common anchor (both Apache License 2.0).
+- Layer 2 is not bundled in this app. A build that carries it (the full edition) uses weights fine-tuned from BidirLM/BidirLM-0.6B-Base (Apache License 2.0), in the merged variant also merged with Qwen/Qwen3Guard-Gen-0.6B, with Qwen/Qwen3-0.6B-Base as the common anchor (both Apache License 2.0).
 
 == 2. Software ==
 
@@ -64,14 +64,14 @@ Note: the tokenizer vocabulary comes from Gemma 2.
 
 BidirLM-0.6B-Base (BidirLM/BidirLM-0.6B-Base, revision a6c88fa4)
 License: Apache License 2.0. https://huggingface.co/BidirLM/BidirLM-0.6B-Base
-Built on Qwen3-0.6B; layer 2 uses the Qwen3 tokenizer.
+Built on Qwen3-0.6B. Used only by a build that carries layer 2 (with the Qwen3 tokenizer); not in this app.
 
 Qwen3-0.6B-Base and Qwen3Guard-Gen-0.6B (Qwen/Qwen3-0.6B-Base, Qwen/Qwen3Guard-Gen-0.6B)
 Copyright Alibaba Cloud (Qwen team)
 License: Apache License 2.0.
 https://huggingface.co/Qwen/Qwen3-0.6B-Base
 https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B
-(Qwen3Guard-Gen-0.6B is used only by the merged layer-2 variant.)
+(Used only by a build that carries layer 2; Qwen3Guard-Gen-0.6B only by its merged variant. Not in this app.)
 
 == MIT License ==
 

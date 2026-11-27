@@ -8,7 +8,7 @@
     <string name="app_name">戳泡泡</string>
 
     <!-- Accessibility service description shown in system settings -->
-    <string name="a11y_service_description">只有当你选择“自动模式”并在应用中同意其说明，或设置了“唤醒应用”时，戳泡泡才会使用此服务。开启后，它会在后台持续运行（手机重启后也是如此），直到你在应用中暂停或停止它；状态栏中不显示任何内容。它会检查前台是哪个应用（包名、窗口类型和位置）。会话期间，它只读取你的范围所允许的应用中的可见文字：使用“仅限所选应用”时只读取你明确允许的应用；使用“除敏感应用外的所有应用”时读取除敏感应用外的所有应用。银行、支付、加密货币、密码管理和身份验证类应用以及系统设置从不被读取；即时通讯、短信和电子邮件类应用只有在你逐个确认后才会被读取；阅读和文学类应用从不被读取；电话、通讯录和系统安全类应用除非你逐个允许，否则始终被排除。对于可读文字很少的图片或视频，它可能只对该应用的窗口截图（Android 14 及更高版本），并在本设备上识别其中的文字；标记为安全的窗口从不被截取，截图从不保存。仅用于“唤醒应用”时不读取任何文字。它从不读取你输入的内容或密码字段。可选实验：它可以读取系统实时字幕的文字（通话期间从不读取）；它从不录制音频。全部处理都在这台手机上完成：戳泡泡没有联网权限，不发送任何内容。它只保存标出的句子，存在这台手机上，你可以在 App 里删除。原句会出现在系统通知里。结果是初步的，未经事实核查。实验性版本。</string>
+    <string name="a11y_service_description">只有当你选择“自动模式”并在应用中同意其说明，或设置了“唤醒应用”时，戳泡泡才会使用此服务。开启后，它会在后台持续运行（手机重启后也是如此），直到你在应用中暂停或停止它；状态栏中不显示任何内容。它会检查前台是哪个应用（包名、窗口类型和位置）。会话期间，它只读取你的范围所允许的应用中的可见文字：使用“仅限所选应用”时只读取你明确允许的应用；使用“除敏感应用外的所有应用”时读取除敏感应用外的所有应用。银行、支付、加密货币、密码管理和身份验证类应用以及系统设置从不被读取；即时通讯、短信和电子邮件类应用只有在你逐个确认后才会被读取；阅读和文学类应用从不被读取；电话、通讯录和系统安全类应用除非你逐个允许，否则始终被排除。对于可读文字很少的图片或视频，它可能只对该应用的窗口截图（Android 14 及更高版本），并在本设备上识别其中的文字；标记为安全的窗口从不被截取，截图从不保存。仅用于“唤醒应用”时不读取任何文字。它从不读取你输入的内容或密码字段。它从不录制音频。全部处理都在这台手机上完成：戳泡泡没有联网权限，不发送任何内容。它只保存标出的句子，存在这台手机上，你可以在 App 里删除。原句会出现在系统通知里。结果是初步的，未经事实核查。预览版。</string>
 
     <string name="channel_status_name">戳泡泡状态</string>
     <string name="channel_status_desc">仅用于屏幕录制模式：显示录制和分析已开启，并提供“暂停”和“停止”。无障碍模式从不显示此通知。</string>
@@ -58,7 +58,6 @@
     <string name="action_deny">拒绝</string>
     <string name="action_delete">删除</string>
     <string name="action_switch">切换</string>
-    <string name="action_refresh">刷新</string>
     <string name="action_clear">清除</string>
 
     <string name="nav_home">首页</string>
@@ -74,9 +73,6 @@
     <string name="mode_private_title">私密模式</string>
     <string name="mode_private_body">不进行被动录屏。只分析你主动分享的文字、链接、图片或截图。</string>
     <string name="mode_not_chosen">未选择</string>
-    <string name="global_experimental_label">自动模式在此设备上为实验性功能</string>
-    <string name="global_experimental_detail">尚未在真实设备上验证。</string>
-    <string name="global_experimental_joined">%1$s。%2$s</string>
     <string name="global_unavailable">此系统或设备不支持自动模式。私密模式和手动分析仍可使用。</string>
     <string name="review_privacy_details">查看隐私详情</string>
     <string name="onboarding_choose_first">请选择一种模式后继续。</string>
@@ -111,7 +107,6 @@
     <string name="privacy_history_body">提醒记录在这台手机上保存每一句被提醒的原句，连同所在 App、时间和理由，最多保存 90 天，之后自动删除。已检查内容的指纹（不是文字）最多保存 30 天，用来避免重复检查。每日摘要只保存计数。不保存图片，也不保存其他文字。不上传，不进云备份。你可以在提醒记录里删除一条，或在“设置 › 删除全部本地数据”里全部删除；卸载戳泡泡会全部清空。</string>
     <string name="privacy_no_analytics">没有分析统计、广告或追踪 SDK，本应用也没有联网权限。设备端计数（仅数字）从不离开这台手机。</string>
     <string name="privacy_not_fact_check">结果是依据固定规则和手机上的模型给出的初步提示，并不是对内容真假的判定。未经事实核查。</string>
-    <string name="privacy_build_status">此实验性构建仅经过编译和单元测试，尚未在模拟器或真实设备上运行。</string>
 
     <string name="home_title">戳泡泡</string>
     <string name="home_mode">模式：%1$s</string>
@@ -171,10 +166,6 @@
     <string name="settings_auto_scan_desc">在会话期间自动分析你正在查看的内容。关闭自动扫描后不会分析任何内容，但会话会持续到你轻点“停止”。</string>
     <string name="settings_alerts">自动提醒</string>
     <string name="settings_alerts_desc">遇到要你转账、交验证码或密码这类明显的诈骗手法时，弹出诈骗提醒。关掉后，手动分析照样可以用。</string>
-    <string name="settings_threshold">提醒阈值：%1$d</string>
-    <string name="settings_threshold_default">默认值：80</string>
-    <string name="settings_threshold_tradeoff">数值越低，提醒越多，误报也越多；数值越高，提醒越少，但可能漏掉有风险的内容。默认值 80 倾向于更少、更有把握的提醒。它在 1,000 条样本文本的测试后保留，这些样本的标注尚未经过人工审核，所以并不是经过证明的数值。修改阈值不会重新分析任何内容。</string>
-    <string name="cd_threshold_slider">提醒阈值，0 到 100</string>
     <string name="grants_empty">暂无应用决定。会话期间打开新应用时，可能会询问你是否允许。在你允许之前不会读取任何内容。</string>
     <string name="grants_add_label">包名，例如 com.example.news</string>
     <string name="grants_add_allow">允许此应用</string>
@@ -199,13 +190,11 @@
     <string name="settings_permissions_title">权限</string>
     <string name="perm_notifications">通知</string>
     <string name="perm_accessibility">无障碍服务</string>
-    <string name="perm_usage_access">使用情况访问权限</string>
     <string name="perm_status_granted">已允许</string>
     <string name="perm_status_not_granted">未允许</string>
     <string name="perm_status_connected">已开启并已连接</string>
     <string name="perm_status_enabled_not_connected">已开启，尚未连接</string>
     <string name="perm_status_off">关闭</string>
-    <string name="perm_status_not_used">此构建不使用</string>
     <string name="action_review_permission">查看</string>
     <string name="cd_review_permission">查看%1$s</string>
     <string name="guide_disclosure_before">请先阅读。只有在你轻点下方按钮后才会打开 Android 设置。</string>
@@ -219,8 +208,6 @@
     <string name="guide_restricted_title">如果 Android 提示“受限设置”</string>
     <string name="guide_restricted_body">从应用商店以外安装的应用可能无法开启无障碍服务。请打开戳泡泡的“应用信息”，轻点右上角的 ⋮ › “允许受限制的设置”，确认后再在无障碍设置中重新开启该服务。戳泡泡只读取你的范围所允许的应用。</string>
     <string name="guide_open_app_info">打开应用信息</string>
-    <string name="guide_usage_title">使用情况访问权限</string>
-    <string name="guide_usage_body">使用情况访问权限可以让应用看到你在何时使用了哪些应用（应用名称和时间，从不包含内容）。戳泡泡只可能把它用作检查前台应用的可选辅助手段。此构建不使用也不请求该权限，因此无需开启。如果将来的构建需要，本页面会先说明原因，再带你前往设置。</string>
     <string name="settings_privacy_title">隐私</string>
     <string name="action_privacy_details">隐私详情</string>
     <string name="action_revoke_consent">撤销自动模式同意</string>
@@ -232,12 +219,6 @@
     <string name="dialog_delete_history_title">要删除本设备上的全部历史记录吗？</string>
     <string name="dialog_delete_history_body">这会删除提醒记录和历史记录里的全部条目，连同你的反馈，且无法撤消。</string>
     <string name="settings_history_note">提醒记录在这台手机上保存被提醒的原句、所在 App、时间和理由，最多 90 天。已检查内容的指纹（不含文字）最多保存 30 天。不保存图片。不上传，不进云备份。</string>
-    <string name="settings_usage_title">用量</string>
-    <string name="usage_history_rows">本地历史记录条数：%1$d</string>
-    <string name="usage_manual">App 启动以来请求的手动分析次数：%1$d</string>
-    <string name="usage_auto_observations">App 启动以来的自动观察次数：%1$d</string>
-    <string name="usage_auto_sent">应用启动以来的自动检查次数：%1$d</string>
-    <string name="usage_note">仅为数字，保存在本设备上，App 重启后清零。不上传任何内容；没有分析统计。</string>
     <string name="msg_history_deleted">本地历史记录已删除。</string>
     <string name="msg_invalid_package">不是有效的 Android 包名。</string>
     <string name="msg_never_scan_package">此应用永远不会被扫描（系统界面或戳泡泡本身）。</string>
@@ -261,9 +242,6 @@
     <string name="manual_analyzing">正在分析…</string>
     <string name="manual_footer">仅为初步风险检查。未经事实核查。</string>
     <string name="result_title">结果</string>
-    <string name="result_suspicion">已检查有没有诈骗特征 · 未经事实核查</string>
-    <string name="headline_potentially_misleading">可能存在误导的说法</string>
-    <string name="headline_possible_scam">疑似诈骗提醒</string>
     <string name="result_no_fact_check">未进行独立事实核查</string>
     <string name="result_not_analyzed_no_text">未分析——没有可读取的文字</string>
     <string name="result_not_ported_body">没有任何内容离开这台手机。未进行独立事实核查。</string>
@@ -299,42 +277,11 @@
     <string name="reason_budget_exhausted">今日分析额度已用完，请稍后再试</string>
     <string name="reason_no_claim">这里没有需要评估的说法</string>
 
-    <string name="category_payment_or_transfer_request">付款或转账请求</string>
-    <string name="category_credential_or_otp_request">索要密码或验证码</string>
-    <string name="category_impersonation">冒充身份</string>
-    <string name="category_urgency_or_secrecy_pressure">催促或要求保密</string>
-    <string name="category_guaranteed_investment">保本高收益投资</string>
-    <string name="category_miracle_cure_or_health_misinformation">神奇疗效或健康说法</string>
-    <string name="category_unsupported_extraordinary_claim">缺乏依据的惊人说法</string>
-    <string name="category_misleading_citation">误导性引用</string>
-    <string name="category_missing_context">缺少背景信息</string>
-
-    <string name="history_title">历史记录</string>
-    <string name="history_intro">保存：时间、显示了什么、发现的问题或类别、来源、模型版本和你的反馈。已显示内容的简短摘录在本设备上加密保存 24 小时后删除。不保存其他文字，也不保存图片。</string>
-    <string name="history_empty">暂无历史记录。</string>
-    <string name="history_score">已显示</string>
-    <string name="history_not_rated">未评分</string>
-    <string name="history_source">来源：%1$s</string>
-    <string name="source_manual">手动</string>
-    <string name="source_shared">分享</string>
-    <string name="source_android_screen">屏幕（自动模式）</string>
-    <string name="source_ios_screen">屏幕（iOS）</string>
-    <string name="source_unknown">未知</string>
-    <string name="history_model">模型：%1$s · 评分标准：%2$s</string>
-    <string name="history_no_category">无类别</string>
-    <string name="history_origin_manual">手动分析</string>
-    <string name="history_origin_auto">自动</string>
-    <string name="history_unknown_time">时间未知</string>
-
     <!-- Capture status, resume CTA -->
     <string name="status_scope_reading">无障碍模式</string>
     <string name="resume_title">轻点以恢复</string>
     <string name="resume_text">重启后戳泡泡未在运行。轻点打开戳泡泡，然后在应用内轻点“开启”。在你这样做之前不会开始任何操作。</string>
     <string name="tile_recording_label">开始屏幕录制模式</string>
-    <string name="disclosure_captions_title">实时字幕（可选实验）</string>
-    <string name="disclosure_captions_body">默认关闭。如果你开启 Android 实时字幕，并在“设置”中启用“读取系统实时字幕（实验性）”，屏幕上显示的字幕文字会像其他可见文字一样被读取，且仅在其下方的应用被允许时读取，电话或语音通话期间从不读取。实时字幕会为正在播放的任何音频生成字幕，因此在后台播放的其他应用的音频字幕也可能被读取。戳泡泡从不录制或接收音频。</string>
-    <string name="disclosure_overlay_title">悬浮标签（实验性，默认关闭）</string>
-    <string name="disclosure_overlay_body">仅当你在设置中开启（并另行确认）后：可能会通过无障碍服务在内容旁边显示一个固定措辞的小标签，例如“这是观点 · 未经事实核查”。标签无法点按，从不遮挡输入框，几秒后自动消失。</string>
     <string name="scope_all_apps_title">除敏感应用外的所有应用</string>
     <string name="scope_all_apps_body">读取会话期间你打开的所有应用，敏感应用除外：银行、支付、密码管理及类似应用从不被读取，即时通讯应用除非你逐个确认，否则始终被排除。这需要你明确选择。</string>
     <string name="settings_scope_title">范围</string>
@@ -350,11 +297,6 @@
     <string name="settings_window_shots">图片和视频的窗口截图</string>
     <string name="settings_window_shots_desc">当你停留在可读文字很少的图片或视频上时，只对该应用的窗口截图，在本设备上识别文字并立即丢弃图像。从不保存或上传。每秒最多一次。</string>
     <string name="settings_window_shots_unsupported">需要 Android 14 或更高版本。</string>
-    <string name="settings_live_captions">读取系统实时字幕（实验性）</string>
-    <string name="settings_live_captions_desc">默认关闭。在其下方的应用被允许时读取 Android 实时字幕的文字。通话期间暂停。从不录制音频。尚未在大多数设备上测试。</string>
-    <string name="settings_live_captions_unsupported">需要 Android 13 或更高版本。</string>
-    <string name="dialog_live_captions_title">读取系统实时字幕？</string>
-    <string name="dialog_live_captions_body">实验性功能。如果你开启 Android 实时字幕，戳泡泡会读取屏幕上显示的字幕文字，且仅在字幕下方的应用被你的范围允许时读取，电话或语音通话期间从不读取，用于检查视频中的口头说法。实时字幕会为正在播放的任何音频生成字幕，因此在后台播放的其他应用的音频字幕也可能被读取。戳泡泡从不录制或接收音频：字幕由系统功能在你的手机上生成。字幕文字与其他可见文字的处理方式相同：先尽力遮盖，再在这台手机上检查。支持的字幕应用有限，且尚未在大多数设备上测试。需要 Android 13 或更高版本。</string>
     <string name="action_agree">同意</string>
     <string name="home_scope_all_apps">范围：除敏感应用外的所有应用（银行、支付和密码类应用从不被读取；即时通讯类应用只有在你确认后才会被读取）</string>
     <string name="home_method_reading">“开启”使用：无障碍模式</string>
@@ -366,10 +308,6 @@
     <string name="channel_nudges_name">提醒</string>
     <!-- Nudge channel description -->
     <string name="channel_nudges_desc">看到关系重大、又缺依据的说法时弹出，点开能看到是哪一句。不出声，不振动。初步结果，不是事实核查。</string>
-    <!-- Quiet nudge channel name -->
-    <string name="channel_nudges_quiet_name">提醒（不弹出）</string>
-    <!-- Quiet nudge channel description -->
-    <string name="channel_nudges_quiet_desc">不弹出的提醒放在这里：只留在通知栏，不弹出，不出声。</string>
     <string name="nudge_public_title">1 条提醒</string>
     <!-- 锁屏上的诈骗提醒（标题为 app_name）。 -->
     <string name="alert_public_text">诈骗风险提醒</string>
@@ -391,44 +329,13 @@
     <string name="problem_certainty">说得太绝对</string>
     <string name="problem_extraordinary">说法惊人</string>
     <string name="problem_context">缺少背景</string>
-    <string name="history_kind_nudge">提醒</string>
-    <string name="history_kind_label">已显示标签</string>
-    <string name="history_kind_analyzed">已分析，未提示</string>
-    <string name="history_excerpt_note">摘录只加密保存在本机，显示 24 小时后自动删除。</string>
-    <string name="history_excerpt_deleted">无摘录（摘录只保留 24 小时）。</string>
-    <string name="history_unverified_not_recorded">未记录（较早版本的记录）。</string>
-    <!-- Onboarding example of a nudge notification (an example item; nothing was read). -->
-    <string name="nudge_preview_app">新闻应用</string>
-    <string name="nudge_preview_excerpt">研究表明这种茶三天就能治好感冒，医生都…</string>
     <string name="reconsent_title">请查看更新后的说明</string>
     <string name="reconsent_needed_note">自你同意以来，戳泡泡读取或保存的内容已有变更。在你查看并同意更新后的“自动模式”说明之前，不会读取任何内容。</string>
     <string name="action_review_disclosure">查看更新后的说明</string>
     <string name="reconsent_text">戳泡泡读取或保存的内容已变更。在你打开应用、看完并同意新的说明、再轻点“开启”之前，戳泡泡保持关闭。</string>
-    <string name="settings_nudges_title">提醒</string>
-    <string name="settings_instant_nudges">即时提示（通知）</string>
-    <string name="settings_instant_nudges_desc">一条通知，写出是哪一条内容、发现的问题和一个可以问自己的问题。它会在屏幕顶部短暂弹出，无声音、无振动；在“设置”中关闭“弹出提示”后改为安静显示。每 2 分钟最多一条、每小时最多 10 条，同一内容只提示一次。</string>
-    <string name="settings_popup_nudges">弹出提示</string>
-    <string name="settings_popup_nudges_desc">开启：即时提示会在屏幕顶部短暂弹出（播放视频时也会），无声音、无振动。“勿扰”模式或手机自带的通知设置仍可能不让它弹出。关闭：只安静地显示在通知栏中。诈骗提醒不受影响。</string>
-    <string name="settings_reading_digest">每日摘要（仅限本设备）</string>
-    <string name="settings_reading_digest_desc">按信号、主题和应用统计的提示次数，以及观点与事实的比例。只在本设备上计算和保存，从不上传。关闭即删除。</string>
-    <string name="settings_overlay_labels">悬浮标签（实验性）</string>
-    <string name="settings_overlay_labels_desc">默认关闭。通过无障碍服务在内容旁边显示一个小标签。标签无法点按，从不遮挡输入框，几秒后自动消失。</string>
-    <string name="settings_nudge_threshold">提示阈值：%1$d</string>
-    <string name="settings_nudge_threshold_desc">证据缺口分数达到该值时显示即时提示或标签，以事实口吻陈述的内容和观点与说法混在一起的内容都适用。默认值 75 在发现更多超出证据的说法与偶尔出现你可能不需要的提示之间取得平衡。调高可减少提示，调低则提示更多。修改阈值不会重新分析任何内容。</string>
-    <string name="settings_delete_digest">删除每日摘要</string>
-    <string name="settings_digest_summary">最近 7 天 · 已分析：%1$d · 提示：%2$d · 观点标签：%3$d · 诈骗提醒：%4$d</string>
-    <string name="msg_digest_deleted">每日摘要已删除。</string>
     <string name="settings_always_on">重启后继续运行（始终开启）</string>
     <string name="settings_always_on_desc">手机重启后，戳泡泡会自动恢复，除非你暂停或停止了它。没有常驻通知：状态、暂停和停止都在本应用中。屏幕录制模式从不自动恢复。</string>
-    <string name="dialog_overlay_title">开启悬浮标签？</string>
-    <string name="dialog_overlay_body">戳泡泡会在它评估过的内容旁边显示一个小标签，例如“这是观点 · 未经事实核查”，由其无障碍服务绘制在你正在使用的应用之上。标签只显示固定措辞（从不显示你看到的内容），无法点按，从不遮挡输入框，几秒后自动消失。此功能为实验性，在部分设备上位置可能不准确。</string>
     <string name="start_blocked_recording_a11y_on">只有在戳泡泡无障碍服务关闭时才能使用屏幕录制模式。请使用无障碍模式，或先在 Android 设置中关闭该服务。</string>
-    <string name="result_kind_factual_claim">事实性说法</string>
-    <string name="result_kind_opinion_or_commentary">观点或评论</string>
-    <string name="result_kind_mixed">说法与观点混合</string>
-    <string name="result_kind_no_claim">没有需要评估的说法</string>
-    <string name="result_kind_satire_or_parody">讽刺或戏仿</string>
-    <string name="result_kind_quotation_or_reporting">转述别人的说法</string>
 
     <!-- Onboarding steps, app picker, setup guides, home card, reading digest -->
     <string name="onboarding_step">第 %1$d 步，共 %2$d 步</string>
@@ -440,11 +347,7 @@
     <string name="disclosure_background_title">在后台安静运行</string>
     <string name="disclosure_background_body">开启无障碍服务后，戳泡泡会在后台持续运行，手机重启后也会继续，直到你暂停或停止它。状态栏中不显示任何内容，也没有常驻通知：状态、暂停和停止都在本应用中，各需轻点一次。Android 本身可能会显示一次提醒，说明此应用可以查看你的屏幕，并在“安全中心”中列出它。你可以在“设置”中关闭“重启后继续运行”。</string>
     <string name="nudges_step_title">提示以什么方式出现？</string>
-    <string name="nudges_step_intro">当某个说法超出了它所给的证据时，就会出现提示。以下方式可任选，之后也可以更改。诈骗提醒是单独的，始终使用普通通知。</string>
     <string name="nudges_need_notifications">即时提示是无声音、无振动的通知。请允许通知，提示才能显示。</string>
-    <string name="digest_preview_title">本周：12 条提示</string>
-    <string name="digest_preview_body">最常见：没给出来源（5）· 多在新闻类应用 · 观点与事实：4 比 6</string>
-    <string name="nudges_step_note">一切都留在这台手机上。每日摘要从不上传。提醒记录在这台手机上保存被提醒的原句，最多 90 天。</string>
     <string name="a11y_step_title">开启无障碍服务</string>
     <string name="a11y_status_on">戳泡泡的无障碍服务已开启。</string>
     <string name="a11y_status_enabled">该服务已在 Android 设置中开启，正在连接。</string>
@@ -491,7 +394,7 @@
     <string name="picker_search">搜索应用</string>
     <string name="picker_select_recommended">勾选推荐应用</string>
     <string name="picker_clear">全部取消勾选</string>
-    <string name="picker_none_found">未找到应用。你可以在“设置”（高级）中添加包名。</string>
+    <string name="picker_none_found">未找到应用。</string>
     <string name="picker_no_match">没有与搜索匹配的应用。</string>
     <string name="picker_section_recommended">推荐</string>
     <string name="picker_section_recommended_note">新闻、社交、短视频和浏览器应用。即时通讯应用从不预先勾选。</string>
@@ -530,45 +433,11 @@
     <string name="home_pause_note">暂停和停止在重启后仍然有效。你可以随时轻点“恢复”或“开启”。</string>
     <string name="home_nudges_title">最近的提示</string>
     <string name="action_open_digest">打开每日摘要</string>
-    <string name="home_digest_off">每日摘要已关闭（设置 › 提醒）。</string>
     <string name="home_details_show">显示详情</string>
     <string name="home_details_hide">隐藏详情</string>
-    <string name="digest_title">每日摘要</string>
-    <string name="digest_intro">只在本设备上统计，从不上传。提示表示某个说法超出了所示的证据，并不表示它是假的。</string>
-    <string name="digest_off">每日摘要已关闭。可在“设置 › 提醒”中开启。关闭期间不统计任何内容。</string>
-    <string name="digest_today">今天</string>
-    <string name="digest_week">本周</string>
-    <string name="digest_unavailable">每日摘要暂不可用，请稍后再试。</string>
-    <string name="digest_empty">这段时间内还没有统计到任何内容。</string>
-    <string name="digest_nudges_total">提示：%1$d</string>
-    <string name="digest_totals">已分析：%1$d · 观点标签：%2$d · 诈骗提醒：%3$d</string>
-    <string name="digest_ratio_title">观点与事实</string>
-    <string name="digest_ratio_none">这段时间内没有观点或事实性说法。</string>
-    <string name="digest_ratio">观点 %1$d%% · 事实 %2$d%%</string>
-    <string name="digest_ratio_counts">观点：%1$d · 事实性说法：%2$d</string>
-    <string name="digest_by_signal">按信号统计的提示</string>
-    <string name="digest_by_topic">按话题统计的提示</string>
-    <string name="digest_topic_note">话题只是宽泛的主题，从不代表任何观点。</string>
-    <string name="digest_by_app">按应用统计的提示</string>
-    <string name="digest_meaning">对各方采用同样的标准。未经事实核查。</string>
-    <string name="digest_delete_body">这会删除本设备上所有每日摘要统计，且无法撤销。</string>
-    <string name="cd_count_row">%1$s：%2$d</string>
-    <!-- 话题名称（由 StringResourcesTest 检查）。 -->
-    <string name="topic_politics_government">政治与政府</string>
-    <string name="topic_health_medicine">健康与医疗</string>
-    <string name="topic_science_technology">科学与技术</string>
-    <string name="topic_economy_finance">经济与金融</string>
-    <string name="topic_society_public_safety">社会与公共安全</string>
-    <string name="topic_international">国际</string>
-    <string name="topic_environment">环境</string>
-    <string name="topic_culture_entertainment">文化娱乐</string>
-    <string name="topic_sports">体育</string>
-    <string name="topic_personal_life">日常生活</string>
-    <string name="topic_other">其他</string>
     <string name="settings_apps_title">要读取的应用</string>
     <string name="settings_apps_none">尚未选择应用。在你选择应用之前不会读取任何内容。</string>
     <string name="settings_apps_count">已选择的应用：%1$d</string>
-    <string name="cd_nudge_threshold_slider">提示阈值，0 到 100，当前为 %1$d</string>
     <string name="settings_method_title">采集方式</string>
     <string name="settings_grants_advanced_title">高级：按包名管理应用</string>
     <string name="settings_grants_advanced_note">开发者备用方式。日常请使用“选择应用”。银行、支付、密码和身份验证类应用永远无法被允许。</string>
@@ -576,29 +445,7 @@
     <string name="dialog_delete_all_title">删除所有本地数据？</string>
     <string name="dialog_delete_all_body">这会删除这台手机上的提醒记录（被提醒的原句）、还没弹出的通知、已检查内容的指纹、历史记录和每日摘要。你的设置、已选应用和同意记录会保留。此操作无法撤销。</string>
     <string name="msg_all_data_deleted">历史记录和每日摘要已删除。</string>
-    <!-- 用户可选话题。 -->
-    <string name="topics_title">话题</string>
-    <string name="topics_intro">选择要提醒的话题。关闭的话题不弹出提醒，也不记进每日摘要。</string>
-    <string name="topics_estimated">话题由系统自动估计，可能有误。</string>
-    <string name="topics_scam_all">诈骗提醒不受话题设置影响，所有话题都会提醒。</string>
-    <string name="topics_preset_serious">只看严肃新闻</string>
-    <string name="topics_preset_all">全部话题</string>
-    <string name="topic_off_for_automatic">此话题的自动提示已关闭</string>
-    <string name="topics_step_title">要检查哪些话题？</string>
-    <string name="topics_step_note">你的话题选择只保存在本设备上，从不上传。</string>
-    <string name="topics_none_on">未开启任何话题：只会显示诈骗提醒。</string>
-    <string name="topics_count">已开启的话题：%1$d/%2$d</string>
-    <string name="action_choose_topics">选择话题</string>
-    <string name="home_topics_all">检查：全部话题</string>
-    <string name="home_topics_list">检查：%1$s</string>
-    <string name="home_topics_some_more">检查：%1$s（+%2$d）</string>
-    <string name="home_topics_none">检查：仅诈骗提醒（未开启任何话题）</string>
-    <string name="digest_topics_on">统计的话题：%1$s</string>
-    <string name="topics_names_more">%1$s（+%2$d）</string>
-    <string name="digest_topics_note">已关闭的话题不计入统计。诈骗提醒始终计入。</string>
-    <string name="settings_opinion_labels">观点、讽刺和引述标签</string>
-    <string name="settings_opinion_labels_desc">属于悬浮标签。关闭后，只为超出其证据的说法显示标签。</string>
-    <!-- Onboarding asks once whether to read video text (step 5). -->
+    <!-- Onboarding asks once whether to read video text (step 4). -->
     <string name="onboarding_video_question">要不要也读视频画面上的字？很多短视频把说法直接压在画面上。这项功能还在实验，比较耗电，以后可以在设置里随时关掉。</string>
     <string name="settings_video_subtitles">视频字幕认字（实验性）</string>
     <string name="settings_video_subtitles_desc">视频播放时在本机截取视频画面认字，读出画面上压的字幕和文字。比较耗电，提醒可能晚几秒；不处理语音。默认关闭，需要安卓 14 或更新版本。</string>

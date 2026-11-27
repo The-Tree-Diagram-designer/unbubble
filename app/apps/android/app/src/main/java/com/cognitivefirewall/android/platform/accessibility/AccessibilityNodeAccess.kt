@@ -15,8 +15,7 @@ import com.cognitivefirewall.android.platform.experiment.ReadingTraceBinding
 /*
  * THE ONLY FILE that retrieves accessibility node CONTENT (NodeAccessSourceAuditTest enforces it).
  * Everything here is reachable only through NodeReadGuard.readIfPermitted (the scope-aware foreground
- * decision said `scan` for the verified foreground package at that instant) or, for the live-caption
- * experiment, CaptionReadGuard.readIfPermitted. Never call these APIs
+ * decision said `scan` for the verified foreground package at that instant). Never call these APIs
  * anywhere else; never call AccessibilityEvent.getSource(). ScreenTextWalk.kt holds the pure on-screen rule
  * and touches nodes only through [AndroidScreenNodes] below, during these guarded reads.
  */
@@ -243,63 +242,6 @@ internal object RegionNodeExtractor {
         } finally {
             walk.fetched.forEach(::recycleCompat) // the root is released by the guard
         }
-    }
-}
-
-/**
- * [CaptionNodeAccess] over the live service: the root of ONE listed window by id (the caption window that
- * LiveCaptionPolicy selected). Handed only to CaptionReadGuard.
- */
-internal class ServiceCaptionNodeAccess(private val service: AccessibilityService) : CaptionNodeAccess<AccessibilityNodeInfo> {
-    override fun windowRoot(windowId: Int): AccessibilityNodeInfo? = try {
-        service.windows.orEmpty().firstOrNull { it.id == windowId }?.root
-    } catch (_: RuntimeException) {
-        null
-    }
-
-    override fun packageOf(node: AccessibilityNodeInfo): String? = node.packageName?.toString()
-
-    override fun release(node: AccessibilityNodeInfo) = recycleCompat(node)
-}
-
-/**
- * Visible, non-editable text of a caption window, bounded ([LiveCaptionPolicy.MAX_CAPTION_CHARS]).
- * UNREDACTED: goes straight into the pipeline's redaction step via a TextSupplier; never logged or stored.
- * The node structure of real caption windows is UNVERIFIED (no device).
- */
-internal object CaptionTextExtractor {
-    private const val MAX_NODES = 64
-
-    fun extract(root: AccessibilityNodeInfo): String? {
-        val out = StringBuilder()
-        val stack = ArrayDeque<AccessibilityNodeInfo>()
-        val owned = ArrayList<AccessibilityNodeInfo>()
-        var visited = 0
-        stack.addLast(root)
-        try {
-            while (stack.isNotEmpty() && visited < MAX_NODES && out.length < LiveCaptionPolicy.MAX_CAPTION_CHARS) {
-                val node = stack.removeLast()
-                visited++
-                if (!node.isVisibleToUser || node.isPassword || node.isEditable) continue
-                val text = node.text
-                if (!text.isNullOrBlank()) {
-                    if (out.isNotEmpty()) out.append('\n')
-                    out.append(text, 0, minOf(text.length, LiveCaptionPolicy.MAX_CAPTION_CHARS - out.length))
-                }
-                for (i in node.childCount - 1 downTo 0) {
-                    val child = try {
-                        node.getChild(i)
-                    } catch (_: RuntimeException) {
-                        null
-                    } ?: continue
-                    owned += child
-                    stack.addLast(child)
-                }
-            }
-        } finally {
-            owned.forEach(::recycleCompat)
-        }
-        return out.toString().ifBlank { null }
     }
 }
 

@@ -26,8 +26,6 @@ import com.cognitivefirewall.android.platform.capture.IntRect
 internal class WindowSampler(
     private val service: AccessibilityService,
     private val sdkInt: Int = Build.VERSION.SDK_INT,
-    /** Bounds of our own overlay chip while shown: that accessibility-overlay window is not a covering window. */
-    private val ownOverlay: () -> IntRect? = { null },
 ) {
     private val labels = object : LinkedHashMap<String, String?>(32, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String?>?): Boolean = size > 64
@@ -84,8 +82,7 @@ internal class WindowSampler(
                 },
             )
         }
-        val kept = OwnOverlayFilter.exclude(samples, ownOverlay())
-        return WindowsSample(ForegroundObservationBuilder.build(eventPackage, kept, observedAt, ::label), kept, IntRect(0, 0, dw, dh))
+        return WindowsSample(ForegroundObservationBuilder.build(eventPackage, samples, observedAt, ::label), samples, IntRect(0, 0, dw, dh))
     }
 
     /** API 33+ only (guarded by [RootFetchPolicy]): root without prefetching, package name only. */

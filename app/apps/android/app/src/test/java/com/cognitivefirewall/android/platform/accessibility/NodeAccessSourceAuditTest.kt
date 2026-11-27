@@ -118,7 +118,6 @@ class NodeAccessSourceAuditTest {
         val service = sources.entries.single { it.key.endsWith("platform/accessibility/CfAccessibilityService.kt") }.value
         for ((start, end) in listOf(
             "private fun sampleForeground(" to "private fun cancelForegroundRetry(",
-            "private fun onTick(" to "private fun updateTicker(",
             // Event-driven reads run on the reader thread and re-check the policy there.
             "private fun readOnReaderThread(" to "private fun onReadDone(",
         )) {
@@ -152,7 +151,7 @@ class NodeAccessSourceAuditTest {
         val timer = service.substringAfter("private fun onReadTimer(").substringBefore("private fun readOnReaderThread(")
         assertTrue("the timer hands the read to the reader thread", timer.contains("r.post { readOnReaderThread("))
         assertTrue("no window or node read on the main-thread timer", !timer.contains(".sample(") && !timer.contains("onSample("))
-        val event = service.substringAfter("override fun onAccessibilityEvent(").substringBefore("private fun onTick(")
+        val event = service.substringAfter("override fun onAccessibilityEvent(").substringBefore("private fun sampleForeground(")
         assertTrue("the event handler never reads structure itself", !event.contains("onSample("))
     }
 

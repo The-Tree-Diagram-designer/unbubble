@@ -62,15 +62,15 @@ class UiSourceAuditTest {
         assertTrue("pre-session consent is affirmative", preConsent.contains("R.string.action_agree_continue"))
         val sensitive = file("ui/settings/SettingsScreen.kt").substringAfter("is SettingsDialog.ConfirmSensitiveAllow ->").substringBefore("SettingsDialog.ConfirmDeleteHistory")
         assertTrue("Allow Anyway", sensitive.contains("consent = true"))
-        val guide = file("ui/settings/PermissionGuides.kt").substringAfter("PermissionGuide.ACCESSIBILITY ->").substringBefore("PermissionGuide.USAGE_ACCESS ->")
+        val guide = file("ui/settings/PermissionGuides.kt").substringAfter("PermissionGuide.ACCESSIBILITY ->").substringBefore("fun accessibilityStatusLabel(")
         assertTrue("accessibility guide", guide.contains("RejectObscuredTouches()"))
-        // v2.5 onboarding: the accessibility step (its button is the consent) and the overlay-label Agree.
+        // Onboarding: the accessibility step (its button is the consent).
         val onboarding = file("ui/onboarding/OnboardingScreens.kt")
         val a11yStep = onboarding.substringAfter("private fun AccessibilityStepScreen(").substringBefore("\n@Composable")
         assertTrue("onboarding accessibility step", a11yStep.contains("RejectObscuredTouches()") && a11yStep.contains("R.string.guide_a11y_open"))
         val nudges = onboarding.substringAfter("private fun NudgeChoiceScreen(").substringBefore("private fun AccessibilityStepScreen(")
-        // Overlay labels are not in v1, so the nudge step has no overlay switch or consent dialog at all.
-        assertTrue("no overlay entry", !nudges.contains("settings_overlay_labels") && !nudges.contains("showOverlayConsent"))
+        // There are no overlay labels, so the nudge step has no overlay switch or consent dialog at all.
+        assertTrue("no overlay entry", !nudges.contains("overlay_labels") && !nudges.contains("OverlayConsent"))
         // The app picker's private-conversation confirmation.
         val picker = file("ui/apps/AppPickerScreen.kt").substringAfter("state.pendingWarn?.let").substringBefore("\n}")
         assertTrue("messenger confirmation", picker.contains("consent = true"))

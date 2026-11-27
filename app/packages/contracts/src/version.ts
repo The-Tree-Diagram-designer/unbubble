@@ -26,7 +26,8 @@ export const CONTRACT_VERSION = '2.5.1';
 // Jev), keeps the flagged sentence with its app, time and reason for 90 days in app-private storage, unencrypted, says
 // the sentence appears in notifications and that reading / literature apps are never read. Old installs re-consent once
 // and nothing is read until the user agrees again. The value is an identifier compared by code: never edit it in place.
-export const CONSENT_POLICY_VERSION = 'consent-2026-11-21.v6';
+// v7: the live-caption experiment is gone, so the disclosure no longer describes it; old installs re-consent once.
+export const CONSENT_POLICY_VERSION = 'consent-2026-11-26.v7';
 
 /**
  * Bump whenever the Jev question set, levels or normalization changes.

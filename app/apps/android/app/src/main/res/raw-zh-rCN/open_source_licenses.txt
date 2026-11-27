@@ -2,10 +2,10 @@
 
 == 1. 戳泡泡自己的模型 ==
 
-戳泡泡的模型（STUDENT-05 第一层、第二层权重，随本 App 安装）
+戳泡泡的模型（STUDENT-05；本 App 内置第一层权重）
 许可：Apache License 2.0（全文见后面的 "Apache License 2.0"）。这些权重是第 3 节底座模型的修改版：我们用自己标注的数据做了精调，加了新的输出头，量化成 int8，并导出为 ONNX。
 - 第一层从 jhu-clsp/mmBERT 精调而来（MIT License）。
-- 第二层从 BidirLM/BidirLM-0.6B-Base 精调而来（Apache License 2.0）；如果本版本用的是合并版，还与 Qwen/Qwen3Guard-Gen-0.6B 合并，以 Qwen/Qwen3-0.6B-Base 为公共锚点（两者都是 Apache License 2.0）。
+- 本 App 不含第二层。带第二层的版本（完整版）使用从 BidirLM/BidirLM-0.6B-Base 精调的权重（Apache License 2.0）；其合并版还与 Qwen/Qwen3Guard-Gen-0.6B 合并，以 Qwen/Qwen3-0.6B-Base 为公共锚点（两者都是 Apache License 2.0）。
 
 == 2. 软件 ==
 
@@ -64,14 +64,14 @@ https://huggingface.co/jhu-clsp/mmBERT-small
 
 BidirLM-0.6B-Base（BidirLM/BidirLM-0.6B-Base，版本 a6c88fa4）
 许可：Apache License 2.0。https://huggingface.co/BidirLM/BidirLM-0.6B-Base
-基于 Qwen3-0.6B；第二层使用 Qwen3 的分词器。
+基于 Qwen3-0.6B。只用于带第二层的版本（使用 Qwen3 的分词器），本 App 不含。
 
 Qwen3-0.6B-Base、Qwen3Guard-Gen-0.6B（Qwen/Qwen3-0.6B-Base、Qwen/Qwen3Guard-Gen-0.6B）
 Copyright Alibaba Cloud（Qwen 团队）
 许可：Apache License 2.0。
 https://huggingface.co/Qwen/Qwen3-0.6B-Base
 https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B
-（Qwen3Guard-Gen-0.6B 只用于第二层的合并版。）
+（只用于带第二层的版本，其中 Qwen3Guard-Gen-0.6B 只用于合并版。本 App 不含。）
 
 == MIT License ==
 

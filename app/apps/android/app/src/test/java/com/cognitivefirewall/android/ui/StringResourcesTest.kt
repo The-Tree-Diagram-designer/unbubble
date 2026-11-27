@@ -63,14 +63,11 @@ class StringResourcesTest {
             "action_check_on_device" to "Check on this phone",
             "result_not_analyzed_no_text" to "Not analyzed — no accessible text",
             "result_no_fact_check" to "No independent fact-check performed",
-            "result_suspicion" to "Checked for signs of a scam · Not fact-checked",
-            "global_experimental_label" to "Automatic Mode is experimental on this device",
             // Review fix: the lock stop is documented for Android 15 QPR1+ only and unverified on device.
             "lock_note" to "On Android 15 and later, Android may end screen sharing when the screen locks. If it does, tap Start again after unlocking.",
             "disclosure_agree" to "I understand and agree",
             "global_unavailable" to "Automatic Mode is not available on this OS or device. Private Mode and manual analysis remain available.",
             "result_not_ported_body" to "Nothing left this phone. No independent fact-check performed.",
-            "settings_threshold_default" to "Default: 80",
         )
         for ((k, v) in expected) assertEquals(k, v, en[k])
     }
@@ -116,7 +113,7 @@ class StringResourcesTest {
         assertTrue(en.getValue("privacy_no_analytics").contains("no internet permission") && zh.getValue("privacy_no_analytics").contains("没有联网权限"))
     }
 
-    /** Disclosures cover text reading, window screenshots, live captions, overlay labels and the local digest. */
+    /** Disclosures cover text reading, window screenshots and the local digest. */
     @Test
     fun v25DisclosuresCoverEveryNewDataUse() {
         val capture = en.getValue("disclosure_capture_body")
@@ -124,18 +121,13 @@ class StringResourcesTest {
         assertTrue(capture.contains("screenshot of only that app window"))
         assertTrue(capture.contains("secure are never captured"))
         assertTrue(en.getValue("disclosure_local_body").contains("Daily digest") && en.getValue("disclosure_local_body").contains("Nothing is uploaded"))
-        assertTrue(en.getValue("disclosure_captions_body").contains("never records or receives audio"))
-        // Overlay labels are disclosed (off by default, own confirmation, never cover input fields).
-        assertTrue(en.getValue("disclosure_overlay_body").contains("never covers input fields"))
-        assertTrue(en.getValue("dialog_overlay_body").contains("never covers input fields"))
+        // Live captions and overlay labels are not offered, so nothing describes them.
+        assertTrue(en.keys.none { it.contains("live_captions") || it.contains("disclosure_captions") || it.contains("overlay") })
         // The disclosure says protection keeps running in the background, also after a restart, until paused/stopped.
         val agree = en.getValue("disclosure_agree_note")
         assertTrue(agree.contains("keeps running in the background") && agree.contains("after the phone restarts") && agree.contains("pause or stop"))
         assertTrue(agree.contains("no permanent notification"))
         assertTrue(zh.getValue("disclosure_agree_note").contains("重启后也会继续"))
-        assertEquals("Read system live captions (experimental)", en["settings_live_captions"])
-        assertTrue(en.getValue("dialog_live_captions_body").contains("never records or receives audio"))
-        assertTrue(zh.getValue("dialog_live_captions_body").contains("从不录制"))
         for (k in listOf("a11y_service_description", "guide_a11y_body", "preconsent_a11y_body", "preconsent_a11y_connected_body")) {
             assertTrue("$k must disclose window screenshots", en.getValue(k).contains("screenshot"))
         }
@@ -166,11 +158,6 @@ class StringResourcesTest {
         assertTrue(en.getValue("brand_pixel_steps").contains("No extra step"))
         // Brand guides are labelled as untested.
         assertTrue(en.getValue("battery_guide_unverified").contains("have not been tested"))
-        // Every topic has a label in both locales.
-        for (t in com.cognitivefirewall.android.core.contracts.Topic.entries) {
-            val key = "topic_" + t.name.lowercase()
-            assertTrue("missing $key", en.containsKey(key) && zh.containsKey(key))
-        }
     }
 
     /**
@@ -195,61 +182,17 @@ class StringResourcesTest {
         assertFalse(en.getValue("analysis_engine_unavailable").contains("relay"))
         assertTrue(zh.getValue("analysis_engine_unavailable").contains("手机上的模型还没就绪"))
         assertFalse(zh.getValue("analysis_engine_unavailable").contains("中继"))
-        assertEquals("%1\$s. %2\$s", en["global_experimental_joined"])
-        assertEquals("%1\$s。%2\$s", zh["global_experimental_joined"])
         assertTrue(en.getValue("recording_text_paused_companion").startsWith("Paused"))
         assertFalse("the resume CTA names the real button", en.getValue("resume_text").contains("Start Protection"))
     }
 
-    /**
-     * The topic names and the topic-list copy in the resources are exactly the core tables (themselves
-     * pinned to strings.ts by TopicCopyTest); `&` is written `&amp;` in XML and read back as `&`.
-     */
+    /** There is no topic choice in the app: no topic strings, and no text that offers one. */
     @Test
-    fun topicCopyMatchesTheCoreTables() {
-        for ((topic, copy) in com.cognitivefirewall.android.core.scoring.TOPIC_LABELS) {
-            val key = "topic_" + topic.name.lowercase()
-            assertEquals("en $key", copy.en, en[key])
-            assertEquals("zh $key", copy.zh, zh[key])
-        }
-        val ui = mapOf(
-            com.cognitivefirewall.android.core.scoring.TopicUiString.TOPICS_TITLE to "topics_title",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.TOPICS_INTRO to "topics_intro",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.TOPICS_ESTIMATED to "topics_estimated",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.SCAM_ALL_TOPICS to "topics_scam_all",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.SERIOUS_NEWS_PRESET to "topics_preset_serious",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.ALL_TOPICS_PRESET to "topics_preset_all",
-            com.cognitivefirewall.android.core.scoring.TopicUiString.TOPIC_OFF_FOR_AUTOMATIC to "topic_off_for_automatic",
-        )
-        assertEquals(com.cognitivefirewall.android.core.scoring.TopicUiString.entries.toSet(), ui.keys)
-        for ((k, res) in ui) {
-            assertEquals("en $res", k.copy.en, en[res])
-            assertEquals("zh $res", k.copy.zh, zh[res])
-        }
-        assertEquals("What should we check?", en["topics_step_title"])
-        assertTrue(en.getValue("topics_step_note").contains("never uploaded"))
-    }
-
-    /**
-     * The nudge copy says the default of 75 balances catching more claims against an occasional unneeded
-     * prompt, that raising it gives fewer prompts, and that it covers fact-style and mixed text; it no longer says only
-     * statements presented as fact are prompted (en + zh). The scam copy (80) is unchanged.
-     */
-    @Test
-    fun thresholdCopyExplainsTheDefaults() {
-        val nudge = en.getValue("settings_nudge_threshold_desc")
-        assertTrue(nudge, nudge.contains("default of 75") && nudge.contains("balances catching more claims") && nudge.contains("occasional prompt"))
-        assertTrue(nudge, nudge.contains("Raise it for fewer prompts") && nudge.contains("mixes opinion with claims"))
-        assertFalse(nudge, nudge.contains("Only statements presented as fact"))
-        val zhNudge = zh.getValue("settings_nudge_threshold_desc")
-        assertTrue(zhNudge, zhNudge.contains("默认值 75") && zhNudge.contains("取得平衡") && zhNudge.contains("偶尔") && zhNudge.contains("调高可减少提示"))
-        assertTrue(zhNudge, zhNudge.contains("观点与说法混在一起的内容都适用"))
-        assertFalse(zhNudge, zhNudge.contains("只对以事实口吻陈述的内容提示") || zhNudge.contains("不提示。"))
-        assertTrue(en.getValue("settings_threshold_tradeoff").contains("fewer, more certain warnings"))
-        assertTrue(zh.getValue("settings_threshold_tradeoff").contains("更少、更有把握的提醒"))
-        for (k in listOf("settings_nudge_threshold_desc", "settings_threshold_tradeoff")) {
-            for (old in listOf("60", "95")) assertFalse("$k still says $old", en.getValue(k).contains(old) || zh.getValue(k).contains(old))
-        }
+    fun noTopicCopyIsLeft() {
+        assertTrue(en.keys.none { it.startsWith("topic") || it.contains("_topic") })
+        assertTrue(zh.keys.none { it.startsWith("topic") || it.contains("_topic") })
+        for ((k, v) in en) assertFalse("$k: $v", v.contains("topic", ignoreCase = true))
+        for ((k, v) in zh) assertFalse("$k: $v", v.contains("话题"))
     }
 
     /**
@@ -273,14 +216,12 @@ class StringResourcesTest {
     }
 
     /**
-     * Instant nudges pop up by default without sound or vibration, video nudges too, and
-     * "Pop-up nudges" switches back to quiet delivery. No nudge copy may still call them silent or low-priority.
+     * Nudges pop up without sound or vibration. No nudge copy may still call them silent or low-priority.
      */
     @Test
-    fun nudgeCopySaysPopUpWithoutSoundAndOffersQuietDelivery() {
+    fun nudgeCopySaysPopUpWithoutSound() {
         val nudgeKeys = listOf(
-            "channel_nudges_name", "channel_nudges_desc", "channel_nudges_quiet_name", "channel_nudges_quiet_desc",
-            "settings_instant_nudges", "settings_instant_nudges_desc", "settings_popup_nudges", "settings_popup_nudges_desc",
+            "channel_nudges_name", "channel_nudges_desc",
             "nudges_need_notifications", "guide_notifications_body", "mode_global_lead",
         )
         // One key set for both languages: the named nudge copy plus every key about nudges (a future nudge string is
@@ -297,37 +238,19 @@ class StringResourcesTest {
         assertTrue(en.getValue("channel_nudges_desc").contains("Pops up") && en.getValue("channel_nudges_desc").contains("No sound or vibration"))
         assertTrue(zh.getValue("channel_nudges_desc").contains("弹出") && zh.getValue("channel_nudges_desc").contains("不出声，不振动"))
         assertFalse(en.getValue("channel_nudges_desc").contains("score") || zh.getValue("channel_nudges_desc").contains("分数"))
-        assertEquals("Pop-up nudges", en["settings_popup_nudges"])
-        assertEquals("弹出提示", zh["settings_popup_nudges"])
-        val popUp = en.getValue("settings_popup_nudges_desc")
-        assertTrue(popUp, popUp.contains("without sound or vibration") && popUp.contains("also while a video plays") && popUp.contains("Off:") && popUp.contains("Scam warnings are not affected"))
-        val zhPopUp = zh.getValue("settings_popup_nudges_desc")
-        assertTrue(zhPopUp, zhPopUp.contains("无声音、无振动") && zhPopUp.contains("播放视频时也会") && zhPopUp.contains("关闭") && zhPopUp.contains("诈骗提醒不受影响"))
-        // The pop-up is not promised unconditionally: Do Not Disturb or the phone's own settings can still keep it down.
-        assertTrue(popUp, popUp.contains("Do Not Disturb") && popUp.contains("can still keep it from popping up"))
-        assertTrue(zhPopUp, zhPopUp.contains("“勿扰”模式") && zhPopUp.contains("仍可能不让它弹出"))
         // The lock-screen public version of a nudge is "1 条提醒" only (no score, no excerpt), without the word "reading".
         assertEquals("1 条提醒", zh["nudge_public_title"])
         assertEquals("1 nudge", en["nudge_public_title"])
-        // The quiet channel holds nudges that don't pop up, no sound.
-        assertTrue(en.getValue("channel_nudges_quiet_desc").contains("no pop-up and no sound"))
-        assertTrue(zh.getValue("channel_nudges_quiet_desc").contains("不弹出，不出声"))
-        assertTrue(en.getValue("settings_instant_nudges_desc").contains(en.getValue("settings_popup_nudges")))
-        assertTrue(zh.getValue("settings_instant_nudges_desc").contains(zh.getValue("settings_popup_nudges")))
-        // The pacing copy is unchanged.
-        assertTrue(en.getValue("settings_instant_nudges_desc").contains("At most one every 2 minutes and 10 per hour, once per item."))
-        assertTrue(zh.getValue("settings_instant_nudges_desc").contains("每 2 分钟最多一条、每小时最多 10 条，同一内容只提示一次。"))
     }
 
     /**
      * The texts say the flagged sentence is kept on this
      * phone for up to 90 days, never uploaded or backed up, that it appears in notifications and the notification history,
-     * and that deleting is possible at any time. (The 24-hour excerpt is not written by the reading flow any more; the
-     * dead History screen's own intro still describes it.)
+     * and that deleting is possible at any time.
      */
     @Test
     fun keptSentenceCopyIsTruthfulEverywhere() {
-        for (k in listOf("privacy_history_body", "settings_history_note", "nudges_step_note", "disclosure_kept_body")) {
+        for (k in listOf("privacy_history_body", "settings_history_note", "disclosure_kept_body")) {
             assertTrue("$k must say 90 days: ${en[k]}", en.getValue(k).contains("90 days"))
             assertTrue("$k zh must say 90 天: ${zh[k]}", zh.getValue(k).contains("90 天"))
         }
@@ -339,7 +262,6 @@ class StringResourcesTest {
         assertTrue(en.getValue("disclosure_kept_body").contains("watch") && zh.getValue("disclosure_kept_body").contains("手表"))
         assertTrue(en.getValue("disclosure_kept_body").contains("Look it up") && zh.getValue("disclosure_kept_body").contains("去查一下"))
         assertTrue(en.getValue("disclosure_local_body").contains("no internet permission") && zh.getValue("disclosure_local_body").contains("没有联网权限"))
-        assertTrue(en.getValue("history_intro").contains("24 hours") && zh.getValue("history_intro").contains("24 小时"))
         // Nothing still promises that history or notifications never hold text.
         for ((k, v) in en) {
             assertFalse("$k: $v", v.contains("It never keeps text") || v.contains("Never text or images") || v.contains("Notifications never contain screen text"))
@@ -463,8 +385,8 @@ class StringResourcesTest {
         }
         assumeTrue("repository checkout not found (Android project built in isolation)", repo != null)
         val versionTs = File(repo, "packages/contracts/src/version.ts").readText()
-        assertTrue(versionTs.contains("export const CONSENT_POLICY_VERSION = 'consent-2026-11-21.v6';"))
-        assertEquals("consent-2026-11-21.v6", com.cognitivefirewall.android.core.contracts.CONSENT_POLICY_VERSION)
+        assertTrue(versionTs.contains("export const CONSENT_POLICY_VERSION = 'consent-2026-11-26.v7';"))
+        assertEquals("consent-2026-11-26.v7", com.cognitivefirewall.android.core.contracts.CONSENT_POLICY_VERSION)
     }
 
     @Test
@@ -503,8 +425,6 @@ class StringResourcesTest {
         // action_check_on_device (was action_analyze_with_jev) no longer mirrors the dead TS template "Analyze with Jev" (the button says "Check on
         // this phone"; the product has no Jev), so it is not in this mapping.
         val mapping = mapOf(
-            "potentiallyMisleadingHeadline" to "headline_potentially_misleading",
-            "possibleScamHeadline" to "headline_possible_scam",
             "noIndependentFactCheck" to "result_no_fact_check",
             "analyzeThisContent" to "manual_title",
             "notAnalyzedNoText" to "result_not_analyzed_no_text",

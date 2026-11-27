@@ -100,13 +100,12 @@ class ReminderChannelCopyTest {
         assertEquals("诈骗提醒", zh["channel_alerts_name"])
         assertEquals("App reading requests", en["channel_prompts_name"])
         assertEquals("读取 App 的请求", zh["channel_prompts_name"])
-        assertEquals("提醒（不弹出）", zh["channel_nudges_quiet_name"])
         assertFalse("the alert channel description has no \"warning\"", en.getValue("channel_alerts_desc").contains("warning", ignoreCase = true))
-        for (k in listOf("channel_nudges_desc", "channel_nudges_quiet_desc")) {
+        for (k in listOf("channel_nudges_desc")) {
             assertFalse(k, en.getValue(k).contains("Unverified") || en.getValue(k).contains("score"))
             assertFalse(k, zh.getValue(k).contains("存疑") || zh.getValue(k).contains("分数"))
         }
-        for (k in listOf("channel_nudges_name", "channel_nudges_desc", "channel_nudges_quiet_desc", "channel_alerts_name", "channel_prompts_name", "a11y_service_description")) {
+        for (k in listOf("channel_nudges_name", "channel_nudges_desc", "channel_alerts_name", "channel_prompts_name", "a11y_service_description")) {
             assertTrue(k, en.getValue(k).isNotBlank() && zh.getValue(k).isNotBlank())
         }
     }

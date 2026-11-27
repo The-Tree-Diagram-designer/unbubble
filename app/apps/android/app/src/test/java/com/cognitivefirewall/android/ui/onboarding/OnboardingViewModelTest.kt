@@ -7,11 +7,8 @@ import com.cognitivefirewall.android.core.contracts.GlobalCaptureCapability
 import com.cognitivefirewall.android.core.contracts.NudgePreferences
 import com.cognitivefirewall.android.core.contracts.PrivacyMode
 import com.cognitivefirewall.android.core.contracts.ProtectionEvent
-import com.cognitivefirewall.android.core.contracts.SERIOUS_NEWS_TOPICS
 import com.cognitivefirewall.android.core.contracts.SelectableMode
 import com.cognitivefirewall.android.core.contracts.TOPIC_DISPLAY_ORDER
-import com.cognitivefirewall.android.core.contracts.Topic
-import com.cognitivefirewall.android.ui.topics.TopicPreset
 import com.cognitivefirewall.android.core.gating.DEFAULT_SELECTIVE_APPS_CONFIG
 import com.cognitivefirewall.android.data.GrantStore
 import com.cognitivefirewall.android.data.NudgePreferencesPort
@@ -130,7 +127,7 @@ class OnboardingViewModelTest {
         f.vm.selectMode(ModeChoice.GLOBAL)
         f.vm.continueFromMode()
         assertEquals(OnboardingStep.GLOBAL_DISCLOSURE, f.vm.state.value.step)
-        assertEquals(2 to 8, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
+        assertEquals(2 to 7, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
         assertTrue("no consent is recorded before the affirmative action", f.port.events.isEmpty())
         assertNull(f.h.controller.snapshot.disclosureAcceptedVersion)
         // Declining (Not now / back) is never consent.
@@ -165,7 +162,7 @@ class OnboardingViewModelTest {
         val s = f.vm.state.value
         assertTrue(s.visible)
         assertEquals(OnboardingStep.APP_PICKER, s.step)
-        assertEquals(3 to 8, s.stepNumber to s.stepCount)
+        assertEquals(3 to 7, s.stepNumber to s.stepCount)
         assertEquals(OnboardingStep.APP_PICKER.name, f.setup.setupStep.value)
     }
 
@@ -184,7 +181,7 @@ class OnboardingViewModelTest {
         // The screen calls onAppsConfirmed only after confirm() returned true.
         assertTrue(picker.confirm())
         f.vm.onAppsConfirmed()
-        assertEquals(OnboardingStep.TOPICS, f.vm.state.value.step)
+        assertEquals(OnboardingStep.NUDGES, f.vm.state.value.step)
         assertEquals(setOf("com.android.chrome", "com.google.android.youtube", "com.sina.weibo", "com.zhihu.android"), grants.grants.value.keys)
     }
 
@@ -193,29 +190,17 @@ class OnboardingViewModelTest {
         val f = fixture()
         f.agreeToGlobal()
         f.vm.onAppsConfirmed()
-        f.vm.continueFromTopics()
         val s = f.vm.state.value
         assertEquals(OnboardingStep.NUDGES, s.step)
         assertEquals(DEFAULT_NUDGE_PREFERENCES, s.nudgeDraft)
         f.vm.setInstantNudgesDraft(false)
-        f.vm.setReadingDigestDraft(false)
         assertTrue("drafts are not stored", f.prefs.writes.isEmpty())
-        // Overlay labels need their own Agree; dismissing leaves them off.
-        f.vm.setOverlayLabelsDraft(true)
-        assertTrue(f.vm.state.value.showOverlayConsent)
-        assertFalse(f.vm.state.value.nudgeDraft.overlayLabels)
-        f.vm.dismissOverlayConsent()
-        assertFalse(f.vm.state.value.nudgeDraft.overlayLabels)
-        f.vm.setOverlayLabelsDraft(true)
-        f.vm.agreeOverlayLabels()
-        assertTrue(f.vm.state.value.nudgeDraft.overlayLabels)
-        assertTrue(f.prefs.writes.isEmpty())
         f.vm.continueFromNudges()
-        // The onboarding draft keeps the default threshold (75); only the switches changed.
-        assertEquals(listOf(NudgePreferences(instantNudges = false, readingDigest = false, overlayLabels = true, nudgeThreshold = 75)), f.prefs.writes)
-        // The test-nudge step follows (step 6 of 8).
+        // The onboarding draft keeps every other default; only the switch changed.
+        assertEquals(listOf(DEFAULT_NUDGE_PREFERENCES.copy(instantNudges = false)), f.prefs.writes)
+        // The test-nudge step follows (step 5 of 7).
         assertEquals(OnboardingStep.NOTIFY_TEST, f.vm.state.value.step)
-        assertEquals(6 to 8, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
+        assertEquals(5 to 7, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
     }
 
     @Test
@@ -223,7 +208,6 @@ class OnboardingViewModelTest {
         val f = fixture()
         f.agreeToGlobal()
         f.vm.onAppsConfirmed()
-        f.vm.continueFromTopics()
         assertTrue(f.vm.state.value.nudgesNeedNotificationPermission)
         f.platform.value = f.platform.value.copy(notificationsGranted = true)
         assertFalse(f.vm.state.value.nudgesNeedNotificationPermission)
@@ -237,7 +221,6 @@ class OnboardingViewModelTest {
         val f = fixture()
         f.agreeToGlobal()
         f.vm.onAppsConfirmed()
-        f.vm.continueFromTopics()
         f.vm.continueFromNudges()
         assertEquals(OnboardingStep.NOTIFY_TEST, f.vm.state.value.step)
         f.vm.continueFromNotifyTest()
@@ -247,8 +230,8 @@ class OnboardingViewModelTest {
         assertFalse(s.accessibilityConnected)
         f.platform.value = f.platform.value.copy(accessibilityEnabledInSettings = true, accessibilityConnected = true)
         assertTrue(f.vm.state.value.accessibilityConnected)
-        // The accessibility step is 7 of 8; the background step (unused-app pause, battery) is the last.
-        assertEquals(7 to 8, s.stepNumber to s.stepCount)
+        // The accessibility step is 6 of 7; the background step (unused-app pause, battery) is the last.
+        assertEquals(6 to 7, s.stepNumber to s.stepCount)
         // Back walks the setup steps without undoing consent.
         f.vm.back()
         assertEquals(OnboardingStep.NOTIFY_TEST, f.vm.state.value.step)
@@ -259,7 +242,7 @@ class OnboardingViewModelTest {
         assertEquals(OnboardingStep.ACCESSIBILITY, f.vm.state.value.step)
         f.vm.continueFromAccessibility()
         assertEquals(OnboardingStep.BACKGROUND, f.vm.state.value.step)
-        assertEquals(8 to 8, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
+        assertEquals(7 to 7, f.vm.state.value.stepNumber to f.vm.state.value.stepCount)
         f.vm.back()
         assertEquals(OnboardingStep.ACCESSIBILITY, f.vm.state.value.step)
         f.vm.continueFromAccessibility()
@@ -328,7 +311,6 @@ class OnboardingViewModelTest {
         val f = fixture()
         f.agreeToGlobal()
         f.vm.onAppsConfirmed()
-        f.vm.continueFromTopics()
         f.vm.continueFromNudges()
         f.vm.continueFromNotifyTest()
         f.vm.continueFromAccessibility()
@@ -353,67 +335,27 @@ class OnboardingViewModelTest {
         assertNull(f.vm.state.value.modeChoice)
     }
 
-    /** "What should we check?": every topic checked, presets, only the topics saved on Continue. */
+    /** After the app picker comes the delivery step (there is no topic step); every topic stays on. */
     @Test
-    fun theTopicsStepDraftsPresetsAndSavesOnlyTheTopics() = runTest(UnconfinedTestDispatcher()) {
+    fun theDeliveryStepFollowsTheAppPickerAndBackReturnsToIt() = runTest(UnconfinedTestDispatcher()) {
         val f = fixture()
         f.agreeToGlobal()
         f.vm.onAppsConfirmed()
         val s = f.vm.state.value
-        assertEquals(OnboardingStep.TOPICS, s.step)
-        assertEquals(4 to 8, s.stepNumber to s.stepCount)
-        assertEquals(OnboardingStep.TOPICS.name, f.setup.setupStep.value)
-        assertEquals("every topic is checked by default", TOPIC_DISPLAY_ORDER, s.nudgeDraft.enabledTopics)
-        f.vm.setTopicDraft(Topic.CULTURE_ENTERTAINMENT, false)
-        assertFalse(Topic.CULTURE_ENTERTAINMENT in f.vm.state.value.nudgeDraft.enabledTopics)
-        f.vm.applyTopicPresetDraft(TopicPreset.SERIOUS_NEWS)
-        assertEquals(SERIOUS_NEWS_TOPICS, f.vm.state.value.nudgeDraft.enabledTopics)
-        f.vm.setTopicDraft(Topic.SPORTS, true)
-        assertEquals(SERIOUS_NEWS_TOPICS + Topic.SPORTS, f.vm.state.value.nudgeDraft.enabledTopics)
-        assertTrue("drafts are not stored", f.prefs.writes.isEmpty())
-        // Delivery choices are not part of this step: only the topics are written.
-        f.vm.continueFromTopics()
-        assertEquals(listOf(DEFAULT_NUDGE_PREFERENCES.copy(enabledTopics = SERIOUS_NEWS_TOPICS + Topic.SPORTS)), f.prefs.writes)
-        assertEquals(OnboardingStep.NUDGES, f.vm.state.value.step)
-        // The delivery step starts from the chosen topics, and its Continue keeps them.
+        assertEquals(OnboardingStep.NUDGES, s.step)
+        assertEquals(4 to 7, s.stepNumber to s.stepCount)
+        assertEquals(OnboardingStep.NUDGES.name, f.setup.setupStep.value)
+        assertEquals(TOPIC_DISPLAY_ORDER, s.nudgeDraft.enabledTopics)
+        // Back from the delivery step discards the draft and returns to the picker (never undoes consent or grants).
         f.vm.setInstantNudgesDraft(false)
-        f.vm.continueFromNudges()
-        assertEquals(DEFAULT_NUDGE_PREFERENCES.copy(enabledTopics = SERIOUS_NEWS_TOPICS + Topic.SPORTS, instantNudges = false), f.prefs.writes.last())
-    }
-
-    @Test
-    fun theTopicsStepAllowsNoTopicAndBackWalksTheSteps() = runTest(UnconfinedTestDispatcher()) {
-        val f = fixture()
-        f.agreeToGlobal()
-        f.vm.onAppsConfirmed()
-        for (t in TOPIC_DISPLAY_ORDER) f.vm.setTopicDraft(t, false)
-        assertTrue(f.vm.state.value.nudgeDraft.enabledTopics.isEmpty())
-        f.vm.continueFromTopics()
-        assertEquals(emptyList<Topic>(), f.prefs.writes.single().enabledTopics)
-        // Back from the delivery step returns to the topics, which show the saved choice.
-        f.vm.back()
-        assertEquals(OnboardingStep.TOPICS, f.vm.state.value.step)
-        assertTrue(f.vm.state.value.nudgeDraft.enabledTopics.isEmpty())
-        f.vm.applyTopicPresetDraft(TopicPreset.ALL)
-        assertEquals(TOPIC_DISPLAY_ORDER, f.vm.state.value.nudgeDraft.enabledTopics)
-        // Back from the topics discards the draft and returns to the picker (never undoes consent or grants).
         f.vm.back()
         assertEquals(OnboardingStep.APP_PICKER, f.vm.state.value.step)
         assertEquals(PrivacyMode.GLOBAL_PROTECTION, f.h.controller.snapshot.mode)
-        // Topic edits outside the topics step are ignored.
-        f.vm.setTopicDraft(Topic.SPORTS, false)
-        assertEquals(1, f.prefs.writes.size)
-        // A process death on the topics step resumes there; the Global-only step is ignored in Private Mode.
-        val g = fixture(setup = MemorySetupProgress(OnboardingStep.TOPICS.name), persisted = com.cognitivefirewall.android.ui.GLOBAL_READY)
-        assertEquals(OnboardingStep.TOPICS, g.vm.state.value.step)
-        val p = fixture(setup = MemorySetupProgress(OnboardingStep.TOPICS.name), persisted = com.cognitivefirewall.android.ui.PRIVATE_READY)
+        assertTrue(f.prefs.writes.isEmpty())
+        // A "TOPICS" step stored by an earlier build resumes at the delivery step; Global-only steps are ignored in Private Mode.
+        val g = fixture(setup = MemorySetupProgress("TOPICS"), persisted = com.cognitivefirewall.android.ui.GLOBAL_READY)
+        assertEquals(OnboardingStep.NUDGES, g.vm.state.value.step)
+        val p = fixture(setup = MemorySetupProgress("TOPICS"), persisted = com.cognitivefirewall.android.ui.PRIVATE_READY)
         assertFalse(p.vm.state.value.visible)
-    }
-
-    /** The instant-nudge example is checked against the real resources in ReadingNotificationContentTest. */
-    @Test
-    fun nudgePreviewsUseTheRealTemplates() {
-        assertEquals("Unbubble · This is an opinion · Not fact-checked", overlayLabelPreview("Unbubble", com.cognitivefirewall.android.core.contracts.UiLocale.EN_US))
-        assertTrue(overlayLabelPreview("戳泡泡", com.cognitivefirewall.android.core.contracts.UiLocale.ZH_CN).startsWith("戳泡泡 · "))
     }
 }

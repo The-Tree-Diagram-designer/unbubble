@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 中文界面的“去查一下”搜索引擎包括百度。 -->
+    <bool name="look_up_offers_baidu">true</bool>
+</resources>

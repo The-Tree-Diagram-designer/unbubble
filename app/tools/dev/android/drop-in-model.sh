@@ -179,7 +179,7 @@ if [ "$SAME" = 0 ]; then
 fi
 python3 -I "$KIT_PY" verify "$BDIR" | tee -a "$LOG"
 
-# 7. full check: unit tests (goldens again, loader on the bundle in place), lint, debug + release + testbed APKs, APK model checks
+# 7. full check: unit tests (goldens again, loader on the bundle in place), lint, debug + release APKs, APK model checks
 #    once per edition (full: app-<type>*.apk with both layers; lite: app-lite-<type>*.apk, layer 2 left out by the build)
 CHECKRC=skipped
 if [ "$BUILD" = 1 ]; then

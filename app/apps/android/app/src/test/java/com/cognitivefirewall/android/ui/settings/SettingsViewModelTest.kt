@@ -96,8 +96,6 @@ class SettingsViewModelTest {
             history = history,
             captureFeatures = featuresPort,
             selectiveConfig = { DEFAULT_SELECTIVE_APPS_CONFIG },
-            pipelineCounters = counting::counters,
-            engineAvailable = { counting.automaticAnalysisAvailable },
             sdkInt = { sdkInt },
             nowMs = { now },
             scope = backgroundScope,
@@ -248,49 +246,6 @@ class SettingsViewModelTest {
         assertEquals(CaptureSessionState.ENDED, f.h.controller.snapshot.session.state)
     }
 
-    // -- Threshold ---------------------------------------------------------------------------------
-
-    @Test
-    fun thresholdChangeDispatchesOnceOnReleaseAndNeverTriggersAnalysis() = runTest(UnconfinedTestDispatcher()) {
-        val f = fixture()
-        f.h.startActiveProjection()
-        val effectsBefore = f.h.pipeline.effects.size
-        assertEquals(80, f.vm.state.value.displayedThreshold)
-
-        f.vm.onThresholdDrag(70f)
-        f.vm.onThresholdDrag(61.6f)
-        f.vm.onThresholdDrag(55f)
-        assertTrue("dragging dispatches nothing", f.port.events.isEmpty())
-        assertEquals(55, f.vm.state.value.displayedThreshold)
-        assertEquals(80, f.h.controller.snapshot.settings.alertThreshold)
-
-        f.vm.onThresholdCommit()
-        assertEquals(listOf<ProtectionEvent>(ProtectionEvent.AlertThresholdSet(55)), f.port.events)
-        assertEquals(55, f.h.controller.snapshot.settings.alertThreshold)
-        assertNull(f.vm.state.value.thresholdDraft)
-
-        // No analysis of any kind: no manual run, no automatic submission, no pipeline effect
-        // (no RESUME/INVALIDATE/re-run), and the session is untouched.
-        assertTrue(f.counting.manualInputs.isEmpty())
-        assertEquals(0, f.counting.automaticSubmissions)
-        assertEquals(effectsBefore, f.h.pipeline.effects.size)
-        assertEquals(CaptureSessionState.ACTIVE, f.h.controller.snapshot.session.state)
-        assertEquals(0, f.port.startCalls)
-        assertTrue(f.h.pipeline.submitted.isEmpty())
-    }
-
-    @Test
-    fun committingTheSameThresholdDispatchesNothing() = runTest(UnconfinedTestDispatcher()) {
-        val f = fixture()
-        f.vm.onThresholdCommit() // no drag
-        f.vm.onThresholdDrag(80f)
-        f.vm.onThresholdCommit()
-        assertTrue(f.port.events.isEmpty())
-        f.vm.onThresholdDrag(150f) // clamped
-        f.vm.onThresholdCommit()
-        assertEquals(listOf<ProtectionEvent>(ProtectionEvent.AlertThresholdSet(100)), f.port.events)
-    }
-
     @Test
     fun scanAndAlertTogglesDispatchTheirEvents() = runTest(UnconfinedTestDispatcher()) {
         val f = fixture()
@@ -404,43 +359,16 @@ class SettingsViewModelTest {
             userFeedback = null,
         )
         val f = fixture(historyRows = listOf(row))
-        assertEquals(1, f.vm.state.value.usage.historyRows)
+        assertEquals(1, f.history.rows.value.size)
         f.vm.confirmDeleteHistory() // no dialog open: ignored
         assertEquals(1, f.history.rows.value.size)
         f.vm.requestDeleteHistory()
         f.vm.confirmDeleteHistory()
         assertTrue(f.history.rows.value.isEmpty())
         assertEquals(SettingsMessage.HISTORY_DELETED, f.vm.state.value.message)
-        assertEquals(0, f.vm.state.value.usage.historyRows)
     }
 
     // -- v2.5 capture settings ------------------------------------------------------------------------
-
-    @Test
-    fun liveCaptionsNeedTheirOwnAgreeAndTurnOffImmediately() = runTest(UnconfinedTestDispatcher()) {
-        val f = fixture()
-        assertFalse(f.vm.state.value.captureFeatures.liveCaptions)
-        f.vm.setLiveCaptions(true)
-        assertEquals(SettingsDialog.ConfirmLiveCaptions, f.vm.state.value.dialog)
-        assertFalse("nothing changes before Agree", f.vm.state.value.captureFeatures.liveCaptions)
-        f.vm.dismissDialog()
-        f.vm.agreeLiveCaptions() // stale agree after dismiss: ignored
-        assertFalse(f.vm.state.value.captureFeatures.liveCaptions)
-        f.vm.setLiveCaptions(true)
-        f.vm.agreeLiveCaptions()
-        assertTrue(f.vm.state.value.captureFeatures.liveCaptions)
-        f.vm.setLiveCaptions(false)
-        assertFalse(f.vm.state.value.captureFeatures.liveCaptions)
-        assertNull(f.vm.state.value.dialog)
-    }
-
-    @Test
-    fun revokingConsentAlsoTurnsTheCaptionExperimentOff() = runTest(UnconfinedTestDispatcher()) {
-        val f = fixture(features = CaptureFeatures(liveCaptions = true))
-        f.vm.requestRevokeConsent()
-        f.vm.confirmRevokeConsent()
-        assertFalse(f.vm.state.value.captureFeatures.liveCaptions)
-    }
 
     @Test
     fun windowScreenshotsToggleAndRecordingNeedsAllApps() = runTest(UnconfinedTestDispatcher()) {
@@ -465,12 +393,11 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun usageStatsAreLocalCountersOnly() = runTest(UnconfinedTestDispatcher()) {
+    fun settingsNeverStartsASession() = runTest(UnconfinedTestDispatcher()) {
         val f = fixture()
-        val u = f.vm.state.value.usage
-        assertFalse(u.engineAvailable)
-        assertEquals(0L, u.manualRequested)
-        // Settings never starts anything.
+        f.vm.setAutoScan(false)
+        f.vm.setWindowScreenshots(false)
         assertTrue(f.port.events.none { it is ProtectionEvent.StartSessionRequested && it.trigger == StartTrigger.USER_ACTION })
+        assertEquals(0, f.port.startCalls)
     }
 }

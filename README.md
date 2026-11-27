@@ -29,8 +29,8 @@ report or record you could check yourself.
 
 **Video (experimental):** many short videos put their claims right on the picture. With "Read video text" on in Settings, Unbubble
 screenshots the video area on the phone while a video plays, reads the subtitles and on-screen text, and judges them by the same rules.
-On a test phone, a reminder came about 6–10 seconds after a risky subtitle appeared. It uses more battery, so it is off by default; the
-app asks once during setup whether to turn it on. Audio is not used.
+On a test phone, a reminder came about 6–10 seconds after a risky subtitle appeared. It uses more battery, so it is off by default; on
+Android 14 or newer the app asks once during setup whether to turn it on. Audio is not used.
 
 ## How it decides
 
@@ -56,7 +56,7 @@ exam, 2,364 judged units):
 |---|---|---|---|
 | **1. Evidence-sufficiency assessment** | Does a factual claim lack sufficient support, so that it needs checking? | **85%** [83–86] | **75%** [73–77] |
 | **2. Verification-necessity assessment (consequences)** | If the claim were wrong, would the consequences be serious enough to warrant checking (level 4+)? | **63%** [58–67] | **51%** [47–55] |
-| **Combined: reminders the app shows** | Both parts must be right | **49%** [41–58] | **41%** [34–49] |
+| **Combined: reminders the app shows** | Both parts must be right | **49%** [40–57] | **41%** [34–49] |
 
 Parts 1 and 2 are post-hoc analyses; the combined line is the pre-registered metric. The evidence-sufficiency assessment already
 performs well; the verification-necessity (consequence) assessment is the main area to improve, especially in long English posts,
@@ -84,7 +84,8 @@ source if you want to verify what it does. There is no network code path to send
 
 ## Install
 
-The preview is not on Google Play. Download the APK from [Releases](../../releases) and check its SHA-256 against `SHA256SUMS`.
+The preview is not on Google Play. Download the APK from [Releases](../../releases) and check its SHA-256 against the `SHA256SUMS`
+file attached to the same release.
 
 The APK is about 0.36 GB.
 
@@ -94,7 +95,8 @@ warn you.
 ## Build from source
 
 See [`app/BUILDING.md`](app/BUILDING.md): JDK 17 and the Android SDK; the repository ships a placeholder model, and
-`app/tools/dev/android/drop-in-model.sh` puts the real model from [`model/`](model/) into the APK.
+`app/tools/dev/android/drop-in-model.sh --l1-only` puts the layer-1 model (the kit files in [`model/`](model/) and the `.onnx` file
+from Releases) into the APK.
 
 ## Feedback
 

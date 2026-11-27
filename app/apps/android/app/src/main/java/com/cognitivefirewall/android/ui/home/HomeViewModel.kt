@@ -25,8 +25,6 @@ import com.cognitivefirewall.android.ui.model.recordingStatusOf
 import com.cognitivefirewall.android.ui.model.showLockNote
 import com.cognitivefirewall.android.ui.model.startBlockerOf
 import com.cognitivefirewall.android.core.contracts.AppGrantStatus
-import com.cognitivefirewall.android.core.contracts.DEFAULT_NUDGE_PREFERENCES
-import com.cognitivefirewall.android.core.contracts.NudgePreferences
 import com.cognitivefirewall.android.core.gating.DEFAULT_SELECTIVE_APPS_CONFIG
 import com.cognitivefirewall.android.core.gating.GrantMap
 import com.cognitivefirewall.android.core.gating.SelectiveAppsConfig
@@ -35,8 +33,6 @@ import com.cognitivefirewall.android.ui.model.InstalledApp
 import com.cognitivefirewall.android.ui.reminder.ReminderEntry
 import com.cognitivefirewall.android.ui.reminder.ReminderPostUi
 import com.cognitivefirewall.android.ui.reminder.latestNudgeEntries
-import com.cognitivefirewall.android.ui.topics.TopicsSummary
-import com.cognitivefirewall.android.ui.topics.topicsSummaryOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -135,10 +131,6 @@ data class HomeUiState(
     val latestNudges: List<ReminderEntry> = emptyList(),
     /** The reminder record has at least one entry of any kind (Home then links to the History tab). */
     val hasReminders: Boolean = false,
-    /** The reading digest is on (Home links to it). */
-    val digestOn: Boolean = false,
-    /** Which topics get nudges and labels (names of at most MAX_TOPIC_LABELS; local only). */
-    val topics: TopicsSummary = topicsSummaryOf(DEFAULT_NUDGE_PREFERENCES.enabledTopics),
     /** The accessibility service is enabled in Android settings or connected. */
     val accessibilityOn: Boolean = false,
 ) {
@@ -168,7 +160,6 @@ class HomeViewModel(
     /** The on-device reminder record (newest first): the source of "Latest nudges" (the History tab's store). */
     private val reminders: StateFlow<List<ReminderPostUi>> = MutableStateFlow(emptyList()),
     private val installedApps: StateFlow<List<InstalledApp>?> = MutableStateFlow(null),
-    private val nudgePreferences: StateFlow<NudgePreferences> = MutableStateFlow(DEFAULT_NUDGE_PREFERENCES),
     private val selectiveConfig: () -> SelectiveAppsConfig = { DEFAULT_SELECTIVE_APPS_CONFIG },
     private val nowMs: () -> Long = System::currentTimeMillis,
     /** Emits when the engine availability may have changed (none does in this build); [engineAvailable] stays the truth. */
@@ -176,15 +167,15 @@ class HomeViewModel(
 ) : ViewModel(scope) {
     private val local = MutableStateFlow(Local())
 
-    private data class Extras(val grants: GrantMap, val reminders: List<ReminderPostUi>, val apps: List<InstalledApp>?, val prefs: NudgePreferences, val engine: Boolean)
+    private data class Extras(val grants: GrantMap, val reminders: List<ReminderPostUi>, val apps: List<InstalledApp>?, val engine: Boolean)
 
-    private val extras = combine(grants, reminders, installedApps, nudgePreferences, engineChanges, ::Extras)
+    private val extras = combine(grants, reminders, installedApps, engineChanges, ::Extras)
 
     val state: StateFlow<HomeUiState> = combine(protection.state, platform, features, local, extras, ::compose)
         .stateIn(
             viewModelScope,
             SharingStarted.Eagerly,
-            compose(protection.state.value, platform.value, features.value, local.value, Extras(grants.value, reminders.value, installedApps.value, nudgePreferences.value, engineChanges.value)),
+            compose(protection.state.value, platform.value, features.value, local.value, Extras(grants.value, reminders.value, installedApps.value, engineChanges.value)),
         )
 
     init {
@@ -222,8 +213,6 @@ class HomeViewModel(
             apps = appsSummaryOf(s.selectiveApps, x.grants, x.apps, nowMs(), selectiveConfig()),
             latestNudges = latestNudgeEntries(x.reminders, MAX_HOME_NUDGES),
             hasReminders = x.reminders.isNotEmpty(),
-            digestOn = x.prefs.readingDigest,
-            topics = topicsSummaryOf(x.prefs.enabledTopics),
             accessibilityOn = a11yOn,
         )
     }
