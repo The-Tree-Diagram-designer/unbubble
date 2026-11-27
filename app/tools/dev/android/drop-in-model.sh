@@ -38,7 +38,7 @@ case "$EDITION" in full) EDITIONS=(full);; lite) EDITIONS=(lite);; both) EDITION
   *) echo "--edition must be full, lite or both" >&2; exit 2;; esac
 if [ "$L1ONLY" = 1 ] && [ "$EDITION" != lite ]; then echo "--l1-only stages no layer 2: only --edition lite can be built from it" >&2; exit 2; fi
 
-[ "$(git -C "$ROOT" rev-parse --show-toplevel)" = "$ROOT" ] || { echo "not a git toplevel: $ROOT" >&2; exit 2; }
+[ "$(git -C "$ROOT" rev-parse --is-inside-work-tree 2>/dev/null)" = "true" ] || { echo "not inside a git work tree: $ROOT" >&2; exit 2; }
 mkdir -p "$WORK"
 bundle_line() { if [ -f "$1/model-bundle.json" ]; then python3 -I -c 'import json,sys; i=json.load(open(sys.argv[1])); s=i.get("source") or {}; print("version=%s placeholder=%s fake=%s fingerprint=%s" % (i.get("version"), i.get("placeholder", False), s.get("fake", "-"), (s.get("fingerprint") or "-")[:16]))' "$1/model-bundle.json"; else echo "none"; fi; }
 

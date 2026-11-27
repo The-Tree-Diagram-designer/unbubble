@@ -17,6 +17,7 @@ build compiles and runs but cannot judge posts. The PP-OCR v6-tiny models for on
 ## Requirements
 
 - JDK 17, Android SDK (compile SDK as set in `apps/android/app/build.gradle.kts`), Android 10+ device or emulator.
+- Node.js 20 or newer and Python 3, for `drop-in-model.sh` (it converts the tokenizer with `scripts/ondevice/build-tokenizer-bin.mjs`).
 - First build needs internet access for Gradle to fetch dependencies. Later runs can be offline: set
   `CF_GRADLE_OFFLINE=--offline` for the scripts below.
 
