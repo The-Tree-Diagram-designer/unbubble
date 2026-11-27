@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Defence in depth only. The app requests no INTERNET permission (and strips the
+  copies libraries merge in), so it cannot open any network socket in any build. Should a network permission ever come
+  back by mistake, this config still refuses cleartext HTTP to every host and trusts system CAs only (no user-installed
+  CAs). Every build type uses this one file (the debug override that allowed cleartext to a local development relay was
+  removed with the relay).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

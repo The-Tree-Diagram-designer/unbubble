@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Adaptive launcher icon (minSdk 29, so no raster fallbacks and no separate round icon are needed: the launcher masks
+  this one icon to its shape). The foreground is logo 9A in ink (ic_launcher_foreground) on
+  the A-style cream background (#F7F4EE); the monochrome layer (themed icons, Android 13+) is the same mark (alpha only).
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

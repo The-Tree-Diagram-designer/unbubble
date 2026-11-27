@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher icon's background is the A-style cream; the 9A mark on it is ink #111111. -->
+    <color name="ic_launcher_background">#FFF7F4EE</color>
+</resources>

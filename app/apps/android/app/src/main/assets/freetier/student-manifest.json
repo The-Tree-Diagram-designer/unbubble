@@ -1,0 +1,155 @@
+{
+ "manifest": "student-manifest-1",
+ "student": "student02-small-allint8",
+ "what": "STUDENT-02 small (jhu-clsp/mmBERT-small, MIT), dev-selected hard labels, ONNX all-int8 weight-only; facts F1-F10 except F4 as class heads, F4 as a sentence pointer; F6 not predicted",
+ "model": {
+  "file": "student.allint8.onnx",
+  "sha256": "119a54ef61ba322b5c8f311824033dc6ceb933a26e944d732b6f416d7fde1789",
+  "bytes": 142703289,
+  "quantization": "int8 weight-only, all weights (int8 embedding rows + int8 per-channel MatMul weights, fp32 activations; int8_wo_int8)"
+ },
+ "tokenizer": {
+  "file": "mmbert-small-tokenizer.bin",
+  "sha256": "0f35b583d9758e82d4ebf4a55f83776c634f860767084ce14c7d03c99228f274",
+  "name": "jhu-clsp/mmBERT-small (Gemma-2 vocabulary), compact form of tokenizer.json"
+ },
+ "label_space": "distill-label-space-1.0 84c8865da3ad",
+ "trained_on": {
+  "facts_schema": "facts-schema.v2.0",
+  "law": "v3.21",
+  "source": "STUDENT-02 training configuration: facts-schema.v2.0 (sha256 75047cce...) / law v3.21 / law-program-1.6"
+ },
+ "law_pack": "law-pack-v3.21.json",
+ "presplit": "presplit-md60 v2",
+ "encoding": {
+  "max_len": 2048,
+  "sentence_marker_id": 7,
+  "cls_id": 2,
+  "sep_id": 1,
+  "pad_id": 0,
+  "note": "train_student.py encode_items: [<bos>] + per sentence ([<unused0>] + its tokens) + [<eos>]; sentences = headline slot + body"
+ },
+ "io": {
+  "input_ids": "input_ids",
+  "attention_mask": "attention_mask",
+  "start_mask": "start_mask",
+  "ptr_logits": "ptr_logits"
+ },
+ "heads": {
+  "F1": {
+   "classes": [
+    "yes",
+    "missing_media",
+    "cut_off",
+    "unreadable"
+   ],
+   "output": "logits_F1"
+  },
+  "F2": {
+   "classes": [
+    "asserts_own",
+    "stance_by_selection",
+    "reports_no_stance",
+    "both_sides",
+    "unsourced_news",
+    "doubting_forward",
+    "unclear"
+   ],
+   "output": "logits_F2"
+  },
+  "F3": {
+   "classes": [
+    "fact",
+    "opinion",
+    "no_claim",
+    "satire",
+    "question_only"
+   ],
+   "output": "logits_F3"
+  },
+  "F5": {
+   "classes": [
+    "strong",
+    "check",
+    "none"
+   ],
+   "output": "logits_F5"
+  },
+  "F6a": {
+   "classes": [
+    "med_drugs",
+    "physical_danger",
+    "drop_precautions",
+    "own_money",
+    "act_on_rules_or_vote",
+    "hostility",
+    "health_habits",
+    "panic_or_target",
+    "extra_care",
+    "view_public_affairs",
+    "ordinary_choice",
+    "one_person",
+    "nothing",
+    "none_fits"
+   ],
+   "output": "logits_F6a"
+  },
+  "F7": {
+   "classes": [
+    "S",
+    "P",
+    "L_none",
+    "L_self_citation",
+    "L_speaker_only",
+    "L_media_relay",
+    "L_hearsay",
+    "L_vague_study",
+    "L_self_serving",
+    "L_scope_exceeded",
+    "L_unseen_media"
+   ],
+   "output": "logits_F7"
+  },
+  "F8": {
+   "classes": [
+    "named_primary_source",
+    "public_record_expected",
+    "private_internal",
+    "not_specific",
+    "attribution_doubt"
+   ],
+   "output": "logits_F8"
+  },
+  "F9": {
+   "classes": [
+    "own_event",
+    "generalised",
+    "none"
+   ],
+   "output": "logits_F9"
+  },
+  "F10": {
+   "classes": [
+    "none",
+    "yes_unsupported",
+    "yes_supported",
+    "yes_reported",
+    "yes_opinion"
+   ],
+   "output": "logits_F10"
+  }
+ },
+ "pointer": {
+  "fact": "F4",
+  "none_index": -1
+ },
+ "doubt": {
+  "choice_top_max": 0.65,
+  "yes_no_band": 0.15,
+  "unsure_needs_verdict_change": true,
+  "never_unsure": [
+   "F5"
+  ],
+  "rule": "Near the edge when the top class probability <= 0.65 (MD choice rule) or, for a yes/no head, |p - theta| <= 0.15; unsure only if the runner-up changes the verdict class of decide(); verdict = decideUnsure (G2.13 追加款第三项)"
+ }
+}

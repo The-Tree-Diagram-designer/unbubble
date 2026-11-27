@@ -1,0 +1,17 @@
+{
+  "source": "Offline copy; PaddlePaddle model cards declare Apache-2.0",
+  "files": {
+    "PP-OCRv6_tiny_det_onnx/inference.onnx": {
+      "bytes": 1780590,
+      "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8"
+    },
+    "PP-OCRv6_tiny_rec_onnx/inference.onnx": {
+      "bytes": 4462639,
+      "sha256": "9ef676d6ed3c88256a2d92c640c44f25b0c40947e111b14b8be8f594091563e6"
+    },
+    "PP-OCRv6_tiny_rec_onnx/inference.yml": {
+      "bytes": 55571,
+      "sha256": "66170210bad538e83fff3c4a3867e547d6bf20b50d64b20347c4b913f3034ea1"
+    }
+  }
+}

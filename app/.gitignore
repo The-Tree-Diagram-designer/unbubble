@@ -1,0 +1,26 @@
+# --- Secrets and signing keys: never commit ---
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+keystore.properties
+signing.properties
+
+# --- Android / Gradle build output ---
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.cxx/
+.externalNativeBuild/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+.idea/
+.DS_Store
+*.log

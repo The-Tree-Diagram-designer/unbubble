@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 手动分析 B 情况（判了论断但和原文逐字对不上）专用文字。正常提醒仍用“这句话”那套。 -->
+<resources>
+    <string name="manual_unlocated_lead">This text makes a claim that can\'t be pinned to a single sentence in the original text:</string>
+    <string name="fact_claim_r1">The post doesn\'t say where this claim comes from.</string>
+    <string name="fact_claim_r1h">The post doesn\'t say where this claim comes from. No study or medical guideline is mentioned.</string>
+    <string name="fact_claim_r2">This claim goes from some people\'s experiences to a whole group.</string>
+    <string name="fact_claim_r2p">This claim goes from some people\'s experiences to everyone.</string>
+    <string name="fact_claim_r3">The evidence in the post covers less than this claim says.</string>
+    <string name="fact_claim_r3h">The study mentioned covers less than this claim says.</string>
+    <string name="fact_claim_r4">The only basis for this claim is an unnamed source or hearsay.</string>
+    <string name="fact_claim_r7">The post shows nothing supporting this claim.</string>
+    <string name="look_up_not_a_nudge_claim">This isn\'t a nudge. The claim points to something you can look up. Unbubble doesn\'t look it up for you or judge whether it\'s true.</string>
+    <string name="look_up_claim_t1">This claim cites %1$s. The post doesn\'t include the original. You can search for it.</string>
+    <string name="look_up_claim_t1n">This claim names a specific source. The post doesn\'t include the original. You can search for it.</string>
+    <string name="look_up_claim_t2">This claim attributes the news to %1$s. The post doesn\'t include that original. You can search for it.</string>
+    <string name="look_up_claim_t3">This is the kind of thing public records cover. The post doesn\'t include the record. You can search for it.</string>
+    <string name="look_up_claim_t4">This claim points to a video, image or link that isn\'t shown here. You can search for the original.</string>
+    <string name="reminder_also_look_up_claim">Also, you could look this claim up.</string>
+</resources>

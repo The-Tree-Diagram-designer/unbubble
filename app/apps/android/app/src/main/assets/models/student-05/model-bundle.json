@@ -1,0 +1,51 @@
+{
+ "schema": "model-bundle-1",
+ "bundle": "student-05",
+ "version": "placeholder-0",
+ "placeholder": true,
+ "note": "PLACEHOLDER bundle: tiny text files that only test packaging (noCompress, the APK check) and the first-run copy with sha256. NOT models. Replace with the STUDENT-05 export: keep each file's export name (an external-data file must keep the name recorded inside its .onnx), set version, student ids and placeholder=false, and list every file with its exact bytes and sha256.",
+ "layers": {
+  "l1": {
+   "student": "student05-l1-placeholder",
+   "manifest": "l1/student-manifest-2.placeholder.json",
+   "files": [
+    {
+     "path": "l1/student-manifest-2.placeholder.json",
+     "bytes": 253,
+     "sha256": "64b190254c4277207eb00771a4b836e7f8fac40459e84c237e11c22813f162e9",
+     "role": "manifest"
+    },
+    {
+     "path": "l1/placeholder-l1.onnx",
+     "bytes": 147,
+     "sha256": "a26b79d8a3fb9b3a3db284f70689efa46c35b313032703b4733c820493bbc2b8",
+     "role": "model"
+    }
+   ]
+  },
+  "l2": {
+   "student": "student05-l2-placeholder",
+   "manifest": "l2/student-manifest-2.placeholder.json",
+   "files": [
+    {
+     "path": "l2/student-manifest-2.placeholder.json",
+     "bytes": 253,
+     "sha256": "a819a11ddd5f3609e6b337bf1d508528ae7cb43468995ce9a29ab515a7353e79",
+     "role": "manifest"
+    },
+    {
+     "path": "l2/placeholder-l2.onnx",
+     "bytes": 147,
+     "sha256": "0ee9048ec3bb85b634c4c36aa626817d2ba9af375751d51e3cbdcd8b9e911223",
+     "role": "model"
+    },
+    {
+     "path": "l2/placeholder-l2.onnx.data",
+     "bytes": 142,
+     "sha256": "39600e9800a2b8b4f3d8fc26d1472700e96ea50a05642bbf74d9fbe880361776",
+     "role": "external_data"
+    }
+   ]
+  }
+ }
+}

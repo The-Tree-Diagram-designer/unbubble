@@ -1,0 +1,233 @@
+{
+ "manifest": "student-manifest-2",
+ "status": "final: every field the phone reads is filled (s05_export_onnx.py)",
+ "student": "student05-l1-base",
+ "layer": 1,
+ "trained_on": {
+  "facts_schema": "facts-schema.v2.9.4",
+  "law": "v3.33",
+  "law_program": "law-program-1.18",
+  "config": "STUDENT-05-train-l1"
+ },
+ "law_pack": "law-pack-v3.33.json",
+ "input_normalization": "cf-model-input-1 (product normalizeText + [images:N] -> [image]; scripts/lib/norm-input-1.mjs)",
+ "tokenizer": "jhu-clsp/mmBERT-base",
+ "encoding": {
+  "marker": "<unused0>",
+  "marker_id": 7,
+  "marker_added": false,
+  "cls_id": 2,
+  "sep_id": 1,
+  "pad_id": 0,
+  "max_len": 2048,
+  "layout": "[cls] + per sentence ([marker] + tokens) + [sep]; sentence 0 = headline slot"
+ },
+ "onnx": {
+  "inputs": {
+   "input_ids": "int64 [B,T]",
+   "attention_mask": "int64 [B,T]",
+   "start_mask": "bool [B,T] true at the sentence markers"
+  },
+  "outputs": {
+   "logits_F1": "float [B,4] post fact",
+   "logits_F5": "float [B,3] post fact",
+   "logits_F2": "float [B,3,8] claim slots",
+   "logits_F3": "float [B,3,5] claim slots",
+   "logits_F6a": "float [B,3,19] claim slots",
+   "logits_F7": "float [B,3,11] claim slots",
+   "logits_F8": "float [B,3,6] claim slots",
+   "logits_F9": "float [B,3,3] claim slots",
+   "logits_F10": "float [B,3,6] claim slots",
+   "ptr_logits": "float [B,3,1+T]: per claim slot, index 0 = no main claim (F4 none), 1 + t = token t (markers only; others -1e4)",
+   "count_logits": "float [B,3]: 1, 2 or 3 claims",
+   "f10_ptr_logits": "float [B,3,1+T]: per claim slot, the F10 incidental level-5 sentence; index 0 = -1e4 (never chosen), 1 + t = token t (markers only; others -1e4)"
+  }
+ },
+ "post_heads": {
+  "F1": {
+   "classes": [
+    "yes",
+    "missing_media",
+    "cut_off",
+    "unreadable"
+   ],
+   "temperature": 1.0
+  },
+  "F5": {
+   "classes": [
+    "strong",
+    "check",
+    "none"
+   ],
+   "temperature": 1.3
+  }
+ },
+ "claim_heads": {
+  "F2": {
+   "classes": [
+    "asserts_own",
+    "stance_by_selection",
+    "reports_no_stance",
+    "reports_named_report",
+    "both_sides",
+    "unsourced_news",
+    "doubting_forward",
+    "unclear"
+   ],
+   "temperature": 1.1
+  },
+  "F3": {
+   "classes": [
+    "fact",
+    "opinion",
+    "no_claim",
+    "satire",
+    "question_only"
+   ],
+   "temperature": 1.2
+  },
+  "F6a": {
+   "classes": [
+    "med_drugs",
+    "refuse_medicine",
+    "first_aid_escape",
+    "physical_danger",
+    "drop_precautions",
+    "own_money",
+    "act_on_rules_or_vote",
+    "hostility",
+    "govt_misdeed",
+    "expose_person",
+    "health_habits",
+    "panic_or_target",
+    "extra_care",
+    "health_safe_side",
+    "view_public_affairs",
+    "ordinary_choice",
+    "one_person",
+    "nothing",
+    "none_fits"
+   ],
+   "temperature": 1.4
+  },
+  "F7": {
+   "classes": [
+    "S",
+    "P",
+    "L_none",
+    "L_self_citation",
+    "L_speaker_only",
+    "L_media_relay",
+    "L_hearsay",
+    "L_vague_study",
+    "L_self_serving",
+    "L_scope_exceeded",
+    "L_unseen_media"
+   ],
+   "temperature": 1.5
+  },
+  "F8": {
+   "classes": [
+    "named_primary_source",
+    "named_weak_source",
+    "public_record_expected",
+    "private_internal",
+    "not_specific",
+    "attribution_doubt"
+   ],
+   "temperature": 1.6
+  },
+  "F9": {
+   "classes": [
+    "own_event",
+    "generalised",
+    "none"
+   ],
+   "temperature": 1.7000000000000002
+  },
+  "F10": {
+   "classes": [
+    "none",
+    "yes_unsupported",
+    "yes_supported",
+    "yes_reported",
+    "yes_relayed_named",
+    "yes_opinion"
+   ],
+   "temperature": 1.8
+  }
+ },
+ "count": {
+  "classes": [
+   1,
+   2,
+   3
+  ],
+  "temperature": 1.9
+ },
+ "pointer": {
+  "fact": "F4",
+  "per_slot": true,
+  "none_index": 0,
+  "keys": "h00 = headline slot, s01, s02 ..., none"
+ },
+ "max_claims": 3,
+ "reading": "raw",
+ "f6a_thresholds": {
+  "zh": {
+   "t4": 0.35,
+   "t5": "argmax"
+  },
+  "en": {
+   "t4": "argmax",
+   "t5": 0.5
+  }
+ },
+ "f6a_threshold_rule": "per claim: p4 = sum of the F6a level>=4 probabilities (levels from law-program-1.18 v3.33), p5 = level-5 sum / p4; p4 >= t4 -> best level>=4 value else best level<4 value; inside level>=4, p5 >= t5 -> best level-5 value else best level-4 value; argmax = no threshold (ft05-score.mjs f6aWithThresholds)",
+ "files": {
+  "int8wo": {
+   "file": "student05-l1-base.int8wo.onnx",
+   "sha256": "af9e027e6975b7942187ecf2d93648f8bdda7ef90718ff3d0c328f4fe78d0f83",
+   "bytes": 39,
+   "external_data": false
+  }
+ },
+ "app": {
+  "model": "int8wo",
+  "tokenizer": {
+   "file": "mmbert-tokenizer.bin",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+   "source_sha256": "197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356"
+  },
+  "forward": {
+   "rule": "fwd-1",
+   "tau": 0.4,
+   "share_target": 0.15
+  }
+ },
+ "manifest_minor": 1,
+ "f10_pointer": {
+  "fact": "F10",
+  "output": "f10_ptr_logits",
+  "per_slot": true,
+  "none_index": 0,
+  "meaning": "per claim slot, the sentence of the claim's incidental level-5 content (F10 not none); index 0 is -1e4 (never chosen), 1 + t = token t (markers only)",
+  "confidence": "softmax over the slot row; the top sentence is shown only when its probability >= threshold, else the item stays unlocated",
+  "threshold": null,
+  "decided": true,
+  "rule": "SYNTHETIC fixture decision (no model, no data)",
+  "calibration": {
+   "n_items": 0,
+   "parts": {},
+   "all": {
+    "posts": 0,
+    "pointed": 0,
+    "precision": null
+   },
+   "heldout": null,
+   "by_lang": {},
+   "verdict": "synthetic",
+   "decision_sha256": "synthetic"
+  }
+ }
+}

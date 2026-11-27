@@ -1,0 +1,677 @@
+{
+ "version": "fiction-blocklist-2",
+ "decision": "The app never analyses novels, poetry or prose (characters' and narrators' lines are not the author's factual claims; flagged sentences go into notifications, and reading a literary work is private). The law has no fiction class and is frozen, so the block sits in the entry gates before the law: app picker (never selectable), browser address, prefilter. No literary work is read (the class names keep the word fiction).",
+ "maintenance": "Edit this file only (core/gating/FictionBlocklist.kt reads it). status 'known' = a package id or view id documented in many places and written from memory; NOT checked against an app store. status '待核对' = a best recollection that must be checked before release; package null = the app is listed but its package id is not known (it is not blocked until filled in; the name hint may still catch it). Every listed package with a non-null id is blocked, '待核对' ones included (a wrong id matches no installed app). match_label true + labels: the entry is also blocked by the app's OS label (exact match after lower-casing and dropping spaces / punctuation), so an app whose package id is unknown is still blocked at the foreground gate (the window sample carries the OS label).",
+ "apps": [
+  {
+   "package": "com.qidian.QDReader",
+   "name_zh": "起点读书",
+   "name_en": "Qidian Reader",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.dragon.read",
+   "name_zh": "番茄免费小说",
+   "name_en": "Fanqie Novel",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.kmxs.reader",
+   "name_zh": "七猫免费小说",
+   "name_en": "Qimao Novel",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.chaozh.iReaderFree",
+   "name_zh": "掌阅",
+   "name_en": "iReader",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.chaozh.iReader",
+   "name_zh": "掌阅（付费版）",
+   "name_en": "iReader (paid)",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.qq.reader",
+   "name_zh": "QQ阅读",
+   "name_en": "QQ Reader",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.tencent.weread",
+   "name_zh": "微信读书",
+   "name_en": "WeRead",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.jjwxc.reader",
+   "name_zh": "晋江小说阅读",
+   "name_en": "Jinjiang",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.shuqi.controller",
+   "name_zh": "书旗小说",
+   "name_en": "Shuqi",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.ophone.reader.ui",
+   "name_zh": "咪咕阅读",
+   "name_en": "Migu Reading",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": null,
+   "name_zh": "飞卢小说",
+   "name_en": "Faloo",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "飞卢小说"
+   ]
+  },
+  {
+   "package": "com.ushaqi.zhuishushenqi",
+   "name_zh": "追书神器",
+   "name_en": "Zhuishu",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.lechuan.midunovel",
+   "name_zh": "米读小说",
+   "name_en": "Midu Novel",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.duokan.reader",
+   "name_zh": "多看阅读",
+   "name_en": "Duokan",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.tadu.android",
+   "name_zh": "塔读文学",
+   "name_en": "Tadu",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.zongheng.reader",
+   "name_zh": "纵横小说",
+   "name_en": "Zongheng",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.kuangxiangciweimao.novel",
+   "name_zh": "刺猬猫阅读",
+   "name_en": "Ciweimao",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.hongxiu.app",
+   "name_zh": "红袖读书",
+   "name_en": "Hongxiu",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.huawei.hwireader",
+   "name_zh": "华为阅读",
+   "name_en": "Huawei Books",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.dangdang.reader",
+   "name_zh": "当当云阅读",
+   "name_en": "Dangdang Reader",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.jd.app.reader",
+   "name_zh": "京东读书",
+   "name_en": "JD Reader",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.douban.book.reader",
+   "name_zh": "豆瓣阅读",
+   "name_en": "Douban Read",
+   "kind": "ebook",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "豆瓣阅读"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "17K小说",
+   "name_en": "17K",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "17K小说"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "疯读小说",
+   "name_en": "Fengdu",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "疯读小说"
+   ]
+  },
+  {
+   "package": "com.kuaikan.comic",
+   "name_zh": "快看漫画",
+   "name_en": "Kuaikan Comics",
+   "kind": "comic",
+   "status": "known"
+  },
+  {
+   "package": "com.qq.ac.android",
+   "name_zh": "腾讯动漫",
+   "name_en": "Tencent Comics",
+   "kind": "comic",
+   "status": "known"
+  },
+  {
+   "package": "com.bilibili.comic",
+   "name_zh": "哔哩哔哩漫画",
+   "name_en": "Bilibili Comics",
+   "kind": "comic",
+   "status": "known"
+  },
+  {
+   "package": "com.u17.comic.phone",
+   "name_zh": "有妖气漫画",
+   "name_en": "U17",
+   "kind": "comic",
+   "status": "待核对"
+  },
+  {
+   "package": "com.amazon.kindle",
+   "name_zh": "Kindle",
+   "name_en": "Amazon Kindle",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.google.android.apps.books",
+   "name_zh": "Google Play 图书",
+   "name_en": "Google Play Books",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "wp.wattpad",
+   "name_zh": "Wattpad",
+   "name_en": "Wattpad",
+   "kind": "novel",
+   "status": "known"
+  },
+  {
+   "package": "com.qidian.Int.reader",
+   "name_zh": "Webnovel",
+   "name_en": "Webnovel",
+   "kind": "novel",
+   "status": "待核对"
+  },
+  {
+   "package": "com.kobobooks.android",
+   "name_zh": "Kobo",
+   "name_en": "Kobo Books",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.overdrive.mobile.android.libby",
+   "name_zh": "Libby",
+   "name_en": "Libby",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.overdrive.mobile.android.mediaconsole",
+   "name_zh": "OverDrive（旧版）",
+   "name_en": "OverDrive (legacy)",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.scribd.app.reader0",
+   "name_zh": "Everand / Scribd",
+   "name_en": "Everand / Scribd",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": null,
+   "name_zh": "Inkitt",
+   "name_en": "Inkitt",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "Inkitt"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "GoodNovel",
+   "name_en": "GoodNovel",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "GoodNovel"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "Dreame",
+   "name_en": "Dreame",
+   "kind": "novel",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "Dreame"
+   ]
+  },
+  {
+   "package": "com.tapastic",
+   "name_zh": "Tapas",
+   "name_en": "Tapas",
+   "kind": "comic",
+   "status": "待核对"
+  },
+  {
+   "package": "com.naver.linewebtoon",
+   "name_zh": "Webtoon",
+   "name_en": "WEBTOON",
+   "kind": "comic",
+   "status": "known"
+  },
+  {
+   "package": "bn.ereader",
+   "name_zh": "NOOK",
+   "name_en": "NOOK",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.flyersoft.moonreader",
+   "name_zh": "Moon+ Reader",
+   "name_en": "Moon+ Reader",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "org.readera",
+   "name_zh": "ReadEra",
+   "name_en": "ReadEra",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "org.geometerplus.zlibrary.ui.android",
+   "name_zh": "FBReader",
+   "name_en": "FBReader",
+   "kind": "ebook",
+   "status": "known"
+  },
+  {
+   "package": "com.faultexception.reader",
+   "name_zh": "Lithium",
+   "name_en": "Lithium EPUB Reader",
+   "kind": "ebook",
+   "status": "待核对"
+  },
+  {
+   "package": "com.iconology.comics",
+   "name_zh": "Comixology",
+   "name_en": "Comixology",
+   "kind": "comic",
+   "status": "待核对"
+  },
+  {
+   "package": "jp.co.shueisha.mangaplus",
+   "name_zh": "MANGA Plus",
+   "name_en": "MANGA Plus",
+   "kind": "comic",
+   "status": "待核对"
+  },
+  {
+   "package": "eu.kanade.tachiyomi",
+   "name_zh": "Tachiyomi",
+   "name_en": "Tachiyomi",
+   "kind": "comic",
+   "status": "待核对"
+  },
+  {
+   "package": null,
+   "name_zh": "西窗烛",
+   "name_en": "Xichuangzhu",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "西窗烛"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "古诗文网",
+   "name_en": "Gushiwen",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "古诗文网"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "Poetry Foundation",
+   "name_en": "Poetry Foundation",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "Poetry Foundation"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "Poem Hunter",
+   "name_en": "Poem Hunter",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "Poem Hunter",
+    "PoemHunter"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "AllPoetry",
+   "name_en": "AllPoetry",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "AllPoetry"
+   ]
+  },
+  {
+   "package": null,
+   "name_zh": "Poets.org（Poem-a-Day）",
+   "name_en": "Poets.org (Poem-a-Day)",
+   "kind": "poetry",
+   "status": "待核对",
+   "match_label": true,
+   "labels": [
+    "Poets.org",
+    "Poem-a-Day"
+   ]
+  }
+ ],
+ "app_hint": {
+  "what": "Apps NOT listed above whose package or OS label looks like a reading / novel / comic app: the picker shows 'looks like a reading app, not recommended'. A hint only; never enforced.",
+  "package_words": [
+   "novel",
+   "novels",
+   "fiction",
+   "ebook",
+   "ebooks",
+   "book",
+   "books",
+   "reader",
+   "manga",
+   "comic",
+   "comics",
+   "webtoon",
+   "xiaoshuo",
+   "yuedu",
+   "shucheng",
+   "manhua",
+   "wenxue"
+  ],
+  "package_word_suffixes": [
+   "novel",
+   "reader",
+   "books"
+  ],
+  "package_word_contains": [
+   "novel",
+   "fiction",
+   "xiaoshuo",
+   "manga",
+   "manhua",
+   "webtoon"
+  ],
+  "label_words": [
+   "小说",
+   "书城",
+   "阅读",
+   "读书",
+   "漫画",
+   "书屋",
+   "文学",
+   "novel",
+   "novels",
+   "books",
+   "ebook",
+   "reader",
+   "manga",
+   "comics",
+   "webtoon",
+   "fiction"
+  ],
+  "exclude_words": [
+   "pdf",
+   "adobe",
+   "rss",
+   "feed",
+   "news",
+   "inoreader",
+   "novelty",
+   "novell",
+   "qr",
+   "barcode",
+   "scanner",
+   "card",
+   "office",
+   "doc",
+   "notebook",
+   "booking",
+   "bookmark",
+   "phonebook",
+   "screenreader",
+   "talkback",
+   "新闻",
+   "资讯",
+   "文档",
+   "扫描",
+   "听书"
+  ]
+ },
+ "sites": {
+  "what": "Browser pages whose host (read from the address bar) is a fiction or literature site (novels, poetry, prose) are not analysed at all. A host matches a domain when it is the domain or ends with '.' + domain.",
+  "domains": [
+   "jjwxc.net",
+   "jjwxc.com",
+   "qidian.com",
+   "fanqienovel.com",
+   "zongheng.com",
+   "17k.com",
+   "qimao.com",
+   "zhangyue.com",
+   "shuqi.com",
+   "faloo.com",
+   "ciweimao.com",
+   "hongxiu.com",
+   "xxsy.net",
+   "readnovel.com",
+   "gongzicp.com",
+   "sfacg.com",
+   "po18.tw",
+   "weread.qq.com",
+   "book.qq.com",
+   "ac.qq.com",
+   "read.douban.com",
+   "manga.bilibili.com",
+   "kuaikanmanhua.com",
+   "archiveofourown.org",
+   "ao3.org",
+   "wattpad.com",
+   "royalroad.com",
+   "fanfiction.net",
+   "fictionpress.com",
+   "webnovel.com",
+   "novelupdates.com",
+   "scribblehub.com",
+   "wuxiaworld.com",
+   "inkitt.com",
+   "goodnovel.com",
+   "dreame.com",
+   "tapas.io",
+   "webtoons.com",
+   "quotev.com",
+   "literotica.com",
+   "read.amazon.com",
+   "gushiwen.cn",
+   "gushiwen.org",
+   "shicimingju.com",
+   "zgshige.com",
+   "poetryfoundation.org",
+   "poets.org",
+   "allpoetry.com",
+   "poemhunter.com",
+   "hellopoetry.com"
+  ],
+  "host_keywords": [
+   "biquge",
+   "biqu",
+   "xiaoshuo",
+   "novel",
+   "fanfic",
+   "shuku",
+   "dingdian",
+   "小说",
+   "书城",
+   "shici",
+   "poem",
+   "poetry"
+  ],
+  "host_keyword_exclude": [
+   "novell",
+   "novelis",
+   "novelty"
+  ],
+  "keyword_false_positives": "Mirror rule: a host label containing a keyword is treated as a fiction site. Known misses of the rule: 'novel' would hit unrelated sites (Novell software, Novelis aluminium, novelty shops: excluded by host_keyword_exclude), 'shuku' (书库) and 'dingdian' (顶点) can name non-fiction sites, 'xiaoshuo' and 'biqu' are pinyin and could appear in unrelated names. A wrong hit only means that page is not analysed (no reminder there); it never reads more. Literature keywords: 'shici' (诗词) and 'poem' / 'poetry' can also name a school or shop site.",
+  "domains_to_check": [
+   "gushiwen.org",
+   "zgshige.com",
+   "hellopoetry.com"
+  ]
+ },
+ "browser_address_bar_ids": [
+  {
+   "suffix": ":id/url_bar",
+   "browsers": "Chrome (com.android.chrome), Chrome Beta / Dev / Canary, Edge (com.microsoft.emmx), Brave (com.brave.browser) and other Chromium builds",
+   "status": "known for Chrome; 待核对 for the forks"
+  },
+  {
+   "suffix": ":id/mozac_browser_toolbar_url_view",
+   "browsers": "Firefox (org.mozilla.firefox)",
+   "status": "待核对"
+  },
+  {
+   "suffix": ":id/location_bar_edit_text",
+   "browsers": "Samsung Internet (com.sec.android.app.sbrowser)",
+   "status": "待核对"
+  },
+  {
+   "suffix": ":id/url_field",
+   "browsers": "Opera (com.opera.browser)",
+   "status": "待核对"
+  }
+ ],
+ "literature_platforms": {
+  "what": "Mixed platforms with a lot of literature AND a lot of ordinary posts (to be confirmed): NOT blocked; the picker shows \"looks like a literature app, not recommended\".",
+  "apps": [
+   {
+    "package": "com.jianshu.haruki",
+    "name_zh": "简书",
+    "name_en": "Jianshu",
+    "status": "待核对",
+    "labels": [
+     "简书"
+    ]
+   },
+   {
+    "package": "com.lofter.android",
+    "name_zh": "LOFTER",
+    "name_en": "LOFTER",
+    "status": "待核对",
+    "labels": [
+     "LOFTER"
+    ]
+   }
+  ]
+ },
+ "literature_hint": {
+  "what": "Apps not listed whose package or OS label looks like a poetry / prose app: the picker shows \"looks like a literature app, not recommended\". A hint only.",
+  "package_words": [
+   "poem",
+   "poems",
+   "poetry",
+   "shici",
+   "gushi",
+   "sanwen"
+  ],
+  "package_word_contains": [
+   "poem",
+   "poetry",
+   "shici"
+  ],
+  "label_words": [
+   "诗",
+   "诗词",
+   "古诗",
+   "诗歌",
+   "散文",
+   "poem",
+   "poems",
+   "poetry"
+  ]
+ }
+}

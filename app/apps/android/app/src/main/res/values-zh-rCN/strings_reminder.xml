@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reminder screens. Both languages are kept key for key. UI names: 戳泡泡 (zh) / Unbubble (en); never 保护 / 防护 / 阅读伴侣; no
+  truth words, no scores, no stance.
+-->
+<resources>
+    <!-- The fold of the oldest reminder notifications; opens the record -->
+    <plurals name="notif_older_nudges">
+        <item quantity="other">还有 %1$d 条较早的提醒</item>
+    </plurals>
+    <!-- Group notification body, one app -->
+    <string name="notif_group_from_one">来自 %1$s</string>
+    <!-- Group notification body, two apps -->
+    <string name="notif_group_from_two">来自 %1$s、%2$s</string>
+    <!-- Group notification body, three or more apps; zh counts all apps, en the other apps -->
+    <plurals name="notif_group_from_many">
+        <item quantity="other">来自 %1$s 等 %2$d 个 App</item>
+    </plurals>
+    <!-- First-run test nudge -->
+    <string name="onboarding_sample_nudge_body">这是一条示例提醒，不是你看到的内容。</string>
+    <!-- Onboarding step: test nudge -->
+    <string name="onboarding_notify_title">试一条提醒</string>
+    <string name="onboarding_notify_body">点下面的按钮，戳泡泡会发一条示例提醒。看看它有没有从屏幕顶部弹出来。</string>
+    <string name="onboarding_notify_send">发一条示例提醒</string>
+    <string name="onboarding_notify_question">它从屏幕顶部弹出来了吗？</string>
+    <string name="onboarding_notify_yes">弹出来了</string>
+    <string name="onboarding_notify_no">没有弹出来</string>
+    <!-- Onboarding: help when the test nudge shows no banner -->
+    <string name="onboarding_notify_fix_title">把提醒设成横幅（弹出式）</string>
+    <!-- Onboarding: help when the test nudge shows no banner -->
+    <string name="onboarding_notify_fix_body">有的手机默认不让通知从顶部弹出。照下面的步骤，把戳泡泡“提醒”这一类的横幅或悬浮通知打开，然后再试一次。</string>
+    <string name="onboarding_notify_open">打开“提醒”的通知设置</string>
+    <!-- Per-brand banner steps; menu names not checked on devices -->
+    <string name="banner_pixel">设置 › 通知 › App 通知 › 戳泡泡 › “提醒” › 打开“在屏幕上弹出”。</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_samsung">设置 › 通知 › 应用通知 › 戳泡泡 › “提醒” › 提醒样式选“弹出”。</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_xiaomi">设置 › 通知与控制中心 › 通知管理 › 戳泡泡 › “提醒” › 打开“悬浮通知”。</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_oppo">设置 › 通知与状态栏 › 通知管理 › 戳泡泡 › “提醒” › 打开“横幅通知”。</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_vivo">设置 › 通知与状态栏 › 应用通知管理 › 戳泡泡 › “提醒” › 打开“横幅”。</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_huawei">设置 › 通知和状态栏 › 戳泡泡 › “提醒” › 打开“横幅通知”。</string>
+    <!-- Per-brand banner steps -->
+    <string name="banner_other">在系统设置的通知里找到戳泡泡的“提醒”，打开“弹出”“横幅”或“悬浮”通知。</string>
+    <string name="banner_unverified">各品牌、各版本的菜单名可能不同，这些步骤没有在每款手机上核对过。</string>
+    <!-- Onboarding step: background running -->
+    <string name="onboarding_background_title">让戳泡泡在后台保持运行</string>
+    <string name="onboarding_unused_title">关掉“未使用时暂停应用活动”</string>
+    <string name="onboarding_unused_body">一段时间没打开戳泡泡时，安卓可能会暂停它、收回它的权限，提醒就停了。请在下一页把这一项关掉。</string>
+    <string name="onboarding_unused_open">打开这一项的设置</string>
+    <!-- First-run question; the switch itself is in Settings -->
+    <string name="onboarding_digest_question">要不要每天晚上 8 点收一条摘要？只数当天没弹出的，一条都没有就不发。默认不发。</string>
+    <!-- App picker: note about unchecked apps -->
+    <string name="picker_unchecked_note">不勾选的 App，戳泡泡不读取：那里不弹出提醒，也不出待核对和诈骗提醒。</string>
+    <!-- The detail page's main button, with the pop animation -->
+    <string name="reminder_ok">好的</string>
+    <!-- The sentence in the unlocked notification, quoted -->
+    <string name="notif_sentence">“%1$s”</string>
+    <!-- App picker: listed reading and literature apps are never selectable; the reason label -->
+    <string name="picker_blocked_reading">阅读和文学类 App 不读取</string>
+    <!-- App picker: hint only, the app stays selectable -->
+    <string name="picker_hint_reading">看起来是阅读类，不建议选</string>
+    <!-- App picker: hint only, the app stays selectable -->
+    <string name="picker_hint_literature">看起来是文学类，不建议选</string>
+    <!-- Home "Latest nudges": shows the reminder record -->
+    <string name="home_recent_note">提醒记录只存在这台手机上，不上传，不进云备份。未经事实核查。</string>
+    <!-- Home: the nudge channel is blocked in system settings -->
+    <string name="home_nudges_off">提醒通知已关闭</string>
+    <!-- Button to the system settings of the nudge channel -->
+    <string name="home_nudges_off_open">去系统设置打开</string>
+    <!-- Reminder opener; the zh text keeps "读到" as the one exception to the no-"reading" rule -->
+    <string name="reminder_opener">读到一句值得停一下的话。</string>
+    <!-- Short title for lists and the page head -->
+    <string name="pay_check_short">付款前核对</string>
+    <!-- Debug sample data only; release builds never show it -->
+    <string name="reminder_sample_banner">调试用的假数据或示例（假模型或示例帖），不是真实提醒</string>
+    <!-- Debug sample / fake-model posts only, after the app name in their notifications; release builds never show it -->
+    <string name="reminder_sample_tag">调试示例</string>
+    <!-- Per-type switch: user-adjustable, default off -->
+    <string name="settings_look_up_per_item">可以去查一下：逐条通知</string>
+    <!-- Per-type switch, default off -->
+    <string name="settings_pay_check_per_item">付款前核对：逐条通知</string>
+    <!-- Description of both per-type switches -->
+    <string name="settings_per_item_desc">默认关：只放进待核对和每日摘要。打开后每条在通知栏里单独出一条，不弹出，不出声。</string>
+    <!-- Search engine setting -->
+    <string name="look_up_engine_label">搜索引擎</string>
+    <!-- Search engine: before the first pick -->
+    <string name="look_up_engine_none">还没选，第一次点“去查一下”时再选</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_google">Google</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_bing">Bing</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_baidu">百度</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_duckduckgo">DuckDuckGo</string>
+    <!-- Search engine picker on the first tap -->
+    <string name="look_up_engine_picker_title">选一个搜索引擎</string>
+    <!-- Search engine picker on the first tap -->
+    <string name="look_up_engine_picker_body">以后“去查一下”都用它，可以在“提醒设置”里改。</string>
+    <!-- Ephemeral Custom Tab, shown only when the browser supports it -->
+    <string name="look_up_ephemeral">无痕搜索</string>
+    <!-- Ephemeral Custom Tab facts: no sign-in, no history, a bit slower; default off -->
+    <string name="look_up_ephemeral_desc">搜索时不带登录、不留记录，打开会慢一点。默认关。</string>
+    <string name="fact_r1">这句话没有写出处。</string>
+    <string name="fact_r1h">这句话没有写出处，帖子里没提到任何研究或医学指南。</string>
+    <string name="fact_r1a">这个做法没有写出处。</string>
+    <string name="fact_r2">这句话从一些人的经历推到了整个群体。</string>
+    <string name="fact_r2p">这句话从一些人的经历推到了所有人身上。</string>
+    <string name="fact_r3">帖子里给的依据，覆盖的范围比这句话说的小。</string>
+    <string name="fact_r3h">帖子里提到的研究，覆盖的范围比这句话说的小。</string>
+    <string name="fact_r4">这句话的依据只是匿名消息或听说。</string>
+    <string name="fact_r5">只有某人或某机构这么说，帖子里没有文件、数据或记录。</string>
+    <string name="fact_r6">帖子说依据在视频、图片或链接里，这里看不到。</string>
+    <string name="fact_r7">帖子里没有材料支持这一句。</string>
+    <string name="fact_r8">只有媒体转述，帖子里没有原始材料。</string>
+    <string name="fact_r9">帖子只说“研究表明”，没说是哪项研究。</string>
+    <string name="fact_r10">依据是说话一方自己的数字，或自己出钱做的研究。</string>
+    <string name="fact_r11">帖子只引了作者自己以前写的东西。</string>
+    <string name="fact_r12">帖子报了一件具体的事，没写消息从哪来。</string>
+    <string name="fact_r13">这是转来的说法，没写最早出自哪里。</string>
+    <string name="fact_r14">帖子给的出处，只能说明有人这样写过或说过。</string>
+    <string name="reminder_detail_title">提醒</string>
+    <string name="reminder_seen_in">在 %1$s 里看到 · %2$s</string>
+    <string name="reminder_time_today">今天 %1$s</string>
+    <string name="reminder_time_pattern">M月d日 HH:mm</string>
+    <string name="reminder_clock_pattern">HH:mm</string>
+    <string name="reminder_also_look_up">另外，这一句可以去查一下。</string>
+    <string name="reminder_also_this">另外这一句</string>
+    <string name="reminder_original_label">原句</string>
+    <string name="reminder_only_this">这条提醒只针对这一句。</string>
+    <string name="reminder_own_side">针对的是发帖人自己的说法，不是对方的说法。</string>
+    <string name="reminder_compilation_item">只针对合集里的这一条，不针对其他条目。</string>
+    <string name="reminder_preliminary">初步结果，不是事实核查：只看文中给了什么依据，不判断真假。</string>
+    <string name="reminder_no_nudge_note">没提醒的内容，不代表没问题，也不代表查过。</string>
+    <string name="reminder_kept_note">这句话只存在这台手机上，可以随时删除。</string>
+    <string name="reminder_expand">展开全句</string>
+    <string name="reminder_collapse">收起</string>
+    <string name="reminder_settings_button">提醒设置</string>
+    <string name="reminder_undo">撤销</string>
+    <string name="reminder_number_hidden">〔号码已隐去〕</string>
+    <string name="consequence_c1">关系到用药安全</string>
+    <string name="consequence_c2">关系到要不要看病、用药</string>
+    <string name="consequence_c3">关系到紧急时的急救或逃生做法</string>
+    <string name="consequence_c4">关系到自己动手改电路、燃气这类设备的安全</string>
+    <string name="consequence_c5">关系到还要不要继续防范</string>
+    <string name="consequence_c6">关系到人身安全</string>
+    <string name="consequence_c7">关系到拿钱投资、借贷的决定</string>
+    <string name="consequence_c8">关系到权利、规定、选举或公职人员</string>
+    <string name="consequence_c9">关系到群体之间的看法，或战争与暴力</string>
+    <string name="consequence_c10">关系到对政府的指控</string>
+    <string name="consequence_c11">关系到对一个普通人的公开指控</string>
+    <string name="consequence_c12">关系到健康做法和检查</string>
+    <string name="consequence_c13">关系到抢购、撤离，或针对某类人</string>
+    <string name="to_check_title">待核对</string>
+    <string name="look_up_title">可以去查一下</string>
+    <string name="look_up_not_a_nudge">这不是提醒：这句话提到了可以查的出处或记录。戳泡泡不替你查，也不判断真假。</string>
+    <string name="look_up_t1">这一句引用了%1$s，帖子里没有附原文。可以搜一下原文。</string>
+    <string name="look_up_t1n">这一句引用了具体的出处，帖子里没有附原文。可以搜一下原文。</string>
+    <string name="look_up_t2">这一句说的事出自%1$s，帖子里没有附那份原文。可以搜一下原文。</string>
+    <string name="look_up_t3">这一句说的事属于公开记录，帖子里没有附记录本身。可以搜一下相关记录。</string>
+    <string name="look_up_t3c">可以从%1$s、%2$s查起。</string>
+    <string name="look_up_t4">这一句说依据在一段视频、图片或链接里，这里看不到。可以搜一下原内容。</string>
+    <string name="look_up_t5">这是转来的内容，没写最早由谁发布。可以搜一下最早的出处。</string>
+    <string name="look_up_t6">文中只摘了原件的一部分，没有附全文。可以搜一下全文。</string>
+    <string name="look_up_button">去查一下</string>
+    <string name="look_up_terms">搜索词：%1$s（打开前可以改）</string>
+    <string name="look_up_note">会在你自己的浏览器里打开搜索。戳泡泡本身不联网，什么也不发送；搜索词由你的浏览器发给你的搜索引擎，和你平时搜索一样。</string>
+    <string name="pay_check_title">付款或注册前，先核对一下</string>
+    <string name="pay_check_s2">这条帖子请你付款、注册、捐款或联系。在这之前，可以用你自己搜到的官网、官方 App 或平台公开页面，核对一下%1$s。</string>
+    <string name="pay_check_s3">这里不判断它是否正规。</string>
+    <string name="pay_check_s4">这条帖子只留了电话或账号让你联系、付款。在这之前，可以先查一查这个商家、机构或这项募捐，在官网、平台公开页面或机构名录里有没有。不要私下转账。</string>
+    <plurals name="reminder_post_count">
+        <item quantity="other">这篇帖子里有 %1$d 句。</item>
+    </plurals>
+    <string name="reminder_deleted">已删除。</string>
+    <string name="consequence_short_c1">用药安全</string>
+    <string name="consequence_short_c2">看病和用药</string>
+    <string name="consequence_short_c3">急救和逃生</string>
+    <string name="consequence_short_c4">动手改装的安全</string>
+    <string name="consequence_short_c5">要不要防范</string>
+    <string name="consequence_short_c6">人身安全</string>
+    <string name="consequence_short_c7">投资和借贷</string>
+    <string name="consequence_short_c8">权利、规定或选举</string>
+    <string name="consequence_short_c9">群体、战争或暴力</string>
+    <string name="consequence_short_c10">对政府的指控</string>
+    <string name="consequence_short_c11">对个人的指控</string>
+    <string name="consequence_short_c12">健康做法</string>
+    <string name="consequence_short_c13">抢购、撤离或针对他人</string>
+    <plurals name="notif_public_nudges">
+        <item quantity="other">%1$d 条提醒</item>
+    </plurals>
+    <plurals name="notif_public_to_check">
+        <item quantity="other">%1$d 条待核对</item>
+    </plurals>
+    <string name="digest_notif_title">每日摘要</string>
+    <!-- Digest notification: nudge part -->
+    <plurals name="digest_notif_nudges">
+        <item quantity="other">%1$d 条提醒</item>
+    </plurals>
+    <!-- Digest notification: to-check part -->
+    <plurals name="digest_notif_to_check">
+        <item quantity="other">%1$d 条待核对</item>
+    </plurals>
+    <!-- Digest notification: both parts; a part that is 0 is left out -->
+    <string name="digest_notif_both">%1$s，%2$s</string>
+    <string name="channel_to_check_name">待核对</string>
+    <string name="channel_to_check_desc">可以去查一下的说法，和付款前可以先核对的内容。不弹出，不出声。</string>
+    <string name="channel_digest_name">每日摘要</string>
+    <string name="channel_digest_desc">每天最多一条，告诉你当天有几条没弹出的提醒和待核对。没有就不发。</string>
+    <string name="today_digest_empty">还没有提醒。</string>
+    <string name="today_digest_empty_note">这不代表读过的内容都没问题，也不代表查过。</string>
+    <!-- List row: no "关系到 / Relates to" -->
+    <string name="digest_row">%1$s · %2$s</string>
+    <string name="settings_reminder_title">提醒设置</string>
+    <string name="settings_when_pop_up">什么时候弹出</string>
+    <string name="settings_mode_all">全部提醒都弹出（推荐）</string>
+    <string name="settings_mode_all_desc">看到关系到健康和人身安全、钱、法律权利和选举、群体之间的看法、战争与暴力这类重大事情，又缺依据的说法时，弹出提醒。不出声，不振动。</string>
+    <string name="settings_mode_level5">只弹出关系人身安全的</string>
+    <string name="settings_mode_quiet">安静模式：只出每日摘要</string>
+    <string name="settings_mode_quiet_desc">什么都不弹出。提醒都放进每日摘要，也可以随时在提醒记录里看。</string>
+    <string name="settings_to_check_note">待核对的内容（可以去查一下的、付款前先核对的）在哪种方式下都不弹出，放在摘要里。</string>
+    <string name="settings_scam_note">诈骗提醒不受这里的选择影响。</string>
+    <string name="settings_no_nudge_note">戳泡泡只在少数关系重大的说法缺依据时提醒。没提醒不代表内容没问题，也不代表查过。</string>
+    <!-- Digest notification setting (before the colon) -->
+    <string name="settings_digest_notification">每日摘要通知</string>
+    <!-- Digest notification setting (after the colon) -->
+    <string name="settings_digest_notification_desc">每天最多一条，没有就不发</string>
+    <string name="history_record_title">提醒记录</string>
+    <string name="history_tab_nudges">提醒</string>
+    <string name="history_tab_to_check">待核对</string>
+    <string name="history_record_note">这里存着标出的句子、所在 App、时间和理由，只在这台手机上，不上传，不进云备份。卸载戳泡泡会一起清空。</string>
+    <string name="history_delete_one">删除这条</string>
+    <string name="history_delete_one_confirm">删除这条记录？存下的原句也会删除，无法恢复。以后看到同一句话，可能会再提醒一次。</string>
+    <string name="history_delete_all">全部删除</string>
+    <string name="history_delete_all_confirm">删除全部记录？所有存下的句子都会删除，无法恢复。以后看到同样的句子，可能会再提醒。</string>
+    <string name="history_delete_button">删除</string>
+    <!-- Onboarding: what it does (no question) -->
+    <string name="onboarding_what_it_does">戳泡泡不判断真假，也不看你或作者站哪一边。看到关系重大、又缺依据的说法时，它标出那一句，写明帖子缺了什么。</string>
+    <string name="onboarding_no_nudge_note">没提醒不代表内容没问题，也不代表查过。</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="com.cognitivefirewall.android.debug.setup.ReadingTestSetupReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="${applicationId}.debug.READING_TEST_SETUP" />
+            </intent-filter>
+        </receiver>
+        <!-- Shell-only fixture setup. Neither the component nor its action exists in release. -->
+        <receiver
+            android:name="com.cognitivefirewall.android.debug.setup.SubtitleTestSetupReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="${applicationId}.debug.SUBTITLE_TEST_SETUP" />
+            </intent-filter>
+        </receiver>
+        <!-- ONNX Runtime's telemetry initializer is removed in src/main/AndroidManifest.xml (all variants). -->
+        <!-- Free tier: shell-only tier switch and on-device benchmark. Not in release. -->
+        <receiver
+            android:name="com.cognitivefirewall.android.debug.freetier.FreeTierBenchReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="${applicationId}.debug.FREETIER_BENCH" />
+            </intent-filter>
+        </receiver>
+        <!-- Shell-only probe of the shared on-device OCR engine (a fixture image in app-private storage). Not in release. -->
+        <receiver
+            android:name="com.cognitivefirewall.android.debug.ocr.OcrProbeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="${applicationId}.debug.OCR_PROBE" />
+            </intent-filter>
+        </receiver>
+        <!-- Reminder screens: shell-only SAMPLE data and comparison switches (notification excerpt A / B, level-5 question /
+             statement). Not in release. -->
+        <receiver
+            android:name="com.cognitivefirewall.android.debug.reminder.ReminderSampleReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="${applicationId}.debug.REMINDER_SAMPLES" />
+            </intent-filter>
+        </receiver>
+        <!-- Wording review: the real manual-analysis screen with a SYNTHETIC result card (debug/manual). Not exported: opened by
+             ReminderSampleReceiver (cmd manual_card). Own task, so it never replaces the app's screens. Not in release. -->
+        <activity
+            android:name="com.cognitivefirewall.android.debug.manual.ManualCardSampleActivity"
+            android:exported="false"
+            android:taskAffinity="app.unbubble.debug.manualcard" />
+    </application>
+</manifest>

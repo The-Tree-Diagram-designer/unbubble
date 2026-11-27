@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  本地的“这条不对”。“撤销”沿用 reminder_undo。单独放一个文件。
+-->
+<resources>
+    <!-- 提醒条目下的次要按钮（详情页、手动分析结果卡）。 -->
+    <string name="feedback_not_right">这条不对</string>
+    <!-- 点“这条不对”后的提示条，带“撤销”。 -->
+    <string name="feedback_marked_wrong">已收起，这句话以后不再提醒。</string>
+    <!-- 提醒记录里被标为不对的那一行的标签。 -->
+    <string name="feedback_marked_label">标为不对</string>
+    <!-- 设置 › 提醒设置：计数。 -->
+    <plurals name="feedback_wrong_count">
+        <item quantity="other">你标了 %1$d 条不对（只记在这台手机上）</item>
+    </plurals>
+    <!-- 设置 › 提醒设置：计数下面的一行说明。 -->
+    <string name="feedback_wrong_note">标过的句子以后不再提醒，什么都不会发出去。删除全部本地数据时清零。</string>
+</resources>

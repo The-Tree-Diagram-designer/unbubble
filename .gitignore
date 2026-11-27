@@ -1,0 +1,5 @@
+# Model weights over GitHub's 100 MB file limit: publish as a GitHub Release asset (or Git LFS), never as a plain git file.
+model/release-assets/
+.DS_Store
+node_modules/
+lean/.lake/

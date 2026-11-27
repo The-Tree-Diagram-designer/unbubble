@@ -1,0 +1,1201 @@
+{
+  "format": "cf-api-response-vectors",
+  "version": 1,
+  "generatedBy": "apps/worker/test/api-vectors.ts (real relay handler, in-memory control, fixed clock, intercepted Jev)",
+  "regenerate": "npx tsx apps/worker/scripts/gen-api-vectors.ts",
+  "notes": [
+    "Every analyze body parses with AnalyzeResponseSchema; every error body with ApiErrorSchema.",
+    "Contract 2.5.0: risk carries contentKind, evidenceGapScore, signals, selfQuestions (1:1 with signals), topic and nudgeTier exactly as rubric v2 interpretation produced them; the relay adds nothing. The device applies user-chosen thresholds, delivery forms and rate limits; only nudgeTier scam_alert may become a system notification.",
+    "Abstentions and every non-ok/mock status carry contentKind null, evidenceGapScore null, signals [], selfQuestions [], topic null, nudgeTier none.",
+    "quick-scan text that is clearly not a claim (deny-list: UI chrome, handles, timestamps, numbers or symbols only, greetings/thanks, pure questions, very short fragments) is answered skipped_preflight (abstainReason no_claim; insufficient_text in older relays) when the server claim prefilter is on (default); everything else is sent; manual-analyze is never prefiltered.",
+    "Android clients only: an install registration with platform ios, or an envelope with an ios_* source, is refused with HTTP 400 platform_unsupported.",
+    "topic is for the on-device reading digest only and is never a stance; no field describes a political or religious leaning.",
+    "Jev answers here are SYNTHESIZED wire-shape examples (heuristic responder relabelled jev-1.13.0), not real model output.",
+    "Clients treat any modelStatus other than ok/mock as a quiet, non-alerting result; an abstained risk always has suspicionScore null, never 0.",
+    "On 429 honour Retry-After (seconds). Never auto-retry a scan after an abstention, and send nothing while scanning is off.",
+    "Response headers on every route are listed in `headers`; there are no CORS headers."
+  ],
+  "headers": {
+    "cache-control": "no-store",
+    "content-type": "application/json; charset=utf-8",
+    "referrer-policy": "no-referrer",
+    "strict-transport-security": "max-age=31536000",
+    "x-content-type-options": "nosniff"
+  },
+  "analyze": [
+    {
+      "name": "ok-scam",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Jev answered; scam subclass: nudgeTier scam_alert, alertKind possible_scam, categories (the only system-notification tier).",
+      "body": {
+        "requestId": "req_vector_000005",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 95,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request",
+            "impersonation"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer",
+            "claims_official_authority"
+          ],
+          "reasons": [
+            "Asks for money or a transfer",
+            "Claims to be an official authority or company"
+          ],
+          "alertKind": "possible_scam",
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 50,
+          "signals": [
+            "unsourced_claim",
+            "absolute_certainty"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What makes this so certain?"
+          ],
+          "topic": "economy_finance",
+          "nudgeTier": "scam_alert",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0.2,
+            "4": 0.8
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-epistemic-nudge",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Jev answered; evidence gap: nudgeTier epistemic_nudge with evidenceGapScore, signals and aligned self-questions; no alertKind.",
+      "body": {
+        "requestId": "req_vector_000007",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 50,
+          "possibleHarmScore": null,
+          "categories": [
+            "unsupported_extraordinary_claim"
+          ],
+          "reasonCodes": [
+            "extraordinary_claim_without_evidence"
+          ],
+          "reasons": [
+            "Makes an extraordinary claim without evidence"
+          ],
+          "alertKind": null,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 75,
+          "signals": [
+            "unsourced_claim",
+            "extraordinary_claim",
+            "one_sided_framing"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "Is the evidence as strong as the claim?",
+            "What would someone who disagrees say?"
+          ],
+          "topic": "health_medicine",
+          "nudgeTier": "epistemic_nudge",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0,
+            "1": 0.1,
+            "2": 0.8,
+            "3": 0.1,
+            "4": 0
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-epistemic-nudge-zh",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "As ok-epistemic-nudge with zh-CN self-questions and reasons (language zh).",
+      "body": {
+        "requestId": "req_vector_000009",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 5,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "alertKind": null,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 95,
+          "signals": [
+            "rumor_or_hearsay",
+            "causal_leap"
+          ],
+          "selfQuestions": [
+            "最早是谁说的？他是怎么知道的？",
+            "有没有别的解释？"
+          ],
+          "topic": "health_medicine",
+          "nudgeTier": "epistemic_nudge",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0.8,
+            "1": 0.2,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-opinion-label",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Jev answered; quotation/reporting is labeled (nudgeTier opinion_label), not scored for evidence and not abstained.",
+      "body": {
+        "requestId": "req_vector_000011",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 5,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "possible_satire_or_quote"
+          ],
+          "reasons": [
+            "May be satire, parody or a quotation"
+          ],
+          "alertKind": null,
+          "contentKind": "quotation_or_reporting",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "politics_government",
+          "nudgeTier": "opinion_label",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0.8,
+            "1": 0.2,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-plain-claim",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Jev answered; a plain claim with a small evidence gap: nudgeTier none, no signals.",
+      "body": {
+        "requestId": "req_vector_000013",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 5,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "alertKind": null,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 25,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "other",
+          "nudgeTier": "none",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0.8,
+            "1": 0.2,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-model-abstained",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Jev answered with no confidence on the scam score of a text that asks for money (the scam rule could fire): ok status, abstained (low_model_confidence), null score, nudgeTier none. Since rubric v3 an unsure scam score without that backing is scored normally instead.",
+      "body": {
+        "requestId": "req_vector_000005",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "low_model_confidence"
+          ],
+          "reasons": [
+            "The model was unsure, so no score is shown"
+          ],
+          "abstained": true,
+          "abstainReason": "low_model_confidence",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0,
+          "levelProbabilities": {
+            "0": 0.2,
+            "1": 0.2,
+            "2": 0.2,
+            "3": 0.2,
+            "4": 0.2
+          },
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "ok-manual-opinion",
+      "route": "/v1/manual-analyze",
+      "httpStatus": 200,
+      "modelStatus": "ok",
+      "description": "Manual analysis is never claim-prefiltered: a cue-less opinion reaches Jev and is labeled (opinion_label).",
+      "body": {
+        "requestId": "req_vector_000015",
+        "clientRequestId": "cr_manual_0001",
+        "contentId": "cid_manual_0123456789",
+        "captureSessionId": null,
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 5,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "opinion_not_rated"
+          ],
+          "reasons": [
+            "观点或看法，不予评分"
+          ],
+          "alertKind": null,
+          "contentKind": "opinion_or_commentary",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "other",
+          "nudgeTier": "opinion_label",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0.8,
+            "1": 0.2,
+            "2": 0,
+            "3": 0,
+            "4": 0
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 1418,
+          "outputTokens": 31,
+          "estimatedCostUsd": 0.000059556,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "ok"
+      }
+    },
+    {
+      "name": "skipped-sensitive",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "skipped_sensitive",
+      "description": "Server re-check found a likely banking/OTP screen: never sent to Jev.",
+      "body": {
+        "requestId": "req_vector_000016",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "sensitive_screen_skipped"
+          ],
+          "reasons": [
+            "Skipped because this screen may contain sensitive information"
+          ],
+          "abstained": true,
+          "abstainReason": "sensitive_screen_skipped",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "skipped_sensitive"
+      }
+    },
+    {
+      "name": "skipped-preflight-short",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "skipped_preflight",
+      "description": "Too little text to judge: never sent to Jev.",
+      "body": {
+        "requestId": "req_vector_000017",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "insufficient_text"
+          ],
+          "reasons": [
+            "Not enough text to assess"
+          ],
+          "abstained": true,
+          "abstainReason": "insufficient_text",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "skipped_preflight"
+      }
+    },
+    {
+      "name": "skipped-preflight-quality",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "skipped_preflight",
+      "description": "Extraction quality below threshold: never sent to Jev.",
+      "body": {
+        "requestId": "req_vector_000018",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "low_extraction_quality"
+          ],
+          "reasons": [
+            "Text could not be read reliably"
+          ],
+          "abstained": true,
+          "abstainReason": "low_extraction_quality",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "skipped_preflight"
+      }
+    },
+    {
+      "name": "skipped-preflight-no-claim",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "skipped_preflight",
+      "description": "Server claim prefilter (quick-scan only, deny-list): text that is clearly not a claim (thanks/greetings, emoji, UI chrome, handles, timestamps): never sent to Jev; abstainReason no_claim (reasonCodes [no_claim]).",
+      "body": {
+        "requestId": "req_vector_000019",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "no_claim"
+          ],
+          "reasons": [
+            "No claim to assess here"
+          ],
+          "abstained": true,
+          "abstainReason": "no_claim",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "skipped_preflight"
+      }
+    },
+    {
+      "name": "kill-switch",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "kill_switch",
+      "description": "Operator emergency stop: no Jev call, quiet abstention.",
+      "body": {
+        "requestId": "req_vector_000020",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "model_unavailable"
+          ],
+          "reasons": [
+            "Analysis is unavailable right now"
+          ],
+          "abstained": true,
+          "abstainReason": "model_unavailable",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "kill_switch"
+      }
+    },
+    {
+      "name": "budget-exhausted",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "budget_exhausted",
+      "description": "Global budget reached: no Jev call, quiet abstention.",
+      "body": {
+        "requestId": "req_vector_000021",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "budget_exhausted"
+          ],
+          "reasons": [
+            "Daily analysis limit reached; try again later"
+          ],
+          "abstained": true,
+          "abstainReason": "budget_exhausted",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "budget_exhausted"
+      }
+    },
+    {
+      "name": "mock-scam",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "mock",
+      "description": "Mock provider (development): labelled mock, never Jev quality.",
+      "body": {
+        "requestId": "req_vector_000005",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 95,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request",
+            "impersonation"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer",
+            "claims_official_authority"
+          ],
+          "reasons": [
+            "Asks for money or a transfer",
+            "Claims to be an official authority or company"
+          ],
+          "alertKind": "possible_scam",
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 50,
+          "signals": [
+            "unsourced_claim",
+            "absolute_certainty"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What makes this so certain?"
+          ],
+          "topic": "economy_finance",
+          "nudgeTier": "scam_alert",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "mock-jev-heuristic-1",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0.2,
+            "4": 0.8
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 6535,
+          "outputTokens": 24,
+          "estimatedCostUsd": 0.00027447,
+          "priceSource": "mock token estimate (not billed)"
+        },
+        "modelStatus": "mock"
+      }
+    },
+    {
+      "name": "mock-manual-zh",
+      "route": "/v1/manual-analyze",
+      "httpStatus": 200,
+      "modelStatus": "mock",
+      "description": "Manual analysis, zh-CN reason strings, mock provider.",
+      "body": {
+        "requestId": "req_vector_000007",
+        "clientRequestId": "cr_manual_0001",
+        "contentId": "cid_manual_0123456789",
+        "captureSessionId": null,
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": 95,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request",
+            "urgency_or_secrecy_pressure"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer",
+            "creates_urgency_or_secrecy"
+          ],
+          "reasons": [
+            "要求付款或转账",
+            "催促立即行动或要求保密"
+          ],
+          "alertKind": "possible_scam",
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 25,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "economy_finance",
+          "nudgeTier": "scam_alert",
+          "abstained": false,
+          "abstainReason": null,
+          "notFactChecked": true,
+          "modelId": "mock-jev-heuristic-1",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": 0.83,
+          "levelProbabilities": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0.2,
+            "4": 0.8
+          },
+          "elapsedMs": 0
+        },
+        "usage": {
+          "inputTokens": 6524,
+          "outputTokens": 24,
+          "estimatedCostUsd": 0.000274008,
+          "priceSource": "mock token estimate (not billed)"
+        },
+        "modelStatus": "mock"
+      }
+    },
+    {
+      "name": "unavailable-no-key",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "unavailable",
+      "description": "JEV_PROVIDER=jev without a key: never falls back to mock.",
+      "body": {
+        "requestId": "req_vector_000004",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "model_unavailable"
+          ],
+          "reasons": [
+            "Analysis is unavailable right now"
+          ],
+          "abstained": true,
+          "abstainReason": "model_unavailable",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": 0,
+          "priceSource": "https://docs.typesafe.ai/models"
+        },
+        "modelStatus": "unavailable"
+      }
+    },
+    {
+      "name": "unavailable-provider-error",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "unavailable",
+      "description": "Jev returned an error: quiet abstention, cost unknown (null).",
+      "body": {
+        "requestId": "req_vector_000005",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "model_unavailable"
+          ],
+          "reasons": [
+            "Analysis is unavailable right now"
+          ],
+          "abstained": true,
+          "abstainReason": "model_unavailable",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": null,
+          "priceSource": null
+        },
+        "modelStatus": "unavailable"
+      }
+    },
+    {
+      "name": "timeout",
+      "route": "/v1/quick-scan",
+      "httpStatus": 200,
+      "modelStatus": "timeout",
+      "description": "Jev did not answer before the deadline: quiet abstention.",
+      "body": {
+        "requestId": "req_vector_000005",
+        "clientRequestId": "cr_00000001",
+        "contentId": "cid_0123456789abcdef",
+        "captureSessionId": "sess_0001",
+        "contractVersion": "2.5.1",
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [
+            "model_unavailable"
+          ],
+          "reasons": [
+            "Analysis is unavailable right now"
+          ],
+          "abstained": true,
+          "abstainReason": "model_unavailable",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "jev-1.13.0",
+          "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+          "modelConfidence": null,
+          "levelProbabilities": null,
+          "elapsedMs": 0,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "usage": {
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "estimatedCostUsd": null,
+          "priceSource": null
+        },
+        "modelStatus": "timeout"
+      }
+    }
+  ],
+  "errors": [
+    {
+      "name": "rate-limited",
+      "route": "/v1/quick-scan",
+      "httpStatus": 429,
+      "retryAfter": "60",
+      "description": "Per-install minute window full; honour Retry-After, never retry automatic scans early.",
+      "body": {
+        "error": {
+          "code": "rate_limited",
+          "message": "too many requests; retry after the indicated delay"
+        }
+      }
+    },
+    {
+      "name": "quota-exceeded",
+      "route": "/v1/quick-scan",
+      "httpStatus": 429,
+      "retryAfter": "43200",
+      "description": "Per-install daily quota reached (resets at UTC midnight).",
+      "body": {
+        "error": {
+          "code": "quota_exceeded",
+          "message": "daily request quota reached for this install"
+        }
+      }
+    },
+    {
+      "name": "unauthorized",
+      "route": "/v1/quick-scan",
+      "httpStatus": 401,
+      "retryAfter": null,
+      "description": "Missing/invalid/revoked credentials (identical for every cause).",
+      "body": {
+        "error": {
+          "code": "unauthorized",
+          "message": "missing or invalid credentials"
+        }
+      }
+    },
+    {
+      "name": "replay-nonce",
+      "route": "/v1/quick-scan",
+      "httpStatus": 409,
+      "retryAfter": null,
+      "description": "Nonce already used.",
+      "body": {
+        "error": {
+          "code": "replay_detected",
+          "message": "request was rejected by replay protection"
+        }
+      }
+    },
+    {
+      "name": "replay-timestamp",
+      "route": "/v1/quick-scan",
+      "httpStatus": 409,
+      "retryAfter": null,
+      "description": "x-cf-timestamp outside the 5-minute window.",
+      "body": {
+        "error": {
+          "code": "replay_detected",
+          "message": "request timestamp is outside the allowed window"
+        }
+      }
+    },
+    {
+      "name": "bad-request",
+      "route": "/v1/quick-scan",
+      "httpStatus": 400,
+      "retryAfter": null,
+      "description": "Schema violation: field paths only, never values.",
+      "body": {
+        "error": {
+          "code": "bad_request",
+          "message": "invalid field(s): locale"
+        }
+      }
+    },
+    {
+      "name": "payload-too-large",
+      "route": "/v1/quick-scan",
+      "httpStatus": 413,
+      "retryAfter": null,
+      "description": "Body above 16 KiB.",
+      "body": {
+        "error": {
+          "code": "payload_too_large",
+          "message": "request body is too large"
+        }
+      }
+    },
+    {
+      "name": "unsupported-media-type",
+      "route": "/v1/quick-scan",
+      "httpStatus": 415,
+      "retryAfter": null,
+      "description": "Content-Type must be application/json.",
+      "body": {
+        "error": {
+          "code": "unsupported_media_type",
+          "message": "content-type must be application/json"
+        }
+      }
+    },
+    {
+      "name": "not-found",
+      "route": "/v1/unknown",
+      "httpStatus": 404,
+      "retryAfter": null,
+      "description": "Unknown path.",
+      "body": {
+        "error": {
+          "code": "not_found",
+          "message": "not found"
+        }
+      }
+    },
+    {
+      "name": "method-not-allowed",
+      "route": "/v1/quick-scan",
+      "httpStatus": 405,
+      "retryAfter": null,
+      "description": "Wrong method.",
+      "body": {
+        "error": {
+          "code": "method_not_allowed",
+          "message": "method not allowed"
+        }
+      }
+    },
+    {
+      "name": "https-required",
+      "route": "/v1/health",
+      "httpStatus": 400,
+      "retryAfter": null,
+      "description": "Plain HTTP outside development.",
+      "body": {
+        "error": {
+          "code": "bad_request",
+          "message": "HTTPS is required"
+        }
+      }
+    },
+    {
+      "name": "enrollment-invalid",
+      "route": "/v1/installs",
+      "httpStatus": 403,
+      "retryAfter": null,
+      "description": "Unknown, expired, revoked or used-up enrollment code.",
+      "body": {
+        "error": {
+          "code": "enrollment_invalid",
+          "message": "enrollment code is invalid, expired or used up"
+        }
+      }
+    },
+    {
+      "name": "platform-unsupported-install",
+      "route": "/v1/installs",
+      "httpStatus": 400,
+      "retryAfter": null,
+      "description": "Registration with platform 'ios' (iOS is dropped; Android only). Refused before the code is checked. Never retry.",
+      "body": {
+        "error": {
+          "code": "platform_unsupported",
+          "message": "this platform is not supported: the relay serves Android clients only (iOS was dropped)"
+        }
+      }
+    },
+    {
+      "name": "platform-unsupported-scan",
+      "route": "/v1/quick-scan",
+      "httpStatus": 400,
+      "retryAfter": null,
+      "description": "An analyze envelope with an ios_* source. Refused before admission (no nonce, quota or budget used). Never retry.",
+      "body": {
+        "error": {
+          "code": "platform_unsupported",
+          "message": "this platform is not supported: the relay serves Android clients only (iOS was dropped)"
+        }
+      }
+    },
+    {
+      "name": "service-disabled",
+      "route": "/v1/quick-scan",
+      "httpStatus": 503,
+      "retryAfter": null,
+      "description": "Relay misconfigured or control plane unavailable: fail closed.",
+      "body": {
+        "error": {
+          "code": "service_disabled",
+          "message": "service is not available"
+        }
+      }
+    }
+  ],
+  "registration": {
+    "httpStatus": 201,
+    "body": {
+      "installId": "vectorinstall_0000000003",
+      "installToken": "cfi_vectorinstall_0000000003.vector-secret-ssssssssssssssssssssssssssssssss",
+      "issuedAt": "2026-10-15T12:00:00.000Z",
+      "limits": {
+        "perMinute": 20,
+        "perDay": 500
+      }
+    }
+  },
+  "health": {
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "provider": "jev",
+      "modelId": "jev-1.13.0",
+      "rubricVersion": "evidence-gap-rubric-2026-10-16.v3",
+      "contractVersion": "2.5.1",
+      "providerConfigured": true
+    }
+  },
+  "installUsage": {
+    "httpStatus": 200,
+    "body": {
+      "installId": "vectorinstall_0000000003",
+      "day": "2026-10-15",
+      "requestsToday": 13,
+      "quickScanToday": 11,
+      "manualAnalyzeToday": 1,
+      "requestsThisMinute": 13,
+      "limits": {
+        "perMinute": 20,
+        "perDay": 500
+      },
+      "remainingToday": 487,
+      "minuteResetsAt": "2026-10-15T12:01:00.000Z",
+      "dayResetsAt": "2026-10-16T00:00:00.000Z",
+      "contractVersion": "2.5.1"
+    }
+  }
+}

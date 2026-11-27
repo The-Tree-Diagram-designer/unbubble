@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  E7 structure probe (debug-only testbed): no gestures, no screenshots; events are ignored. Events only from the testbed
+  and Chrome (packageNames); the probe also refuses to walk any other package's window (E7ProbeService).
+  flagRetrieveInteractiveWindows: the probe logs the window list (types, layers and bounds only, never titles).
+  Event types: the ones the app's service subscribes to while it reads (ContentEventSubscription: window state, content
+  changed, view scrolled). In an emulator run with window-state events only, and no reading app
+  enabled, WebView 145 exposed a reduced tree (links and static text only, no landmarks); earlier runs had the app reading.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewScrolled"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="200"
+    android:packageNames="com.cognitivefirewall.testbed,com.android.chrome" />

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reminder screens. Both languages are kept key for key. UI names: 戳泡泡 (zh) / Unbubble (en); never 保护 / 防护 / 阅读伴侣; no
+  truth words, no scores, no stance.
+-->
+<resources>
+    <!-- The fold of the oldest reminder notifications; opens the record -->
+    <plurals name="notif_older_nudges">
+        <item quantity="one">%1$d earlier nudge</item>
+        <item quantity="other">%1$d earlier nudges</item>
+    </plurals>
+    <!-- Group notification body, one app -->
+    <string name="notif_group_from_one">From %1$s</string>
+    <!-- Group notification body, two apps -->
+    <string name="notif_group_from_two">From %1$s and %2$s</string>
+    <!-- Group notification body, three or more apps; zh counts all apps, en the other apps -->
+    <plurals name="notif_group_from_many">
+        <item quantity="one">From %1$s and %2$d other app</item>
+        <item quantity="other">From %1$s and %2$d other apps</item>
+    </plurals>
+    <!-- First-run test nudge -->
+    <string name="onboarding_sample_nudge_body">This is a sample nudge, not something you read.</string>
+    <!-- Onboarding step: test nudge -->
+    <string name="onboarding_notify_title">Try a nudge</string>
+    <string name="onboarding_notify_body">Tap below to send a sample nudge. Check whether it pops up at the top of the screen.</string>
+    <string name="onboarding_notify_send">Send a sample nudge</string>
+    <string name="onboarding_notify_question">Did it pop up at the top of the screen?</string>
+    <string name="onboarding_notify_yes">It popped up</string>
+    <string name="onboarding_notify_no">It didn\'t</string>
+    <!-- Onboarding: help when the test nudge shows no banner -->
+    <string name="onboarding_notify_fix_title">Turn on banners (pop-up)</string>
+    <!-- Onboarding: help when the test nudge shows no banner -->
+    <string name="onboarding_notify_fix_body">Some phones don\'t let notifications pop up at the top by default. Follow the steps below to turn on banners or floating notifications for Unbubble\'s \"Nudges\", then try again.</string>
+    <string name="onboarding_notify_open">Open settings for \"Nudges\"</string>
+    <!-- Per-brand banner steps; menu names not checked on devices -->
+    <string name="banner_pixel">Settings › Notifications › App notifications › Unbubble › \"Nudges\" › turn on \"Pop on screen\".</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_samsung">Settings › Notifications › App notifications › Unbubble › \"Nudges\" › choose \"Pop-up\" as the alert style.</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_xiaomi">Settings › Notifications &amp; Control center › App notifications › Unbubble › \"Nudges\" › turn on \"Floating notifications\".</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_oppo">Settings › Notifications &amp; status bar › Manage notifications › Unbubble › \"Nudges\" › turn on \"Banner notifications\".</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_vivo">Settings › Notifications &amp; status bar › App notifications › Unbubble › \"Nudges\" › turn on \"Banners\".</string>
+    <!-- Per-brand banner steps; not checked on devices -->
+    <string name="banner_huawei">Settings › Notifications &amp; status bar › Unbubble › \"Nudges\" › turn on \"Banners\".</string>
+    <!-- Per-brand banner steps -->
+    <string name="banner_other">In your phone\'s notification settings, find Unbubble\'s \"Nudges\" and turn on pop-up, banner or floating notifications.</string>
+    <string name="banner_unverified">Menu names differ by brand and version; these steps were not checked on every phone.</string>
+    <!-- Onboarding step: background running -->
+    <string name="onboarding_background_title">Keep Unbubble running in the background</string>
+    <string name="onboarding_unused_title">Turn off \"Pause app activity if unused\"</string>
+    <string name="onboarding_unused_body">If you don\'t open Unbubble for a while, Android may pause it and remove its permissions, and the nudges stop. Turn this off on the next screen.</string>
+    <string name="onboarding_unused_open">Open this setting</string>
+    <!-- First-run question; the switch itself is in Settings -->
+    <string name="onboarding_digest_question">Get a digest at 8 PM each day? It counts only what didn\'t pop up, and nothing is sent on days with none. Off by default.</string>
+    <!-- App picker: note about unchecked apps -->
+    <string name="picker_unchecked_note">Apps you leave unchecked aren\'t read: no nudges, no items to check and no scam alerts come from them.</string>
+    <!-- The detail page's main button, with the pop animation -->
+    <string name="reminder_ok">Got it</string>
+    <!-- The sentence in the unlocked notification, quoted -->
+    <string name="notif_sentence">“%1$s”</string>
+    <!-- App picker: listed reading and literature apps are never selectable; the reason label -->
+    <string name="picker_blocked_reading">Reading and literature apps are not read</string>
+    <!-- App picker: hint only, the app stays selectable -->
+    <string name="picker_hint_reading">Looks like a reading app, not recommended</string>
+    <!-- App picker: hint only, the app stays selectable -->
+    <string name="picker_hint_literature">Looks like a literature app, not recommended</string>
+    <!-- Home "Latest nudges": shows the reminder record -->
+    <string name="home_recent_note">Nudge history stays only on this phone. Nothing is uploaded or backed up. Not fact-checked.</string>
+    <!-- Home: the nudge channel is blocked in system settings -->
+    <string name="home_nudges_off">Nudge notifications are off</string>
+    <!-- Button to the system settings of the nudge channel -->
+    <string name="home_nudges_off_open">Turn on in system settings</string>
+    <!-- Reminder opener; the zh text keeps "读到" as the one exception to the no-"reading" rule -->
+    <string name="reminder_opener">Here\'s a sentence worth a pause.</string>
+    <!-- Short title for lists and the page head -->
+    <string name="pay_check_short">Check before paying</string>
+    <!-- Debug sample data only; release builds never show it -->
+    <string name="reminder_sample_banner">Debug test data (a stand-in model or a sample), not a real nudge</string>
+    <!-- Debug sample / fake-model posts only, after the app name in their notifications; release builds never show it -->
+    <string name="reminder_sample_tag">debug sample</string>
+    <!-- Per-type switch: user-adjustable, default off -->
+    <string name="settings_look_up_per_item">Things you could look up: one notification each</string>
+    <!-- Per-type switch, default off -->
+    <string name="settings_pay_check_per_item">Checks before paying: one notification each</string>
+    <!-- Description of both per-type switches -->
+    <string name="settings_per_item_desc">Off by default: they go only to the to-check list and the daily digest. On: each gets its own notification in the shade, with no pop-up and no sound.</string>
+    <!-- Search engine setting -->
+    <string name="look_up_engine_label">Search engine</string>
+    <!-- Search engine: before the first pick -->
+    <string name="look_up_engine_none">Not chosen yet. You\'ll pick one the first time you tap Look it up.</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_google">Google</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_bing">Bing</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_baidu">Baidu</string>
+    <!-- Search engine name -->
+    <string name="look_up_engine_duckduckgo">DuckDuckGo</string>
+    <!-- Search engine picker on the first tap -->
+    <string name="look_up_engine_picker_title">Choose a search engine</string>
+    <!-- Search engine picker on the first tap -->
+    <string name="look_up_engine_picker_body">Look it up will use it from now on. You can change it in Nudge settings.</string>
+    <!-- Ephemeral Custom Tab, shown only when the browser supports it -->
+    <string name="look_up_ephemeral">Private search</string>
+    <!-- Ephemeral Custom Tab facts: no sign-in, no history, a bit slower; default off -->
+    <string name="look_up_ephemeral_desc">Searches without your sign-in and leaves no history; opens a bit more slowly. Off by default.</string>
+    <string name="fact_r1">The post doesn\'t say where this comes from.</string>
+    <string name="fact_r1h">The post doesn\'t say where this comes from. No study or medical guideline is mentioned.</string>
+    <string name="fact_r1a">The post doesn\'t say where this method comes from.</string>
+    <string name="fact_r2">This goes from some people\'s experiences to a whole group.</string>
+    <string name="fact_r2p">This goes from some people\'s experiences to everyone.</string>
+    <string name="fact_r3">The evidence in the post covers less than this sentence claims.</string>
+    <string name="fact_r3h">The study mentioned covers less than this sentence claims.</string>
+    <string name="fact_r4">The only basis is an unnamed source or hearsay.</string>
+    <string name="fact_r5">It rests on someone\'s word. No document, data or record is shown.</string>
+    <string name="fact_r6">The post says the evidence is in a video, image or link that isn\'t shown here.</string>
+    <string name="fact_r7">The post shows nothing supporting this sentence.</string>
+    <string name="fact_r8">It rests on a media report. The original material isn\'t shown.</string>
+    <string name="fact_r9">It says \"studies show\" but doesn\'t name a study.</string>
+    <string name="fact_r10">The evidence is the claimant\'s own figures, or research they paid for.</string>
+    <string name="fact_r11">It cites only the author\'s own earlier posts.</string>
+    <string name="fact_r12">It reports a specific event without saying where the news came from.</string>
+    <string name="fact_r13">It passes along a claim without saying where it started.</string>
+    <string name="fact_r14">The source given only shows that someone wrote or said this.</string>
+    <string name="reminder_detail_title">Nudge</string>
+    <string name="reminder_seen_in">Seen in %1$s · %2$s</string>
+    <string name="reminder_time_today">Today, %1$s</string>
+    <string name="reminder_time_pattern">MMM d, h:mm a</string>
+    <string name="reminder_clock_pattern">h:mm a</string>
+    <string name="reminder_also_look_up">Also, you could look this one up.</string>
+    <string name="reminder_also_this">Also this sentence</string>
+    <string name="reminder_original_label">Original sentence</string>
+    <string name="reminder_only_this">This nudge is about this sentence only.</string>
+    <string name="reminder_own_side">This is about the poster\'s own claim, not the other person\'s.</string>
+    <string name="reminder_compilation_item">This is about this one item in the list, not the others.</string>
+    <string name="reminder_preliminary">Preliminary, not a fact-check. It looks at what evidence the post shows, not at whether the claim is true.</string>
+    <string name="reminder_no_nudge_note">No nudge doesn\'t mean a post is fine, or that it was checked.</string>
+    <string name="reminder_kept_note">This sentence is kept only on this phone. You can delete it anytime.</string>
+    <string name="reminder_expand">Show full sentence</string>
+    <string name="reminder_collapse">Show less</string>
+    <string name="reminder_settings_button">Nudge settings</string>
+    <string name="reminder_undo">Undo</string>
+    <string name="reminder_number_hidden">[number hidden]</string>
+    <string name="consequence_c1">Relates to medication safety</string>
+    <string name="consequence_c2">Relates to whether to get medical care or take medicine</string>
+    <string name="consequence_c3">Relates to what to do in an emergency (first aid or escape)</string>
+    <string name="consequence_c4">Relates to the safety of do-it-yourself work on electricity, gas and the like</string>
+    <string name="consequence_c5">Relates to whether precautions are still needed</string>
+    <string name="consequence_c6">Relates to personal safety</string>
+    <string name="consequence_c7">Relates to decisions about investing or lending money</string>
+    <string name="consequence_c8">Relates to rights, rules, elections or public officials</string>
+    <string name="consequence_c9">Relates to how groups see each other, or to war and violence</string>
+    <string name="consequence_c10">Relates to an accusation against a government</string>
+    <string name="consequence_c11">Relates to a public accusation against a private person</string>
+    <string name="consequence_c12">Relates to health habits and check-ups</string>
+    <string name="consequence_c13">Relates to panic buying, evacuating, or acting against a group of people</string>
+    <string name="to_check_title">To check</string>
+    <string name="look_up_title">You could look this up</string>
+    <string name="look_up_not_a_nudge">This isn\'t a nudge. The sentence points to something you can look up. Unbubble doesn\'t look it up for you or judge whether it\'s true.</string>
+    <string name="look_up_t1">This sentence cites %1$s. The post doesn\'t include the original. You can search for it.</string>
+    <string name="look_up_t1n">This sentence names a specific source. The post doesn\'t include the original. You can search for it.</string>
+    <string name="look_up_t2">This sentence attributes the news to %1$s. The post doesn\'t include that original. You can search for it.</string>
+    <string name="look_up_t3">This is the kind of thing public records cover. The post doesn\'t include the record. You can search for it.</string>
+    <string name="look_up_t3c">You could start with %1$s, %2$s.</string>
+    <string name="look_up_t4">This sentence points to a video, image or link that isn\'t shown here. You can search for the original.</string>
+    <string name="look_up_t5">This was passed on, with no word on who first published it. You can search for the first source.</string>
+    <string name="look_up_t6">The post quotes only part of a document, without the full text. You can search for the full text.</string>
+    <string name="look_up_button">Look it up</string>
+    <string name="look_up_terms">Search terms: %1$s (you can edit them first)</string>
+    <string name="look_up_note">This opens a search in your own browser. Unbubble itself doesn\'t go online or send anything. Your browser sends the search terms to your search engine, as with any search.</string>
+    <string name="pay_check_title">Before you pay or sign up, check first</string>
+    <string name="pay_check_s2">This post asks you to pay, sign up, donate or get in touch. Before you do, you can check %1$s on its official website, official app or public page, one you find yourself.</string>
+    <string name="pay_check_s3">This doesn\'t say whether it\'s legitimate.</string>
+    <string name="pay_check_s4">This post gives only a phone number or account to contact or pay. Before you do, you can look up whether this seller, organization or fundraiser is listed on an official website, a platform\'s public page or a public registry. Don\'t send money privately.</string>
+    <plurals name="reminder_post_count">
+        <item quantity="one">%1$d sentence in this post.</item>
+        <item quantity="other">%1$d sentences in this post.</item>
+    </plurals>
+    <string name="reminder_deleted">Deleted.</string>
+    <string name="consequence_short_c1">medication safety</string>
+    <string name="consequence_short_c2">medical care</string>
+    <string name="consequence_short_c3">first aid or escape</string>
+    <string name="consequence_short_c4">DIY safety</string>
+    <string name="consequence_short_c5">safety precautions</string>
+    <string name="consequence_short_c6">personal safety</string>
+    <string name="consequence_short_c7">investing or lending</string>
+    <string name="consequence_short_c8">rights, rules or elections</string>
+    <string name="consequence_short_c9">groups, war or violence</string>
+    <string name="consequence_short_c10">claims about a government</string>
+    <string name="consequence_short_c11">accusing a private person</string>
+    <string name="consequence_short_c12">health habits</string>
+    <string name="consequence_short_c13">panic buying or targeting people</string>
+    <plurals name="notif_public_nudges">
+        <item quantity="one">%1$d nudge</item>
+        <item quantity="other">%1$d nudges</item>
+    </plurals>
+    <plurals name="notif_public_to_check">
+        <item quantity="one">%1$d item to check</item>
+        <item quantity="other">%1$d items to check</item>
+    </plurals>
+    <string name="digest_notif_title">Daily digest</string>
+    <!-- Digest notification: nudge part -->
+    <plurals name="digest_notif_nudges">
+        <item quantity="one">%1$d nudge</item>
+        <item quantity="other">%1$d nudges</item>
+    </plurals>
+    <!-- Digest notification: to-check part -->
+    <plurals name="digest_notif_to_check">
+        <item quantity="one">%1$d to check</item>
+        <item quantity="other">%1$d to check</item>
+    </plurals>
+    <!-- Digest notification: both parts; a part that is 0 is left out -->
+    <string name="digest_notif_both">%1$s, %2$s</string>
+    <string name="channel_to_check_name">To check</string>
+    <string name="channel_to_check_desc">Claims you could look up, and things to check before you pay. No pop-up, no sound.</string>
+    <string name="channel_digest_name">Daily digest</string>
+    <string name="channel_digest_desc">At most one a day, telling you how many nudges and items to check didn\'t pop up that day. Nothing is sent on days with none.</string>
+    <string name="today_digest_empty">No nudges yet.</string>
+    <string name="today_digest_empty_note">That doesn\'t mean what you\'ve read is fine, or that it was checked.</string>
+    <!-- List row: no "关系到 / Relates to" -->
+    <string name="digest_row">%1$s · %2$s</string>
+    <string name="settings_reminder_title">Nudge settings</string>
+    <string name="settings_when_pop_up">When nudges pop up</string>
+    <string name="settings_mode_all">Pop up all nudges (recommended)</string>
+    <string name="settings_mode_all_desc">A nudge pops up when a claim about something big (health and personal safety, money, legal rights and elections, how groups see each other, war and violence) comes without evidence. No sound or vibration.</string>
+    <string name="settings_mode_level5">Pop up only personal-safety nudges</string>
+    <string name="settings_mode_quiet">Quiet: daily digest only</string>
+    <string name="settings_mode_quiet_desc">Nothing pops up. Nudges go into the daily digest, and you can see them anytime in your history.</string>
+    <string name="settings_to_check_note">Items to check (things you could look up, and checks before paying) never pop up in any mode; they\'re in the digest.</string>
+    <string name="settings_scam_note">Scam alerts aren\'t affected by this choice.</string>
+    <string name="settings_no_nudge_note">Unbubble nudges only about a few high-stakes claims that lack evidence. No nudge doesn\'t mean a post is fine, or that it was checked.</string>
+    <!-- Digest notification setting (before the colon) -->
+    <string name="settings_digest_notification">Daily digest notification</string>
+    <!-- Digest notification setting (after the colon) -->
+    <string name="settings_digest_notification_desc">At most one a day, none on days with nothing</string>
+    <string name="history_record_title">Nudge history</string>
+    <string name="history_tab_nudges">Nudges</string>
+    <string name="history_tab_to_check">To check</string>
+    <string name="history_record_note">This keeps each marked sentence with its app, time and reason, only on this phone. Nothing is uploaded or backed up. Uninstalling Unbubble deletes it all.</string>
+    <string name="history_delete_one">Delete</string>
+    <string name="history_delete_one_confirm">Delete this entry? The saved sentence is deleted too, and this can\'t be undone. If you see the same sentence again, you may get a nudge for it again.</string>
+    <string name="history_delete_all">Delete all</string>
+    <string name="history_delete_all_confirm">Delete all history? Every saved sentence is deleted, and this can\'t be undone. You may get nudges again for sentences you\'ve seen before.</string>
+    <string name="history_delete_button">Delete</string>
+    <!-- Onboarding: what it does (no question) -->
+    <string name="onboarding_what_it_does">Unbubble doesn\'t judge what\'s true, or which side you or the author are on. When a high-stakes claim comes without evidence, it marks that sentence and says what the post is missing.</string>
+    <string name="onboarding_no_nudge_note">No nudge doesn\'t mean a post is fine, or that it was checked.</string>
+</resources>

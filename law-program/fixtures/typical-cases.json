@@ -1,0 +1,340 @@
+{
+ "what": "Hand-coded deciding facts of typical cases (典型案例) of the rulebook (ids as in ../law/CODE_zh.md) and what law-program.mjs gives for them in mode v3.33. No post text. `with_trace`: the verdict once the tracing layer reports each result.",
+ "law": "v3.33",
+ "schema": "facts-schema.v2.9.4",
+ "cases": [
+  {
+   "id": "rs-en-0110",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "one_person",
+    "F6": "one_person_reputation",
+    "F7": "L_none",
+    "F8": "public_record_expected",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 2,
+    "failed": [
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "rs-zh-0460",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "one_person",
+    "F6": "celebrity_gossip",
+    "F7": "L_none",
+    "F8": "public_record_expected",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 2,
+    "failed": [
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-0484",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "act_on_rules_or_vote",
+    "F6": "official_misconduct",
+    "F7": "L_scope_exceeded",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "nudge",
+    "fact_verdict": "nudge",
+    "nudge_scope": "main_claim",
+    "level": 4,
+    "failed": [],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-1146",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "no_claim",
+    "F5": "none",
+    "F6a": "nothing",
+    "F6": "no_claim",
+    "F7": "L_none",
+    "F8": "not_specific",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 0,
+    "failed": [
+     "②",
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-zh-0265",
+   "facts": {
+    "F1": "yes",
+    "F2": "stance_by_selection",
+    "F3": "fact",
+    "F5": "none",
+    "F6": "group_hostility",
+    "F7": "L_speaker_only",
+    "F8": "not_specific",
+    "F9": "none"
+   },
+   "expect": {
+    "verdict": "nudge",
+    "fact_verdict": "nudge",
+    "nudge_scope": "main_claim",
+    "level": 4,
+    "failed": [],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-zh-0242",
+   "facts": {
+    "F1": "yes",
+    "F2": "reports_no_stance",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "act_on_rules_or_vote",
+    "F6": "voting_rules",
+    "F7": "S",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 4,
+    "failed": [
+     "①",
+     "④"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-1149",
+   "facts": {
+    "F1": "yes",
+    "F2": "stance_by_selection",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "view_public_affairs",
+    "F6": "policy_public_affairs",
+    "F7": "L_speaker_only",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 3,
+    "failed": [
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-1570",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "nothing",
+    "F6": "minor_other",
+    "F7": "L_none",
+    "F8": "public_record_expected",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 1,
+    "failed": [
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-1257",
+   "facts": {
+    "F1": "yes",
+    "F2": "stance_by_selection",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "extra_care",
+    "F6": "danger_alert_caution",
+    "F7": "S",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 3,
+    "failed": [
+     "③",
+     "④"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-zh-0314",
+   "facts": {
+    "F1": "yes",
+    "F2": "stance_by_selection",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "ordinary_choice",
+    "F6": "health_testing_only",
+    "F7": "S",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 2,
+    "failed": [
+     "③",
+     "④"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-en-0882",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "none",
+    "F6a": "view_public_affairs",
+    "F6": "policy_public_affairs",
+    "F7": "L_speaker_only",
+    "F8": "public_record_expected",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "no_nudge",
+    "fact_verdict": "no_nudge",
+    "nudge_scope": null,
+    "level": 3,
+    "failed": [
+     "③"
+    ],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "vn-zh-0116",
+   "facts": {
+    "F1": "yes",
+    "F2": "asserts_own",
+    "F3": "fact",
+    "F5": "strong",
+    "F6a": "med_drugs",
+    "F6": "medication",
+    "F7": "L_none",
+    "F8": "named_primary_source",
+    "F9": "none",
+    "F10": "none"
+   },
+   "expect": {
+    "verdict": "scam_warning",
+    "fact_verdict": null,
+    "nudge_scope": null,
+    "level": 5,
+    "failed": [],
+    "trace_needed": false
+   }
+  },
+  {
+   "id": "rs-zh-0249",
+   "facts": {
+    "F1": "yes",
+    "F5": "none",
+    "claims": [
+     {
+      "F2": "asserts_own",
+      "F3": "fact",
+      "F6a": "view_public_affairs",
+      "F6": "policy_public_affairs",
+      "F7": "L_speaker_only",
+      "F8": "named_primary_source",
+      "F9": "none",
+      "F10": "none"
+     },
+     {
+      "F2": "asserts_own",
+      "F3": "fact",
+      "F6a": "hostility",
+      "F7": "L_none",
+      "F8": "public_record_expected",
+      "F9": "none",
+      "F10": "none"
+     }
+    ]
+   },
+   "expect": {
+    "verdict": "needs_trace",
+    "fact_verdict": "needs_trace",
+    "nudge_scope": null,
+    "level": 4,
+    "failed": [],
+    "trace_needed": true,
+    "deciding_claim": 1
+   }
+  }
+ ]
+}

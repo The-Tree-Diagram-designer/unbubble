@@ -1,0 +1,235 @@
+{
+ "manifest": "student-manifest-2-draft",
+ "status": "DRAFT written by s05_export_onnx.py; the app parser (StudentManifest.kt) does not read it yet",
+ "student": "student05-l2-merged",
+ "layer": 2,
+ "trained_on": {
+  "facts_schema": "facts-schema.v2.9.4",
+  "law": "v3.33",
+  "law_program": "law-program-1.18",
+  "config": "STUDENT-05-train-l2"
+ },
+ "law_pack": "law-pack-v3.33.json",
+ "input_normalization": "cf-model-input-1 (product normalizeText + [images:N] -> [image]; scripts/lib/norm-input-1.mjs)",
+ "tokenizer": "bidirlm-0.6b-guardmerge-50",
+ "encoding": {
+  "im_start": 151644,
+  "eot": 151643,
+  "nl_marker": 198,
+  "pad_id": 151643,
+  "attention": "bidir",
+  "pooling": "mean",
+  "max_len": 2048,
+  "layout": "<|im_start|> + per sentence (tokens + \"\\n\" end marker) + <|endoftext|>; sentence 0 = headline slot"
+ },
+ "onnx": {
+  "inputs": {
+   "input_ids": "int64 [B,T]",
+   "attention_mask": "int64 [B,T]",
+   "start_mask": "bool [B,T] true at the sentence markers"
+  },
+  "outputs": {
+   "logits_F1": "float [B,4] post fact",
+   "logits_F5": "float [B,3] post fact",
+   "logits_F2": "float [B,3,8] claim slots",
+   "logits_F3": "float [B,3,5] claim slots",
+   "logits_F6a": "float [B,3,19] claim slots",
+   "logits_F7": "float [B,3,11] claim slots",
+   "logits_F8": "float [B,3,6] claim slots",
+   "logits_F9": "float [B,3,3] claim slots",
+   "logits_F10": "float [B,3,6] claim slots",
+   "ptr_logits": "float [B,3,1+T]: per claim slot, index 0 = no main claim (F4 none), 1 + t = token t (markers only; others -1e4)",
+   "count_logits": "float [B,3]: 1, 2 or 3 claims"
+  }
+ },
+ "post_heads": {
+  "F1": {
+   "classes": [
+    "yes",
+    "missing_media",
+    "cut_off",
+    "unreadable"
+   ],
+   "temperature": 1.0
+  },
+  "F5": {
+   "classes": [
+    "strong",
+    "check",
+    "none"
+   ],
+   "temperature": 1.3
+  }
+ },
+ "claim_heads": {
+  "F2": {
+   "classes": [
+    "asserts_own",
+    "stance_by_selection",
+    "reports_no_stance",
+    "reports_named_report",
+    "both_sides",
+    "unsourced_news",
+    "doubting_forward",
+    "unclear"
+   ],
+   "temperature": 1.1,
+   "bias": {
+    "asserts_own": 0.630134,
+    "stance_by_selection": 0.261529,
+    "reports_no_stance": -0.0,
+    "reports_named_report": -0.202858,
+    "both_sides": 0.630134,
+    "unsourced_news": 0.261529,
+    "doubting_forward": -0.0,
+    "unclear": -0.202858
+   }
+  },
+  "F3": {
+   "classes": [
+    "fact",
+    "opinion",
+    "no_claim",
+    "satire",
+    "question_only"
+   ],
+   "temperature": 1.2
+  },
+  "F6a": {
+   "classes": [
+    "med_drugs",
+    "refuse_medicine",
+    "first_aid_escape",
+    "physical_danger",
+    "drop_precautions",
+    "own_money",
+    "act_on_rules_or_vote",
+    "hostility",
+    "govt_misdeed",
+    "expose_person",
+    "health_habits",
+    "panic_or_target",
+    "extra_care",
+    "health_safe_side",
+    "view_public_affairs",
+    "ordinary_choice",
+    "one_person",
+    "nothing",
+    "none_fits"
+   ],
+   "temperature": 1.4,
+   "bias": {
+    "med_drugs": 0.495105,
+    "refuse_medicine": 0.205487,
+    "first_aid_escape": -0.0,
+    "physical_danger": -0.159388,
+    "drop_precautions": 0.495105,
+    "own_money": 0.205487,
+    "act_on_rules_or_vote": -0.0,
+    "hostility": -0.159388,
+    "govt_misdeed": 0.495105,
+    "expose_person": 0.205487,
+    "health_habits": -0.0,
+    "panic_or_target": -0.159388,
+    "extra_care": 0.495105,
+    "health_safe_side": 0.205487,
+    "view_public_affairs": -0.0,
+    "ordinary_choice": -0.159388,
+    "one_person": 0.495105,
+    "nothing": 0.205487,
+    "none_fits": -0.0
+   }
+  },
+  "F7": {
+   "classes": [
+    "S",
+    "P",
+    "L_none",
+    "L_self_citation",
+    "L_speaker_only",
+    "L_media_relay",
+    "L_hearsay",
+    "L_vague_study",
+    "L_self_serving",
+    "L_scope_exceeded",
+    "L_unseen_media"
+   ],
+   "temperature": 1.5
+  },
+  "F8": {
+   "classes": [
+    "named_primary_source",
+    "named_weak_source",
+    "public_record_expected",
+    "private_internal",
+    "not_specific",
+    "attribution_doubt"
+   ],
+   "temperature": 1.6,
+   "bias": {
+    "named_primary_source": 0.433217,
+    "named_weak_source": 0.179801,
+    "public_record_expected": -0.0,
+    "private_internal": -0.139465,
+    "not_specific": 0.433217,
+    "attribution_doubt": 0.179801
+   }
+  },
+  "F9": {
+   "classes": [
+    "own_event",
+    "generalised",
+    "none"
+   ],
+   "temperature": 1.7000000000000002,
+   "bias": {
+    "own_event": 0.407734,
+    "generalised": 0.169225,
+    "none": -0.0
+   }
+  },
+  "F10": {
+   "classes": [
+    "none",
+    "yes_unsupported",
+    "yes_supported",
+    "yes_reported",
+    "yes_relayed_named",
+    "yes_opinion"
+   ],
+   "temperature": 1.8
+  }
+ },
+ "count": {
+  "classes": [
+   1,
+   2,
+   3
+  ],
+  "temperature": 1.9
+ },
+ "pointer": {
+  "fact": "F4",
+  "per_slot": true,
+  "none_index": 0,
+  "keys": "h00 = headline slot, s01, s02 ..., none"
+ },
+ "max_claims": 3,
+ "reading": "r0p",
+ "f6a_thresholds": null,
+ "f6a_threshold_rule": "per claim: p4 = sum of the F6a level>=4 probabilities (levels from law-program-1.18 v3.33), p5 = level-5 sum / p4; p4 >= t4 -> best level>=4 value else best level<4 value; inside level>=4, p5 >= t5 -> best level-5 value else best level-4 value; argmax = no threshold (ft05-score.mjs f6aWithThresholds)",
+ "files": {
+  "int8dyn": {
+   "file": "student05-l2-merged.int8dyn.onnx",
+   "sha256": "3aebd0b03ae7bf2cfd2dc90be4a7e6d7d7d7518fcfb92710206bf87bf5df6f7d",
+   "bytes": 84,
+   "external_data": true
+  },
+  "int8wo": {
+   "file": "student05-l2-merged.int8wo.onnx",
+   "sha256": "39408beaedc1c7bafde0b7cba5f38c7ec190002beb06fbf7425c3e2ac4cca9b9",
+   "bytes": 82,
+   "external_data": true
+  }
+ }
+}

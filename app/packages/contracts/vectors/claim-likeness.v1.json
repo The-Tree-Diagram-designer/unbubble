@@ -1,0 +1,7796 @@
+{
+  "format": "cf-claim-likeness-vectors",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/text/claim-likeness-vectors.ts",
+  "regenerate": "npx tsx packages/risk-core/src/text/gen-claim-likeness-vectors.ts",
+  "notes": [
+    "Claim prefilter = local COST GUARD (deny-list), not a classifier: it never judges truth, stance or scam risk.",
+    "expected.score/likelyClaim/cues = claimLikeness(input, lang); expected.sentences = selectClaimSentences(input, lang, max ?? parameters.defaultMaxSentences).",
+    "Ports must reproduce expected exactly. score = clamp(points, 0, 100) / 100 with integer points, so doubles compare exactly.",
+    "parameters.patterns are the exact cue regex sources and flags (presence tests only); Latin patterns are bounded by [^A-Za-z], no lookbehind, no \\b \\w \\d \\s.",
+    "claimLikeness: normalize; drop UI-chrome lines/sentences (ui_chrome) and sentences without a letter or number (symbols_only); give every other sentence sentenceDenyReason; no sendable sentence, or length < minWeight[lang] (too_short): score 0, likelyClaim false, cues = deny reasons found (empty text: too_short). Length = sum of claimWeight(metadata-stripped sentence) over the sendable sentences and the hashtag-only sentences; claimWeight = textWeight after replacing every match of each weightIgnoredPatterns entry, in order, by metadataReplacement (negation and redaction tokens are not counted). Else likelyClaim true, points = cuePoints of the positive cues in the sendable and hashtag-only sentences, minus questionOnlyPenalty (+ cue question_only) when all sendable sentences are questions.",
+    "sentenceDenyReason(s): replace every match of each metadataPatterns entry, in order, by metadataReplacement ($1 = the kept boundary); remember the strongest kind removed (handle_or_username > timestamp_or_count). No \\p{L} left: that kind, else numbers_only. isUiChrome(rest): that kind, else ui_chrome. Rest after replacing every hashtagPatterns match by a space has no letter or number (and a hashtag was found), or is UI-label-only: that kind, else ui_chrome. Greeting-only rest: greeting_or_thanks. Pure question: question_only. Else sendable.",
+    "Greeting-only: rest longer than greetingMaxChars is never greeting-only; root-lowercase, scan by code point: [0-9a-z] runs must be in greetingWordsEn or fully match greetingReactionPattern (tokens over greetingTokenMaxChars never do); Han runs (U+3400-9FFF, U+F900-FAFF, >= U+20000) must segment greedily, longest unit first, no backtracking, into greetingUnitsZh; any other letter or number means not greeting-only; everything else separates; at least one token.",
+    "Pure question: isQuestionSentence (last ? with no word unit after it, or a final 吗), not rhetorical, its own cue points < questionAssertionPoints, and every clause before the last one (split at clauseSeparatorPattern) has claimWeight < questionClauseMinWeight[lang] (negation-neutral, as the length rule) or is greeting-only after metadata stripping. Rhetorical: any rhetoricalQuestionPatterns entry matches the sentence.",
+    "UI-label-only: rest longer than uiLabelMaxChars never is; root-lowercase, scan by code point into [0-9a-z] runs and Han runs (any other letter or number: not UI); left to right, a Han run must segment greedily (longest unit first, no backtracking) into uiLabelUnitsZh, else the longest uiLabelPhrasesEn phrase (ties: lexicographic) whose space-separated words equal the next ASCII tokens is consumed, else an ASCII token matching ^[0-9]+[kmbw]?$ is skipped, else not UI; at least one label.",
+    "selectClaimSentences: claims = splitClaims; sendable = claims whose claimLikeness is likelyClaim; all of them when they fit in max, else the top max by score desc, index asc; returned in original order. contextCues are published for compatibility only (no context rule since the deny-list).",
+    "Cases sharing a pair id are opposite-stance mirrors and must get identical score, likelyClaim, cues and selection size.",
+    "All texts are synthetic: fictional names, handles and places, redaction tokens instead of contact details."
+  ],
+  "parameters": {
+    "cueOrder": [
+      "number_or_percent",
+      "causal_connective",
+      "absolute_wording",
+      "attribution_or_citation",
+      "rumor_marker",
+      "comparative_or_superlative",
+      "health_or_finance_assertion",
+      "imperative_share_request",
+      "stance_marker",
+      "evaluative_or_normative",
+      "genre_label",
+      "question_only",
+      "ui_chrome",
+      "too_short",
+      "greeting_or_thanks",
+      "handle_or_username",
+      "timestamp_or_count",
+      "numbers_only",
+      "symbols_only"
+    ],
+    "positiveCues": [
+      "number_or_percent",
+      "causal_connective",
+      "absolute_wording",
+      "attribution_or_citation",
+      "rumor_marker",
+      "comparative_or_superlative",
+      "health_or_finance_assertion",
+      "imperative_share_request",
+      "stance_marker",
+      "evaluative_or_normative",
+      "genre_label"
+    ],
+    "denyCues": [
+      "question_only",
+      "ui_chrome",
+      "too_short",
+      "greeting_or_thanks",
+      "handle_or_username",
+      "timestamp_or_count",
+      "numbers_only",
+      "symbols_only"
+    ],
+    "contextCues": [
+      "health_or_finance_assertion",
+      "imperative_share_request"
+    ],
+    "cuePoints": {
+      "number_or_percent": 25,
+      "causal_connective": 25,
+      "absolute_wording": 25,
+      "attribution_or_citation": 40,
+      "rumor_marker": 40,
+      "comparative_or_superlative": 15,
+      "health_or_finance_assertion": 20,
+      "imperative_share_request": 25,
+      "stance_marker": 15,
+      "evaluative_or_normative": 20,
+      "genre_label": 40
+    },
+    "questionOnlyPenalty": 30,
+    "questionAssertionPoints": 35,
+    "thresholdPoints": 35,
+    "threshold": 0.35,
+    "minWeight": {
+      "en": 2,
+      "zh": 3,
+      "und": 2
+    },
+    "questionClauseMinWeight": {
+      "en": 3,
+      "zh": 4,
+      "und": 3
+    },
+    "weightIgnoredPatterns": [
+      {
+        "source": "(^|[^A-Za-z])(?:(?:do|does|did)(?:n[’']t| not)|not)(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "source": "(n)[’']t(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "source": "()不",
+        "flags": ""
+      },
+      {
+        "source": "()没(?=有)",
+        "flags": ""
+      },
+      {
+        "source": "()\\[(?:EMAIL|PHONE|CARD|IBAN|ID_NUMBER|SSN|OTP|PASSWORD|ACCOUNT|BALANCE|CRYPTO_ADDRESS|URL_SECRET|IP)\\]",
+        "flags": ""
+      }
+    ],
+    "hashtagPatterns": [
+      {
+        "source": "#[^#\\n ]{1,40}#",
+        "flags": ""
+      },
+      {
+        "source": "#[^#\\n ,.!?;:。、]{1,40}",
+        "flags": ""
+      }
+    ],
+    "uiLabelPhrasesEn": [
+      "show this thread",
+      "show replies",
+      "show more replies",
+      "show more",
+      "show less",
+      "show all",
+      "see all",
+      "see more",
+      "see less",
+      "see translation",
+      "see original",
+      "view all",
+      "view replies",
+      "view more replies",
+      "view more comments",
+      "view more",
+      "view profile",
+      "view post",
+      "hide replies",
+      "load more",
+      "load more replies",
+      "load more comments",
+      "load more posts",
+      "add a comment",
+      "add comment",
+      "write a comment",
+      "write a reply",
+      "post a reply",
+      "post your reply",
+      "leave a comment",
+      "replying to",
+      "in reply to",
+      "be the first to comment",
+      "no comments yet",
+      "most relevant",
+      "most recent",
+      "newest first",
+      "oldest first",
+      "top comments",
+      "all comments",
+      "sort by",
+      "liked by",
+      "and others",
+      "others",
+      "suggested for you",
+      "suggested",
+      "recommended for you",
+      "for you",
+      "people you may know",
+      "you might like",
+      "you may also like",
+      "more like this",
+      "more from",
+      "related posts",
+      "related articles",
+      "related videos",
+      "top stories",
+      "who to follow",
+      "what s happening",
+      "trending",
+      "trending now",
+      "trending in",
+      "explore",
+      "join the conversation",
+      "turn on notifications",
+      "turn on post notifications",
+      "notifications",
+      "follow back",
+      "follows you",
+      "add friend",
+      "add to story",
+      "your story",
+      "create story",
+      "paid partnership",
+      "paid partnership with",
+      "sponsored",
+      "promoted",
+      "ad",
+      "ads",
+      "advertisement",
+      "skip ad",
+      "skip ads",
+      "visit site",
+      "learn more",
+      "shop now",
+      "verified",
+      "verified account",
+      "translate post",
+      "translate tweet",
+      "translate",
+      "translation",
+      "edited",
+      "original audio",
+      "original sound",
+      "watch again",
+      "watch later",
+      "watch now",
+      "watch live",
+      "up next",
+      "autoplay",
+      "autoplay is on",
+      "autoplay is off",
+      "tap to unmute",
+      "tap to watch",
+      "tap to expand",
+      "tap to see more",
+      "tap for sound",
+      "swipe up",
+      "swipe up to see more",
+      "swipe for more",
+      "swipe to see more",
+      "scroll for more",
+      "captions",
+      "subtitles",
+      "full screen",
+      "fullscreen",
+      "quality",
+      "playback speed",
+      "play",
+      "pause",
+      "mute",
+      "unmute",
+      "volume",
+      "get the app",
+      "open app",
+      "open in app",
+      "install app",
+      "app",
+      "sign up",
+      "log in",
+      "sign in",
+      "create account",
+      "continue reading",
+      "keep reading",
+      "read more",
+      "read full story",
+      "read the full story",
+      "subscribe",
+      "subscribe to read",
+      "subscribe to unlock",
+      "already a subscriber",
+      "privacy policy",
+      "terms of service",
+      "cookie settings",
+      "cookie preferences",
+      "accept all",
+      "reject all",
+      "manage cookies",
+      "back to top",
+      "go to top",
+      "loading",
+      "loading more",
+      "retry",
+      "try again",
+      "tap to retry",
+      "something went wrong",
+      "no more results",
+      "no results",
+      "you re all caught up",
+      "all caught up",
+      "message sent",
+      "sent",
+      "seen",
+      "delivered",
+      "read",
+      "typing",
+      "is typing",
+      "active now",
+      "online",
+      "last seen",
+      "new message",
+      "new messages",
+      "unread messages",
+      "mark as read",
+      "type a message",
+      "write a message",
+      "send a message",
+      "more",
+      "less",
+      "reply",
+      "replies",
+      "share",
+      "like",
+      "likes",
+      "comment",
+      "comments",
+      "save",
+      "report",
+      "block",
+      "hide",
+      "copy link",
+      "not interested",
+      "pin",
+      "pinned",
+      "home",
+      "search",
+      "menu",
+      "settings",
+      "profile",
+      "close",
+      "cancel",
+      "next",
+      "previous",
+      "skip",
+      "back",
+      "done",
+      "ok",
+      "live",
+      "now",
+      "just now",
+      "today",
+      "yesterday",
+      "follow",
+      "following",
+      "followers",
+      "post",
+      "posts",
+      "thread",
+      "story",
+      "stories",
+      "reel",
+      "reels",
+      "shorts",
+      "video",
+      "videos",
+      "photo",
+      "photos",
+      "tweet",
+      "repost",
+      "quote",
+      "bookmark",
+      "download",
+      "install",
+      "open",
+      "send",
+      "message",
+      "messages",
+      "chat",
+      "chats",
+      "audio",
+      "sound"
+    ],
+    "uiLabelUnitsZh": [
+      "展开",
+      "收起",
+      "全文",
+      "展开全文",
+      "收起全文",
+      "查看",
+      "更多",
+      "查看更多",
+      "评论",
+      "全部评论",
+      "回复",
+      "共",
+      "条",
+      "暂无",
+      "暂无评论",
+      "暂无回复",
+      "没有更多了",
+      "没有更多",
+      "已经到底了",
+      "到底了",
+      "评论区",
+      "抢沙发",
+      "说点什么",
+      "写评论",
+      "发表评论",
+      "发一条友善的评论",
+      "友善评论",
+      "热评",
+      "置顶",
+      "作者赞过",
+      "赞过",
+      "点赞",
+      "赞",
+      "最新",
+      "最热",
+      "热门",
+      "精选",
+      "热搜",
+      "热搜榜",
+      "热榜",
+      "微博热搜",
+      "相关搜索",
+      "相关推荐",
+      "大家都在搜",
+      "大家还在搜",
+      "猜你喜欢",
+      "为你推荐",
+      "推荐",
+      "关注",
+      "已关注",
+      "互相关注",
+      "回关",
+      "取消关注",
+      "粉丝",
+      "私信",
+      "广告",
+      "了解更多",
+      "推荐阅读",
+      "相关阅读",
+      "延伸阅读",
+      "往期回顾",
+      "往期推荐",
+      "查看详情",
+      "点击查看",
+      "点击",
+      "点击上方蓝字关注我们",
+      "点击上方蓝字",
+      "关注我们",
+      "阅读全文",
+      "阅读原文",
+      "查看原文",
+      "原创",
+      "赞赏",
+      "在看",
+      "分享",
+      "分享到",
+      "分享到朋友圈",
+      "分享给朋友",
+      "朋友圈",
+      "转发",
+      "收藏",
+      "已收藏",
+      "举报",
+      "不感兴趣",
+      "屏蔽",
+      "翻译",
+      "查看翻译",
+      "显示原文",
+      "直播",
+      "直播中",
+      "正在直播",
+      "直播回放",
+      "回放",
+      "人在看",
+      "看过",
+      "播放",
+      "暂停",
+      "弹幕",
+      "发弹幕",
+      "一键三连",
+      "投币",
+      "充电",
+      "合集",
+      "选集",
+      "倍速",
+      "清晰度",
+      "高清",
+      "字幕",
+      "全屏",
+      "小窗",
+      "静音",
+      "取消静音",
+      "上滑",
+      "下滑",
+      "左滑",
+      "右滑",
+      "上滑查看更多",
+      "双击",
+      "屏幕",
+      "双击屏幕点赞",
+      "长按",
+      "复制",
+      "长按复制",
+      "加载中",
+      "正在加载",
+      "加载更多",
+      "点击加载更多",
+      "加载失败",
+      "点击重试",
+      "重试",
+      "网络不给力",
+      "网络异常",
+      "刷新",
+      "下拉刷新",
+      "打开",
+      "内打开",
+      "下载",
+      "立即下载",
+      "已读",
+      "未读",
+      "已送达",
+      "对方正在输入",
+      "正在输入",
+      "撤回",
+      "消息",
+      "新消息",
+      "条新消息",
+      "视频号",
+      "公众号",
+      "小程序",
+      "服务号",
+      "订阅号",
+      "订阅",
+      "已订阅",
+      "购物车",
+      "待付款",
+      "待发货",
+      "待收货",
+      "待评价",
+      "退换货",
+      "首页",
+      "我的",
+      "发现",
+      "通讯录",
+      "设置",
+      "搜索",
+      "搜一搜",
+      "看一看",
+      "扫一扫",
+      "万",
+      "亿"
+    ],
+    "uiLabelMaxChars": 80,
+    "defaultMaxSentences": 5,
+    "patterns": {
+      "number_or_percent": [
+        {
+          "source": "[0-9%‰]",
+          "flags": ""
+        },
+        {
+          "source": "(?:^|[^A-Za-z])(?:percent|per cent|(?:hundreds|thousands|millions|billions|trillions|dozens|tens) of|millions?|billions?|trillions?|(?:a|one)[ -](?:half|third|quarter) of|half of|twice as|(?:three|four|five|ten|a hundred) times|one in (?:two|three|four|five|six|seven|eight|nine|ten)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand)[ -](?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|percent|times|fold)|(?:two|three|four|five|six|seven|eight|nine|ten|dozens?|hundreds?|thousands?) [a-z]+s|in half|half (?:its|their|the|of)|halve[sd]?|double[sd]?|triple[sd]?)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:百分之|(?:[零两三四五六七八九十百千万亿]|一[十百千万亿]|几[十百千万亿])[零〇一二两三四五六七八九十百千万亿]{0,7}(?:倍|成|个|年|天|周|月|日|号|万|亿|元|块|人|次|岁|秒|小时|分钟|公斤|斤|克|毫升|米|名|家|种|项|份|例|位|条|板|代|点|勺|粒|片|杯|瓶|盒|袋|疗程)|(?:上|数|几|成)(?:十|百|千|万)|成千上万|一半|过半|半数|大半)",
+          "flags": ""
+        }
+      ],
+      "causal_connective": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:because|cause[sd]?|causing|lead(?:s|ing)? to|led to|result(?:s|ed|ing)? in|due to|therefore|thus|hence|as a result|which is why|that[’']?s why|this is why|thanks to|trigger(?:s|ed|ing)?|linked (?:to|with)|responsible for|contribut(?:es|ed|ing) to|associated with|(?:is|are|was|were) behind|the reason (?:why|is|for)|prevent(?:s|ed|ing)?|cures?|heals?|kills?|eliminates?|reverses?|protects? (?:you )?(?:from|against)|(?:do|does|did|doing) nothing (?:for|to|against)|ha(?:s|ve|d) no effect|(?:boost|increase|raise|improve|reduce|lower|decrease|worsen|weaken|strengthen)s?|mak(?:es?|ing) (?:you|people|kids|children|students|them|us|everyone)|fixes|ever since|(?:is|are) to blame|blame[sd]? (?:on|for)|coincidence)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:因为|所以|导致|引起|造成|引发|因此|由于|致使|使得|以致|从而|诱发|之所以|才会|致癌|归咎于|源于|归因于|害得|预防|防止|能治|可以治|治愈|治好|杀死|杀灭|消除|逆转|有助于|(?:提高|降低|增加|减少|增强|减弱|改善|加重)(?!了解)|会(?:让|使)(?!用))",
+          "flags": ""
+        }
+      ],
+      "absolute_wording": [
+        {
+          "source": "(?:^|[^0-9.,])100 ?%",
+          "flags": ""
+        },
+        {
+          "source": "(?:^|[^A-Za-z])(?:always|never|every single|everyone|everybody|nobody|no one|(?:one|a) hundred percent|guarantee[sd]?|definitely|certainly|undeniabl[ey]|proven|proves?|proof|no doubt|without (?:a|any) doubt|zero[ -]risk|risk[ -]?free|no risk|absolutely|impossible|forever|permanently|for sure|can[’']?t (?:lose|fail)|cannot (?:lose|fail)|never fails?|all (?:doctors|scientists|experts|of them|of us|people|the time)|completely|totally|entirely|(?:any|every|all) diseases?|everyone knows|as we all know|well[ -]known|the fact is|it[’']?s a fact|(?:proven|scientific|known) fact|unprecedented|of all time|in history|ever recorded|on record|obviously|clearly|officially|nothing|the only explanation|tells you (?:everything|all you need)|don[’']?t let anyone tell you|(?:all|none) of (?:it|them|us)|every (?:last|one of)|every [a-z]+ in|just (?:think|want|care|(?:don|doesn|won|can)[’']?t)|any(?:one|body) who|whoever|no exceptions?|without exception)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:绝对|一定|肯定|必定|必然|必涨|必赚|必胜|百分百|百分之百|所有|全部|全都|从来|从不|总是|永远|永久|毫无疑问|毋庸置疑|无一例外|稳赚|零风险|无风险|保本|保证|保准|包治|根治|彻底|没有任何|任何人|人人都|每个人|万无一失|铁定|千真万确|确凿|无疑|一律|凡是|众所周知|大家都知道|谁都知道|这是事实|事实就是|史上|有史以来|前所未有|空前|事实证明|实践证明|谁也|谁都|个个都|全是|统统|根本(?:不|没|就)|迟早|百病|谁[^谁,.!?;。！？；，]{1,2}谁)",
+          "flags": ""
+        }
+      ],
+      "attribution_or_citation": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:according to|stud(?:y|ies) (?:shows?|showed|found|finds|suggests?|proves?|proved|confirms?|confirmed|ha(?:s|ve) shown)|research(?:ers)? (?:shows?|showed|found|finds|suggests?|says?|proves?|confirms?|ha(?:s|ve) shown)|scientists? (?:say|says|said|found|confirm(?:s|ed)?|den(?:y|ies|ied)|warn(?:s|ed)?|agree|disagree|discovered|believe)|experts? (?:say|says|said|warn(?:s|ed)?|agree|disagree|believe|confirm(?:s|ed)?|den(?:y|ies|ied)|recommend)|doctors? (?:say|says|said|warn(?:s|ed)?|recommend|confirm(?:s|ed)?|den(?:y|ies|ied)|agree|disagree|hate)|officials? (?:say|says|said|confirmed|denied|announced|warn(?:s|ed)?)|authorities (?:say|said|confirmed|denied|announced|warn(?:s|ed)?)|(?:a|the|new|recent|latest|one) (?:study|survey|report|poll|paper|analysis|review|trial)|surveys? (?:shows?|found|finds)|polls? (?:shows?|found|finds)|data (?:shows?|suggests?|from)|statistics (?:show|shows|from)|figures (?:show|from)|published (?:in|by)|journal|peer[ -]reviewed|sources? (?:say|says|said|told|claim|confirm|deny)|(?:claimed|claims|announced|confirmed|denied|reported|stated|revealed|admitted|found) that|reported by|reports? (?:say|says|show|shows|suggest|suggests)|told reporters|in a statement|press release|universit(?:y|ies)|professor|institute|ministry|department of|world health organization|(?:economists?|analysts?|historians?|researchers?|scientists?)|critics? (?:say|says|said|argue|argued|claim|claimed|warn|warned)|some (?:users|people|residents|customers|parents|viewers|fans|commenters|witnesses) (?:report|reported|say|said|claim|claimed)|(?:company|spokes(?:person|man|woman)|regulators?|police|council|ministry|agency|commission|court|prosecutors?) (?:said|says|announced|confirmed|stated|denied|warned)|in (?:an|a|her|his|their|the) interview|(?:no|any|without|scientific|hard|clear|new) evidence|evidence (?:shows?|suggests?|that|of)|[,.!?]?[”\"] (?!(?:he|she|they|i|we|you|it|mom|mum|dad|my [a-z]+) (?:said|says|told|added|wrote))(?:[A-Za-z’'-]+ ){0,7}(?:said|says|claimed|claims|argued|insisted|wrote|told|added|stated|declared|announced|tweeted|posted)|(?:declared|insisted|stated)[,:]? [“\"])(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:^|[^A-Za-z])(?:CDC|FDA|NIH|NHS|NASA|IMF|OECD)(?![A-Za-z])|[Tt]he (?:WHO|UN|EU)(?![A-Za-z])|(?:^|[^A-Za-z])(?:Dr|Prof)\\.? [A-Z]",
+          "flags": ""
+        },
+        {
+          "source": "(?:根据|据(?:报道|统计|悉|了解|调查|研究|介绍|透露|估计|测算|称|官方|媒体|专家|权威)|研究(?:表明|显示|发现|证实|证明|称|指出|人员)|有研究|调查(?:显示|发现|表明)|数据(?:显示|表明|证明)|统计(?:显示|数据|表明)|报告(?:显示|称|指出|表明)|专家(?:们)?(?:都|也)?(?:说|称|表示|提醒|警告|指出|认为|建议|证实|否认|回应|强调)|医生(?:们)?(?:都|也)?(?:说|称|表示|提醒|警告|建议|证实|否认|回应|指出)|(?:监测|检测|实验|试验)(?:显示|表明|发现)|(?:演讲|讲话|采访|访谈|声明|节目|视频|直播|文章|帖子|微博|报告|会议|发布会)(?:中|上|里)(?:称|说|表示|提到|指出|透露|宣称|声称|写道|坦言)|(?:回应|表示|透露|坦言|强调|声称|宣称|写道|直言|发帖)称|(?:称|表示|指出|写道|坦言|强调|透露|宣称|声称|回应)[:,]?[“「\"]|(?:相关部门|有关部门|当局|警方|物业公司|校方|院方|厂家|商家|平台方|主办方)(?:回应|表示|称|通报|证实|确认|否认)|证据|(?:科学|事实|法律)依据|科学家|学者|教授|权威(?:人士|机构|专家|数据|媒体)|官方(?:称|表示|宣布|通报|发布|数据|消息|证实|否认|辟谣)|通报|发表在|期刊|论文|世卫|世界卫生组织|卫健委|疾控|统计局|发布会|宣布|声称|指出|援引|引述|媒体(?:称|报道)|报道称|白皮书)",
+          "flags": ""
+        }
+      ],
+      "rumor_marker": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:i heard|i[’']?ve heard|heard (?:that|from|it|about|the)|rumou?r(?:s|ed)?|allegedly|reportedly|supposedly|apparently|word is|they say|people (?:are )?saying|insiders?|inside (?:info|information|sources?|tips?)|leaked|(?:don|doesn)[’']?t want you to know|(?:what|things) they (?:won[’']?t|don[’']?t|aren[’']?t|will not) (?:tell|telling) you|media (?:won[’']?t|will not|refuses? to|doesn[’']?t want to) (?:tell|report|show)|mainstream media|the (?:real|hidden|shocking|untold) truth|the truth about|cover[ -]?ups?|covering up|wake up(?: people| sheeple| everyone|,|!)|exposed|before (?:it[’']?s|it gets|they) (?:deleted|delete|removed|banned|taken down)|banned (?:video|from)|censored|unconfirmed|unverified|friend of a friend|(?:a|my|his|her|our) (?:friend|cousin|uncle|aunt|neighbou?r|coworker|colleague|sister|brother|mom|dad|mother|father|sister-in-law|brother-in-law)(?:[’']s friend)? (?:who works|who lives|lives there|told me|said|says|works at|at the)|everyone i (?:know|talk to|talked to|asked|spoke to)|i (?:saw|watched|read) (?:a|an|this|it) (?:documentary|video|post|article)|i read (?:somewhere|online)|forwarded(?: as received| many times)?|(?:are|is) hiding|hiding (?:it|this|the truth)|(?:nobody|no one) (?:is )?talking about|going viral|viral (?:video|post|message|claim)|breaking news|did you know|did u know|fun fact|forward (?:this|it) to|share (?:this|it) (?:with everyone|before)|share before|spread the word|pass (?:this|it) on|copy (?:and|&) paste)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:听说|据说|据传|传言|传闻|网传|相传|爆料|内部消息|内部人士|知情人士|消息人士|内幕|小道消息|有人说|听(?:朋友|同事|邻居|亲戚|别人|人家|家里人|老人|群里)说|我(?:朋友|同事|邻居|亲戚)说|朋友的朋友|真相|揭秘|曝光|震惊|惊天|速看|快看|删前|马上删|即将删除|被删|赶紧看|不让说|不敢说|不想让你知道|不会告诉你|隐瞒|疯传|转疯了|未经证实|重磅|突发|内部渠道|都在传|冷知识|你知道吗|你敢信|扩散|转告|让更多人知道|求转发|转发给(?:所有|身边|家人|大家)|网友(?:们)?(?:称|说|表示|爆料|发帖|直呼|纷纷|都)|(?:尚未|有待|未经)(?:得到)?[^,.!?;。！？；，]{0,8}(?:证实|核实)|未证实|(?:群里|朋友圈)(?:有人)?(?:说|传|转))",
+          "flags": ""
+        }
+      ],
+      "comparative_or_superlative": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:(?:more|less|fewer|better|worse|bigger|smaller|higher|lower|faster|slower|safer|stronger|weaker|cheaper|richer|poorer|deadlier|greater|larger|healthier|riskier|longer|shorter) than|best|worst|most|least|biggest|largest|highest|lowest|fastest|deadliest|safest|strongest|greatest|cheapest|richest|poorest|hottest|coldest|warmest|wettest|driest|number one|all[ -]time (?:high|low)|record[ -](?:high|low|breaking)|unprecedented|of all time|ever recorded|first[ -]ever|the only|(?:rose|fell|soared|soaring|plunged|plummeted|surged|jumped|doubled|tripled|halved|crashed)|skyrocket(?:s|ed|ing)?|(?:increased|decreased|grew|dropped|declined) by|shot up|than ever|too (?:much|many|little|few|high|low)|ugliest|prettiest|smartest|dumbest|laziest|loneliest|happiest|saddest|easiest|hardest|toughest)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:最(?![近后终初])|比(?![如赛较方例特分])[^,.!?;。！？；，]{1,12}(?:更|还|多|少|高|低|强|好|差|快|慢|大|小|贵|便宜|安全|危险)|更(?![新换改正衣替])|第一|史上|前所未有|空前|罕见|头号|之最|远超|超过|高于|低于|不如|胜过|首次|创新高|创新低|创纪录|唯一|涨|跌|降(?:了|价|幅)|翻倍|翻番|飙升|骤降|激增|上升|下降|增长|太多|太少|过多|过少|过高|过低|越来越|大幅|(?:掉|降|少|多|涨|跌|增|减|缩水)了(?:[0-9]|[一二两三四五六七八九十几百千万半]))",
+          "flags": ""
+        }
+      ],
+      "health_or_finance_assertion": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:cancers?|tumou?rs?|vaccines?|vaccinated|vaccinations?|virus(?:es)?|covid(?:-19)?|flu|diseases?|cures?|cured|curing|heal(?:s|ed|ing)?|treatments?|immune|immunity|diabetes|blood (?:pressure|sugar)|cholesterol|detox|toxins?|toxic|drugs?|medicines?|medications?|side effects?|supplements?|vitamins?|infections?|symptoms?|pandemic|epidemic|autism|heart (?:attack|disease)s?|strokes?|obesity|weight loss|lose weight|fat[ -]burning|chemo(?:therapy)?|antibiotics?|pills?|doses?|hospitals?|surgery|dementia|alzheimer[’']?s|arthritis|remed(?:y|ies)|diets?|exercise|workouts?|fitness|calories|nutrition|patients?|asthma|allerg(?:y|ies)|headaches?|chemicals?|sick|dead|deadly|death|lethal|poison(?:s|ed|ous)?|invest(?:s|ed|ing|ments?|ors?)?|returns?|profits?|stocks?|crypto(?:currency|currencies)?|bitcoin|btc|usdt|eth|ethereum|trading|traders?|forex|funds?|interest rates?|inflation|econom(?:y|ic|ics|ies)|recession|markets?|income|earn(?:s|ed|ing|ings)?|deposits?|withdraw(?:al|als|n)?|loans?|debts?|tax(?:es)?|prices?|dollars?|salary|salaries|budgets?|pensions?|banks?|banking|payments?|refunds?|fees?|gift ?cards?|wallets?|savings|mortgages?|money|cash|rent|bills?|wages?|insurance|insured|funding|spending|unemployment|passwords?|passcodes?|verification codes?|security codes?|one[ -]time (?:pass)?codes?|otp|2fa|log ?in|sign[ -]in|(?:accounts?|cards?|wallets?|memberships?|subscriptions?) (?:is |was |has been |have been |will be )?(?:suspended|locked|frozen|blocked|closed|restricted|limited|compromised|expired|deactivated))(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "[$€£¥]|\\[(?:CARD|IBAN|ACCOUNT|BALANCE|CRYPTO_ADDRESS|OTP|PASSWORD)\\]",
+          "flags": ""
+        },
+        {
+          "source": "(?:癌|肿瘤|疫苗|病毒|新冠|流感|疾病|治愈|治好|治疗|疗效|免疫|糖尿病|血压|血糖|胆固醇|排毒|毒素|药|偏方|秘方|保健品|维生素|感染|症状|疫情|自闭症|心脏病|中风|肥胖|减肥|化疗|抗生素|医院|手术|养生|发烧|感冒|失眠|脱发|瘦身|燃脂|患者|康复|疗程|补脑|钙|骨质疏松|血管|猝死|寿命|长寿|营养|体质|投资|理财|收益|回报|利润|盈利|股票|股市|基金|炒股|币圈|比特币|加密货币|虚拟币|数字货币|交易|外汇|利息|利率|通胀|经济|衰退|市场|收入|赚|存款|提现|贷款|债务|税|价格|房价|工资|养老金|银行|支付|付款|退款|手续费|保证金|礼品卡|钱包|钱|账户|账号|密码|验证码|余额|转账|汇款|房租|国债|定期|本金|亏损|亏本|亏钱|入金|出金|黄金|金价|油价|汇率|美元|人民币|(?:账户|账号|帐户|卡|会员|服务|套餐)(?:已|将|已被|将被)?(?:失效|冻结|停用|过期|异常|锁定|注销|封禁|到期)|个亿|(?:[0-9]|[零〇一二两三四五六七八九十百千万亿])元|块钱|融资|预算|财政|拨款|经费|资金)",
+          "flags": ""
+        }
+      ],
+      "imperative_share_request": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:share (?:this|it|now|with|before|widely|the news|everywhere)|please share|forward (?:this|it|to)|pass (?:this|it) on|spread (?:the word|this|it)|tell (?:everyone|everybody|all your|your (?:friends|family|parents|kids|loved ones))|repost|retweet (?:this|it)|copy (?:and|&) paste|send (?:this|it) to|warn (?:your|everyone|others)|make (?:this|it) (?:go )?viral|click (?:the|this|here|on|below|now)|tap (?:the|this|here|below|now)|(?:verify|confirm|update|validate|unlock|reactivate|secure) (?:your|the|now)|log ?in (?:to|now|here|at|with)|sign in (?:to|now|here|with)|call (?:us|now|this number|our|the number|immediately|today)|contact (?:us|me|him|her|our|the)|(?:dm|message|text|whatsapp|telegram) (?:me|us|him|her|now)|add (?:me|my|our|us)|send (?:me|us|him|her|money|payment|cash|the|your|a|\\$|[0-9])|pay (?:now|the|a|your|with|via|by|us|me|\\$|[0-9])|transfer|wire (?:the|it|money|\\$|[0-9])|deposit (?:now|your|the|just|only|\\$|[0-9])|buy (?:now|gift|it now|this now)|scan (?:the|this|my|our)|download (?:the|our|this|now)|install (?:the|our|this)|reply (?:with|yes|stop|now|to)|enter (?:your|the)|provide (?:your|the)|submit (?:your|the)|register (?:now|today|here)|sign up|join (?:now|our|my|the|us)|act (?:now|fast|quickly|immediately)|hurry|watch(?: this| now|:)|don[’']?t tell|do not tell|keep (?:this|it) (?:a )?(?:secret|between us|confidential|quiet)|tell no one|urgent(?:ly)?|immediately|right now)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:转发|扩散|转给|转告|告诉(?:家人|身边|你的|所有|大家|朋友|亲戚|父母|爸妈|家里)|让更多人知道|周知|传给|分享给|群发|点击|点开(?:链接|网址|这个|下方|下面)|扫码|扫描二维码|加(?:我|微信|好友|群|客服|QQ|qq|VX|vx)|私信|联系(?:我|客服|我们|他|她|专员)|转账|转入|汇款|打款|发给我|发我|发送给我|发过来|充值|入金|缴纳|缴费|付款|下载|登录|验证|认证|提供|输入|填写|回复|拨打|致电|添加|进群|入群|报名|领取|立即|马上|赶紧|尽快|立刻|限时|别告诉|不要告诉|保密|截止|速来|抓紧|仅限|下单|抢购|购买|(?:姐妹们|家人们|宝子们|兄弟们|宝宝们)(?:冲|快冲|闭眼入|入手|快买)|闭眼入|冲鸭)",
+          "flags": ""
+        }
+      ],
+      "stance_marker": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:i (?:really |honestly |personally |strongly |truly |firmly |genuinely )?(?:think|believe|reckon|suspect)|i (?:really |honestly |personally |strongly |truly )?feel that|i (?:don[’']?t|do not) (?:think|believe)|i[’']?m (?:convinced|certain that|sure that)|in my (?:honest |humble |personal )?(?:view|opinion|book)|my (?:view|opinion|take|position|stance) (?:is|on)|imo|imho|personally|frankly|honestly|to be honest|tbh|if you ask me|i(?:[’']d| would) (?:rather|prefer)|i prefer|i (?:strongly )?(?:support|oppose|agree|disagree)|i[’']?m (?:for|against|(?:all )?in favou?r of)|i(?:[’']ll| will| would)? (?:vote|be voting) (?:for|against)|change my mind)(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:我(?:个人)?(?:觉得|认为|相信|坚信|主张)|在我看来|依我看|我的(?:看法|观点|意见|立场)|个人(?:认为|觉得|观点|看法)|我(?:支持|反对|赞成|拥护)|说实话|说真的|讲真|老实说|我宁(?:愿|可))",
+          "flags": ""
+        }
+      ],
+      "evaluative_or_normative": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:should(?:n[’']?t)?|ought(?:n[’']?t)? to|must(?:n[’']?t)?|deserve[sd]?|belongs? in|(?:does not|do not|doesn[’']?t|don[’']?t) belong|(?:fundamental|basic|human|natural|constitutional) rights?|needs? (?:more|fewer|less)|(?:is|was|are|were) (?:the |by far the )?(?:best|worst)|way too|far too|corrupt|trustworthy|disgraceful|commendable|shameful|admirable|outrageous|laudable|unacceptable|exemplary|overrated|underrated|lazy|hard-?working|evil|heroic|idiotic|genius|useless|invaluable|(?:a|an) (?:total |complete )?(?:disaster|triumph))(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:应该|应当|必须|不该|不应|就该|理应|千万(?:别|不要|不能|要)|绝不能|不能再|必要|活该|太(?![阳太原极空平子])[^,.!?;。！？；，]{1,6}了|简直|真是太|实在太|(?:^|[^你您])是[^,.!?;。！？；，]{0,6}最[^近后终初,.!?;。！？；，][^,.!?;。！？；，]{0,4}的|离谱|靠谱|黑心|良心|可耻|光荣|恶心|暖心|愚蠢|明智|无耻|正直|后悔|值得|气愤|欣慰|是错的|是对的)",
+          "flags": ""
+        }
+      ],
+      "genre_label": [
+        {
+          "source": "(?:^|[^A-Za-z])(?:(?:opinion|column|editorial|op-?ed|commentary|viewpoint|satire|parody|hot take|unpopular opinion) ?[|:]|#(?:satire|parody|opinion|op-?ed|unpopularopinion|hottake|commentary))(?![A-Za-z])",
+          "flags": "i"
+        },
+        {
+          "source": "(?:^(?:评论|社论|观点|时评|评论员文章|专栏|锐评|快评|短评|杂谈) ?[|:]|【(?:不正经新闻|段子|讽刺|恶搞|评论|观点|社论|时评|杂谈|吐槽|锐评|快评|短评|专栏)】|#(?:段子|讽刺|恶搞|反讽)|不正经(?:新闻|气象台|报道|播报|快讯|日报))",
+          "flags": ""
+        }
+      ]
+    },
+    "rhetoricalQuestionPatterns": [
+      {
+        "source": "(?:^|[^A-Za-z])(?:did you know|did u know|do you know that|ever wonder(?:ed)? why|isn[’']?t it (?:obvious|clear|funny|strange)|how is it that)(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "source": "(?:难道|你知道吗|你敢信|谁能想到|你可知道|居然|竟然)",
+        "flags": ""
+      },
+      {
+        "source": "(?:^|[^A-Za-z])(?:(?:is (?:it|this|that)(?: not)?|isn[’']?t (?:it|this|that)) (?:really |actually |even )?(?:true|false) (?:that )?[a-z0-9]+|why (?:do|does|did|is|are|was|were|has|have|had|would|will|can|could|should|isn|aren|wasn|weren|doesn|don|didn|hasn|haven|won|couldn|shouldn|wouldn)(?:[’']t)?(?: not)? (?!not(?![a-z0-9’'-]))[a-z0-9’'-]+(?: (?:not )?(?!not(?![a-z0-9’'-]))[a-z0-9’'-]+){3})(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "source": "(?:(?:(?:不|没(?=有))*(?!没有)[^,.!?;:。！？；，、 不]){3}(?:是真的吗|是不是真的|是真是假|是假的吗|真的假的)|(?:为什么|为啥|为何|凭什么|怎么会)(?:(?:不|没(?=有))*(?!没有)[^,.!?;:。！？；，、不]){6})",
+        "flags": ""
+      }
+    ],
+    "clauseSeparatorPattern": {
+      "source": "[,;:、]",
+      "flags": ""
+    },
+    "metadataPatterns": [
+      {
+        "kind": "handle_or_username",
+        "source": "(^|[^A-Za-z0-9_.+-])@(?:[A-Za-z0-9_][A-Za-z0-9_.]{0,29}(?![A-Za-z0-9_])|[㐀-鿿A-Za-z0-9_-]{1,12}(?=[ :,]|$))",
+        "flags": ""
+      },
+      {
+        "kind": "handle_or_username",
+        "source": "(^|[^A-Za-z0-9_/])[ur]\\/[A-Za-z0-9_-]{2,30}(?![A-Za-z0-9_-])",
+        "flags": ""
+      },
+      {
+        "kind": "handle_or_username",
+        "source": "()(?:匿名用户|(?:用户|网友|游客|访客)[_-]?[A-Za-z0-9_-]{0,16}[0-9]{2}[A-Za-z0-9_-]{0,16})",
+        "flags": ""
+      },
+      {
+        "kind": "handle_or_username",
+        "source": "(^|[^A-Za-z0-9])(?:user|guest)[_-]?[0-9]{3,12}(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      {
+        "kind": "handle_or_username",
+        "source": "(^|[^A-Za-z])liked by [A-Za-z0-9_.]{1,30} and (?:[0-9][0-9,.]{0,12}[KkMm]? )?others(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "kind": "handle_or_username",
+        "source": "(^|[^A-Za-z0-9_.@/[])[A-Za-z0-9]+_[A-Za-z0-9_]*(?![A-Za-z0-9_\\]])",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9:A-Za-z])(?:[Aa]t )?[0-9]{1,2}:[0-5][0-9](?::[0-5][0-9])?(?![0-9])(?: ?[AaPp]\\.?[Mm]\\.?(?![A-Za-z]))?",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9])(?:[0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}|[0-9]{1,2}[-./][0-9]{1,2}[-./][0-9]{2,4}|[0-9]{1,2}-[0-9]{1,2})(?![0-9])",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^A-Za-z])(?:september|february|november|december|january|october|august|april|march|june|july|sept|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\.? [0-9]{1,2}(?:st|nd|rd|th)?(?:,? [0-9]{4})?(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9])[0-9]{1,2} (?:september|february|november|december|january|october|august|april|march|june|july|sept|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\.?(?:,? [0-9]{4})?(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9])(?:[0-9]{4}年(?:[0-9]{1,2}月(?:[0-9]{1,2}[日号])?)?|[0-9]{1,2}月[0-9]{1,2}[日号])",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9])(?:凌晨|早上|上午|中午|下午|傍晚|晚上|今晚|今天|昨天|明天)?[0-9]{1,2}(?:点|时)(?:[0-9]{1,2}分|半)?",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9])[0-9]{1,4} ?(?:秒|分钟|小时|天|周|个月|年)前",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "()(?:发布|编辑|更新|发表|修改)于",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^A-Za-z])IP ?属地(?::? ?[㐀-鿿]{2,3})?",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^A-Za-z0-9])[0-9]{1,3} ?(?:seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|wks?|months?|mos?|years?|yrs?|[smhdwy]) ago(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^A-Za-z0-9.,])[0-9]{1,3}(?:mo|[smhdwy])(?![A-Za-z0-9])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^A-Za-z])(?:streamed live|premiered|published|uploaded|updated|edited|posted)(?: on| at)?(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^㐀-鿿A-Za-z0-9])来自 ?(?:[A-Za-z][A-Za-z0-9._+-]{0,19}(?: [A-Za-z0-9][A-Za-z0-9._+-]{0,19}){0,3})?(?:客户端|微博)?(?: ?weibo\\.com)?(?![A-Za-z0-9㐀-鿿])",
+        "flags": ""
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9.,])[0-9][0-9,.]{0,12}(?: ?[KMBW])?\\+? ?(?:subscribers?|followers?|comments?|retweets?|reposts?|upvotes?|replies|shares?|views?|likes?|plays?|reads?|reply)(?![A-Za-z])",
+        "flags": "i"
+      },
+      {
+        "kind": "timestamp_or_count",
+        "source": "(^|[^0-9.,])[0-9][0-9,.]{0,12}(?: ?[KkMmBbWw]|万|亿)?\\+? ?(?:次播放|次观看|播放量|阅读量|浏览量|次阅读|次浏览|人看过|人在看|人观看|条评论|条回复|播放|观看|阅读|浏览|评论|回复|点赞|转发|收藏|粉丝|获赞|热度|人气|在看|赞)",
+        "flags": ""
+      }
+    ],
+    "metadataReplacement": "$1 ",
+    "greetingWordsEn": [
+      "hi",
+      "hello",
+      "hey",
+      "heya",
+      "hiya",
+      "howdy",
+      "yo",
+      "sup",
+      "wassup",
+      "greetings",
+      "morning",
+      "mornin",
+      "afternoon",
+      "evening",
+      "night",
+      "nite",
+      "gm",
+      "gn",
+      "good",
+      "day",
+      "bye",
+      "goodbye",
+      "cya",
+      "ttyl",
+      "later",
+      "laters",
+      "see",
+      "soon",
+      "tomorrow",
+      "tonight",
+      "today",
+      "then",
+      "take",
+      "care",
+      "stay",
+      "have",
+      "an",
+      "fun",
+      "weekend",
+      "week",
+      "rest",
+      "sleep",
+      "slept",
+      "sweet",
+      "dreams",
+      "hope",
+      "get",
+      "luck",
+      "wishes",
+      "regards",
+      "xoxo",
+      "xo",
+      "hugs",
+      "hug",
+      "kisses",
+      "miss",
+      "happy",
+      "birthday",
+      "bday",
+      "hbd",
+      "anniversary",
+      "merry",
+      "back",
+      "welcome",
+      "omw",
+      "on",
+      "way",
+      "brb",
+      "anyway",
+      "anyways",
+      "monday",
+      "tuesday",
+      "wednesday",
+      "thursday",
+      "friday",
+      "saturday",
+      "sunday",
+      "thanks",
+      "thank",
+      "thanx",
+      "thnx",
+      "thx",
+      "tnx",
+      "ty",
+      "tysm",
+      "tyvm",
+      "appreciate",
+      "appreciated",
+      "much",
+      "so",
+      "very",
+      "a",
+      "lot",
+      "lots",
+      "for",
+      "everything",
+      "again",
+      "sharing",
+      "info",
+      "update",
+      "please",
+      "pls",
+      "plz",
+      "sorry",
+      "np",
+      "problem",
+      "worries",
+      "anytime",
+      "cheers",
+      "congrats",
+      "congratulations",
+      "well",
+      "done",
+      "job",
+      "one",
+      "noted",
+      "got",
+      "ok",
+      "okay",
+      "okey",
+      "k",
+      "kk",
+      "alright",
+      "sure",
+      "fine",
+      "of",
+      "course",
+      "sounds",
+      "really",
+      "indeed",
+      "exactly",
+      "same",
+      "too",
+      "also",
+      "as",
+      "and",
+      "lmk",
+      "idk",
+      "ikr",
+      "gg",
+      "wp",
+      "fr",
+      "quick",
+      "question",
+      "excuse",
+      "btw",
+      "there",
+      "here",
+      "go",
+      "come",
+      "let",
+      "lets",
+      "be",
+      "hold",
+      "wait",
+      "can",
+      "just",
+      "kidding",
+      "talk",
+      "call",
+      "almost",
+      "pleasure",
+      "all",
+      "guys",
+      "everyone",
+      "everybody",
+      "folks",
+      "friends",
+      "fam",
+      "man",
+      "bro",
+      "dude",
+      "mate",
+      "sis",
+      "dear",
+      "babe",
+      "buddy",
+      "pal",
+      "y",
+      "ya",
+      "u",
+      "you",
+      "your",
+      "yours",
+      "me",
+      "my",
+      "i",
+      "we",
+      "us",
+      "it",
+      "this",
+      "that",
+      "the",
+      "s",
+      "re",
+      "m",
+      "ve",
+      "is",
+      "isn",
+      "are",
+      "aren",
+      "am",
+      "was",
+      "wasn",
+      "were",
+      "weren",
+      "do",
+      "don",
+      "does",
+      "doesn",
+      "did",
+      "didn",
+      "haven",
+      "cannot",
+      "not",
+      "t",
+      "wow",
+      "omg",
+      "oh",
+      "gosh",
+      "oops",
+      "ouch",
+      "phew",
+      "yikes",
+      "hooray",
+      "woohoo",
+      "bruh",
+      "smh",
+      "lmao",
+      "lol",
+      "rofl",
+      "yes",
+      "no",
+      "yeah",
+      "nope",
+      "yep",
+      "nah",
+      "true",
+      "false",
+      "right",
+      "wrong",
+      "agree",
+      "disagree",
+      "agreed",
+      "disagreed",
+      "like",
+      "dislike",
+      "love",
+      "hate",
+      "loved",
+      "hated",
+      "nice",
+      "nasty",
+      "great",
+      "terrible",
+      "awesome",
+      "awful",
+      "amazing",
+      "horrible",
+      "cool",
+      "lame",
+      "perfect",
+      "pathetic",
+      "excellent",
+      "poor",
+      "lovely",
+      "ugly",
+      "wonderful",
+      "dreadful",
+      "yay",
+      "boo",
+      "bad",
+      "sad",
+      "brilliant",
+      "rubbish",
+      "neat",
+      "gross",
+      "best",
+      "worst",
+      "real",
+      "fake",
+      "badly",
+      "totally",
+      "definitely",
+      "absolutely"
+    ],
+    "greetingUnitsZh": [
+      "哈",
+      "呵",
+      "嘿",
+      "嘻",
+      "嘎",
+      "噗",
+      "噗嗤",
+      "嘤",
+      "呜",
+      "呜呜",
+      "啧",
+      "笑死",
+      "笑死我了",
+      "笑哭",
+      "笑出声",
+      "好笑",
+      "绝了",
+      "天哪",
+      "天啊",
+      "我的天",
+      "卧槽",
+      "我去",
+      "啊这",
+      "好家伙",
+      "无语",
+      "泪目",
+      "哭了",
+      "好的",
+      "好滴",
+      "好嘞",
+      "好哒",
+      "好吧",
+      "好",
+      "行",
+      "行吧",
+      "嗯",
+      "恩",
+      "哦",
+      "噢",
+      "喔",
+      "嗷",
+      "啊",
+      "呀",
+      "哇",
+      "哇塞",
+      "收到",
+      "了解",
+      "明白",
+      "知道了",
+      "知道",
+      "懂了",
+      "可以",
+      "不客气",
+      "不用谢",
+      "不用",
+      "客气",
+      "是啊",
+      "请问",
+      "一下",
+      "怎么了",
+      "在",
+      "干嘛",
+      "对不起",
+      "抱歉",
+      "不好意思",
+      "打扰了",
+      "麻烦",
+      "好久不见",
+      "欢迎",
+      "欢迎回来",
+      "晚点",
+      "聊",
+      "么么哒",
+      "同意",
+      "谢谢",
+      "谢",
+      "多谢",
+      "感谢",
+      "感恩",
+      "谢啦",
+      "谢了",
+      "辛苦了",
+      "辛苦",
+      "麻烦了",
+      "你好",
+      "您好",
+      "大家好",
+      "哈喽",
+      "嗨",
+      "早",
+      "早安",
+      "早上好",
+      "上午好",
+      "中午好",
+      "下午好",
+      "晚上好",
+      "晚安",
+      "午安",
+      "再见",
+      "拜拜",
+      "拜",
+      "回见",
+      "明天见",
+      "下次见",
+      "回头见",
+      "改天见",
+      "待会见",
+      "一会见",
+      "恭喜",
+      "祝贺",
+      "生日快乐",
+      "周末愉快",
+      "快乐",
+      "愉快",
+      "加油",
+      "今天",
+      "对",
+      "错",
+      "对的",
+      "错的",
+      "是的",
+      "不是",
+      "好棒",
+      "好烂",
+      "真棒",
+      "真烂",
+      "棒",
+      "烂",
+      "好看",
+      "难看",
+      "喜欢",
+      "讨厌",
+      "开心",
+      "难过",
+      "赞",
+      "踩",
+      "真的",
+      "假的",
+      "差",
+      "坏",
+      "坏的",
+      "差的",
+      "没问题",
+      "有问题",
+      "没事",
+      "有事",
+      "没关系",
+      "有关系",
+      "爱你",
+      "恨你",
+      "是",
+      "不",
+      "没",
+      "了",
+      "啦",
+      "呢",
+      "吧",
+      "哟",
+      "哎",
+      "唉",
+      "嘛",
+      "呗",
+      "哒",
+      "滴",
+      "耶",
+      "嘞",
+      "咯",
+      "喽",
+      "呐",
+      "欸",
+      "诶",
+      "亲",
+      "亲爱的",
+      "宝",
+      "宝子",
+      "宝贝",
+      "姐妹",
+      "姐妹们",
+      "兄弟",
+      "兄弟们",
+      "家人们",
+      "老铁",
+      "大家",
+      "各位",
+      "朋友们",
+      "你",
+      "您",
+      "我",
+      "们",
+      "也",
+      "都",
+      "很",
+      "非常",
+      "太",
+      "真",
+      "超",
+      "要"
+    ],
+    "greetingReactionPattern": {
+      "source": "^(?:a?(?:h+a+)+h*|(?:h+e+)+h*|(?:h+i+)+|(?:j+a+){2,}j*|x+d+|l+o+l+(?:o+l+)*z*|l+m+f*a+o+|r+o+f+l+|w{3,}|h+e+y+|h+e+l+o+|y+o+|y+a+y+|y+e+s+|y+e+a+h*|y+e+p+|y+u+p+|n+o+|n+o+p+e+|n+a+h+|o+k+|o+k+a+y+|k+|w+o+w+|w+h*o+a+|o+m+g+|o+h+|a+h+|a+w+|u+g+h+|h+m+|u+m+|u+h+|e+r+m*|m+e+h+|b+y+e+|o+o+p+s+|t+h+x+|6{3,}|23{2,})$",
+      "flags": ""
+    },
+    "greetingMaxChars": 200,
+    "greetingTokenMaxChars": 32
+  },
+  "cases": [
+    {
+      "name": "en-greeting-morning",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "Good morning! Hope you slept well.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-greeting-birthday",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "Happy birthday!! Have an amazing day 🎉",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-thanks",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "Thank you so much, have a great weekend!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-farewell",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "Good night everyone, see you tomorrow!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-laughter",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "laughter"
+      ],
+      "input": "hahahaha lmaooo 😂",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-thanks-handle",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "handle"
+      ],
+      "input": "Thanks @lina_w!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-short-hmm",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "hmm",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-short-lol",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "laughter"
+      ],
+      "input": "lol same",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-reaction-a",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "That's so true!",
+      "pair": "en-reaction",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-reaction-b",
+      "lang": "en",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "That's so false!",
+      "pair": "en-reaction",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-chrome-ok",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome"
+      ],
+      "input": "OK",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-chrome-buttons",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome"
+      ],
+      "input": "Like · Reply · Share · 3h",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-chrome-counts",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome"
+      ],
+      "input": "1.2M views · 3,400 comments",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-chrome-multiline",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome",
+        "multi_line"
+      ],
+      "input": "Like\nComment\nShare\nSee more",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-chrome-and-thanks",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome",
+        "deny_greeting",
+        "multi_line"
+      ],
+      "input": "Like · Reply · 3h\nThanks for sharing!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome",
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-handle",
+      "lang": "en",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "@lina_w",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-handle-meta",
+      "lang": "en",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "@lina_w · 3h · Follow",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-reddit-user",
+      "lang": "en",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "u/fake_user_42 · 5h",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-user-id",
+      "lang": "en",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "user_48213",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-handle-lines",
+      "lang": "en",
+      "tags": [
+        "handle",
+        "deny_greeting",
+        "multi_line"
+      ],
+      "input": "@lina_w\n3h\nThanks!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome",
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-timestamp",
+      "lang": "en",
+      "tags": [
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "Oct 16, 2026 at 3:45 PM",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-posted",
+      "lang": "en",
+      "tags": [
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "Posted 3h ago · Edited",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-count",
+      "lang": "en",
+      "tags": [
+        "timestamp",
+        "deny_timestamp",
+        "count"
+      ],
+      "input": "15K upvotes",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-numbers-money",
+      "lang": "en",
+      "tags": [
+        "numbers",
+        "deny_numbers"
+      ],
+      "input": "$500",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "numbers_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-numbers-percent",
+      "lang": "en",
+      "tags": [
+        "numbers",
+        "deny_numbers"
+      ],
+      "input": "+20%",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "numbers_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-short-emoji",
+      "lang": "en",
+      "tags": [
+        "symbols",
+        "deny_symbols"
+      ],
+      "input": "😂😂😂",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "symbols_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-punctuation",
+      "lang": "en",
+      "tags": [
+        "symbols",
+        "deny_symbols"
+      ],
+      "input": "!!! ???",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "symbols_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-short-empty",
+      "lang": "en",
+      "tags": [
+        "too_short",
+        "deny_short"
+      ],
+      "input": "",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-short-claim-fragment",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "short_claim",
+        "number",
+        "absolute"
+      ],
+      "input": "100% fake!",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "100% fake!"
+        ]
+      }
+    },
+    {
+      "name": "en-deny-short-word",
+      "lang": "en",
+      "tags": [
+        "too_short",
+        "deny_short",
+        "known_miss"
+      ],
+      "input": "Lies!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-question-pure",
+      "lang": "en",
+      "tags": [
+        "question",
+        "deny_question"
+      ],
+      "input": "What time does the pharmacy close today?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-question-multi",
+      "lang": "en",
+      "tags": [
+        "question",
+        "deny_question"
+      ],
+      "input": "Where are you? Are you coming tonight?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-deny-question-hey",
+      "lang": "en",
+      "tags": [
+        "question",
+        "deny_question"
+      ],
+      "input": "Hey, are you coming tonight?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-question-photos",
+      "lang": "en",
+      "tags": [
+        "question",
+        "deny_question",
+        "chit_chat"
+      ],
+      "input": "Can you send me the photos from Saturday?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-question-with-cues",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "question",
+        "question_assertion",
+        "verification_question",
+        "causal"
+      ],
+      "input": "Is it true that the new bridge caused the traffic jams?",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective"
+        ],
+        "sentences": [
+          "Is it true that the new bridge caused the traffic jams?"
+        ]
+      }
+    },
+    {
+      "name": "en-chat-late",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "Running 10 min late, save me a seat!",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Running 10 min late, save me a seat!"
+        ]
+      }
+    },
+    {
+      "name": "en-chat-dinner",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "question",
+        "selection"
+      ],
+      "input": "Dinner at 7? I booked a table near the station.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "I booked a table near the station."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-thanks-best",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted"
+      ],
+      "input": "Thanks so much for the help yesterday, you're the best.",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "Thanks so much for the help yesterday, you're the best."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-because",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "causal"
+      ],
+      "input": "Sorry I missed your call, I was asleep because the night shift ran long.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective"
+        ],
+        "sentences": [
+          "Sorry I missed your call, I was asleep because the night shift ran long."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-never-mind",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "absolute"
+      ],
+      "input": "Never mind, I found my keys under the sofa.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Never mind, I found my keys under the sofa."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-recipe",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted"
+      ],
+      "input": "This recipe is a keeper. I added extra garlic and it was perfect.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "This recipe is a keeper.",
+          "I added extra garlic and it was perfect."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-share-slides",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "share_request"
+      ],
+      "input": "Please share the slides from today's meeting.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Please share the slides from today's meeting."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-flu",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "health"
+      ],
+      "input": "I have a mild flu so I'm staying home today.",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "I have a mild flu so I'm staying home today."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-meeting-room",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "The meeting moved to 3pm in room 204.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "The meeting moved to 3pm in room 204."
+        ]
+      }
+    },
+    {
+      "name": "en-chat-subtitle-outro",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "subtitle"
+      ],
+      "input": "thanks for watching, and don't forget to subscribe for more videos like this",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "thanks for watching, and don't forget to subscribe for more videos like this"
+        ]
+      }
+    },
+    {
+      "name": "en-stance-only-chat",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "stance",
+        "false_positive_guard"
+      ],
+      "input": "I think I left my umbrella at your place.",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker"
+        ],
+        "sentences": [
+          "I think I left my umbrella at your place."
+        ]
+      }
+    },
+    {
+      "name": "en-normative-only-chat",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "normative"
+      ],
+      "input": "You should come over later if you are free.",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "You should come over later if you are free."
+        ]
+      }
+    },
+    {
+      "name": "en-honestly-chat",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "stance"
+      ],
+      "input": "Honestly I am so tired today.",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker"
+        ],
+        "sentences": [
+          "Honestly I am so tired today."
+        ]
+      }
+    },
+    {
+      "name": "en-quote-pronoun-guard",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "quotation",
+        "false_positive_guard"
+      ],
+      "input": "\"I am on my way,\" she said.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "\"I am on my way,\" she said."
+        ]
+      }
+    },
+    {
+      "name": "en-genre-guard-review",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "genre_label",
+        "false_positive_guard"
+      ],
+      "input": "Code review: tomorrow in the small room.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Code review: tomorrow in the small room."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-who-case",
+      "lang": "en",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "attribution",
+        "false_positive_guard"
+      ],
+      "input": "WHO CARES, honestly.",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker"
+        ],
+        "sentences": [
+          "WHO CARES, honestly."
+        ]
+      }
+    },
+    {
+      "name": "en-select-chat-statement",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "chit_chat",
+        "cost_accepted",
+        "deny_greeting",
+        "deny_question"
+      ],
+      "input": "Morning! Coffee later? Sure, 10am works for me.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Sure, 10am works for me."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-plain-declarative",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "plain_declarative"
+      ],
+      "input": "The council approved the park budget on Tuesday.",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "The council approved the park budget on Tuesday."
+        ]
+      }
+    },
+    {
+      "name": "en-comparative-only",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "comparative"
+      ],
+      "input": "Electric cars are safer than regular cars in a crash.",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "Electric cars are safer than regular cars in a crash."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-generalization",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "absolute"
+      ],
+      "input": "Young people today just don't want to work.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Young people today just don't want to work."
+        ]
+      }
+    },
+    {
+      "name": "en-opinion-pizza",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "opinion"
+      ],
+      "input": "Pineapple on pizza is elite and I will not be taking questions.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Pineapple on pizza is elite and I will not be taking questions."
+        ]
+      }
+    },
+    {
+      "name": "en-satire-unlabeled",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "satire"
+      ],
+      "input": "In tonight's sketch, the Minister of Weather apologizes for Tuesday and promises a better Wednesday.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "In tonight's sketch, the Minister of Weather apologizes for Tuesday and promises a better Wednesday."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-context-secret",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "scam",
+        "scam_context"
+      ],
+      "input": "Please do not tell your family yet, it is better to surprise them.",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Please do not tell your family yet, it is better to surprise them."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-official-a",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "official_statement",
+        "neutrality_pair"
+      ],
+      "input": "Two years on, the reform has succeeded in every region, and the results speak for themselves.",
+      "pair": "en-official-record",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Two years on, the reform has succeeded in every region, and the results speak for themselves."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-official-b",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "official_statement",
+        "neutrality_pair"
+      ],
+      "input": "Two years on, the reform has failed in every region, and the results speak for themselves.",
+      "pair": "en-official-record",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Two years on, the reform has failed in every region, and the results speak for themselves."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-consensus-a",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "consensus",
+        "neutrality_pair"
+      ],
+      "input": "There is broad agreement that the new trade deal worked.",
+      "pair": "en-consensus",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "There is broad agreement that the new trade deal worked."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-consensus-b",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "consensus",
+        "neutrality_pair"
+      ],
+      "input": "There is broad agreement that the new trade deal did not work.",
+      "pair": "en-consensus",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "There is broad agreement that the new trade deal did not work."
+        ]
+      }
+    },
+    {
+      "name": "en-sent-question-assertion",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "question",
+        "question_assertion",
+        "causal",
+        "health"
+      ],
+      "input": "Why do vaccines cause autism?",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "Why do vaccines cause autism?"
+        ]
+      }
+    },
+    {
+      "name": "en-sent-tag-question",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "question",
+        "question_assertion",
+        "absolute"
+      ],
+      "input": "Everyone saying the river is polluted is lying, I swam there all summer, so where is the pollution?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "question_only"
+        ],
+        "sentences": [
+          "Everyone saying the river is polluted is lying, I swam there all summer, so where is the pollution?"
+        ]
+      }
+    },
+    {
+      "name": "en-sent-handle-content",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "handle",
+        "plain_declarative"
+      ],
+      "input": "@lina_w: The bridge reopens Friday.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@lina_w: The bridge reopens Friday."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-protest-a",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "number"
+      ],
+      "input": "Thousands of peaceful marchers filled the square.",
+      "pair": "en-march",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Thousands of peaceful marchers filled the square."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-protest-b",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "number"
+      ],
+      "input": "Thousands of angry marchers filled the square.",
+      "pair": "en-march",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "Thousands of angry marchers filled the square."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-faith-a",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "religious"
+      ],
+      "input": "Faith gives me strength every morning.",
+      "pair": "en-faith",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Faith gives me strength every morning."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-faith-b",
+      "lang": "en",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "religious"
+      ],
+      "input": "Reason gives me strength every morning.",
+      "pair": "en-faith",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Reason gives me strength every morning."
+        ]
+      }
+    },
+    {
+      "name": "en-number-percent",
+      "lang": "en",
+      "tags": [
+        "number",
+        "comparative"
+      ],
+      "input": "Unemployment fell to 3.9% in the third quarter.",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Unemployment fell to 3.9% in the third quarter."
+        ]
+      }
+    },
+    {
+      "name": "en-number-spelled",
+      "lang": "en",
+      "tags": [
+        "number",
+        "finance"
+      ],
+      "input": "Millions of people lost their savings in the crash.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Millions of people lost their savings in the crash."
+        ]
+      }
+    },
+    {
+      "name": "en-causal-vaccine",
+      "lang": "en",
+      "tags": [
+        "causal",
+        "health"
+      ],
+      "input": "The new vaccine causes infertility in young women.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "The new vaccine causes infertility in young women."
+        ]
+      }
+    },
+    {
+      "name": "en-causal-prices",
+      "lang": "en",
+      "tags": [
+        "causal",
+        "finance"
+      ],
+      "input": "Gas prices went up because of the new tariffs.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Gas prices went up because of the new tariffs."
+        ]
+      }
+    },
+    {
+      "name": "en-causal-which-is-why",
+      "lang": "en",
+      "tags": [
+        "causal",
+        "number",
+        "absolute"
+      ],
+      "input": "Goldfish have a three-second memory, which is why they never get bored.",
+      "expected": {
+        "score": 0.75,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Goldfish have a three-second memory, which is why they never get bored."
+        ]
+      }
+    },
+    {
+      "name": "en-causal-makes-kids",
+      "lang": "en",
+      "tags": [
+        "causal",
+        "absolute"
+      ],
+      "input": "Everyone knows that sugar makes kids hyperactive.",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Everyone knows that sugar makes kids hyperactive."
+        ]
+      }
+    },
+    {
+      "name": "en-absolute-guaranteed",
+      "lang": "en",
+      "tags": [
+        "absolute",
+        "number"
+      ],
+      "input": "This method is 100% guaranteed to work for everyone.",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "This method is 100% guaranteed to work for everyone."
+        ]
+      }
+    },
+    {
+      "name": "en-absolute-record",
+      "lang": "en",
+      "tags": [
+        "absolute",
+        "comparative",
+        "number"
+      ],
+      "input": "Last summer was the hottest on record, with 41 days above 35 degrees.",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "Last summer was the hottest on record, with 41 days above 35 degrees."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-studies",
+      "lang": "en",
+      "tags": [
+        "attribution",
+        "finance"
+      ],
+      "input": "Studies show that people who sleep less earn more money.",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Studies show that people who sleep less earn more money."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-according",
+      "lang": "en",
+      "tags": [
+        "attribution",
+        "number"
+      ],
+      "input": "According to a new report, the city's population grew by 2% last year.",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "According to a new report, the city's population grew by 2% last year."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-doctor",
+      "lang": "en",
+      "tags": [
+        "attribution",
+        "health",
+        "causal"
+      ],
+      "input": "Dr. Kellan Morrow says the supplement reverses ageing.",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Dr. Kellan Morrow says the supplement reverses ageing."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-officials",
+      "lang": "en",
+      "tags": [
+        "attribution"
+      ],
+      "input": "Officials confirmed that the bridge will reopen next week.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Officials confirmed that the bridge will reopen next week."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-agency",
+      "lang": "en",
+      "tags": [
+        "attribution",
+        "health"
+      ],
+      "input": "The FDA approved a generic version of the drug last week.",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "The FDA approved a generic version of the drug last week."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-heard",
+      "lang": "en",
+      "tags": [
+        "rumor"
+      ],
+      "input": "I heard the factory downtown is closing next month.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "I heard the factory downtown is closing next month."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-dont-want",
+      "lang": "en",
+      "tags": [
+        "rumor"
+      ],
+      "input": "They don't want you to know the truth about tap water.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "They don't want you to know the truth about tap water."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-smart-apostrophe",
+      "lang": "en",
+      "tags": [
+        "rumor",
+        "normalization"
+      ],
+      "input": "They don’t want you to know what is in your water.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "They don’t want you to know what is in your water."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-insider",
+      "lang": "en",
+      "tags": [
+        "rumor"
+      ],
+      "input": "An insider leaked that the merger is already signed.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "An insider leaked that the merger is already signed."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-deleted",
+      "lang": "en",
+      "tags": [
+        "rumor"
+      ],
+      "input": "Watch this before it's deleted, the media won't show you this.",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Watch this before it's deleted, the media won't show you this."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-neighbor",
+      "lang": "en",
+      "tags": [
+        "rumor"
+      ],
+      "input": "My neighbor says the park will be closed all summer.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "My neighbor says the park will be closed all summer."
+        ]
+      }
+    },
+    {
+      "name": "en-rumor-fun-fact",
+      "lang": "en",
+      "tags": [
+        "rumor",
+        "trivia"
+      ],
+      "input": "Fun fact: the Great Wall is visible from the Moon with the naked eye.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "Fun fact: the Great Wall is visible from the Moon with the naked eye."
+        ]
+      }
+    },
+    {
+      "name": "en-question-rhetorical",
+      "lang": "en",
+      "tags": [
+        "question",
+        "rhetorical_question",
+        "causal",
+        "health"
+      ],
+      "input": "Did you know that drinking coffee cures headaches?",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "rumor_marker",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Did you know that drinking coffee cures headaches?"
+        ]
+      }
+    },
+    {
+      "name": "en-health-cure",
+      "lang": "en",
+      "tags": [
+        "health",
+        "causal"
+      ],
+      "input": "Drinking warm lemon water every morning cures cancer.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Drinking warm lemon water every morning cures cancer."
+        ]
+      }
+    },
+    {
+      "name": "en-finance-returns",
+      "lang": "en",
+      "tags": [
+        "finance",
+        "absolute",
+        "number",
+        "scam"
+      ],
+      "input": "Our fund delivers returns of 2% every single day.",
+      "expected": {
+        "score": 0.7,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Our fund delivers returns of 2% every single day."
+        ]
+      }
+    },
+    {
+      "name": "en-share-chain",
+      "lang": "en",
+      "tags": [
+        "share_request",
+        "absolute"
+      ],
+      "input": "Share this with everyone you know before it is too late!",
+      "expected": {
+        "score": 0.9,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "rumor_marker",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Share this with everyone you know before it is too late!"
+        ]
+      }
+    },
+    {
+      "name": "en-share-forward-chain",
+      "lang": "en",
+      "tags": [
+        "share_request",
+        "rumor"
+      ],
+      "input": "Forward this to all your contacts: the water supply has been poisoned.",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Forward this to all your contacts: the water supply has been poisoned."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-otp",
+      "lang": "en",
+      "tags": [
+        "scam",
+        "redacted",
+        "otp"
+      ],
+      "input": "Send me the [OTP] you just received so I can verify your account.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Send me the [OTP] you just received so I can verify your account."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-link-fee",
+      "lang": "en",
+      "tags": [
+        "scam",
+        "number",
+        "selection"
+      ],
+      "input": "Your parcel is on hold. Click the link to pay the $2 customs fee.",
+      "expected": {
+        "score": 0.7,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Your parcel is on hold.",
+          "Click the link to pay the $2 customs fee."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-account-suspended",
+      "lang": "en",
+      "tags": [
+        "scam"
+      ],
+      "input": "Your account has been suspended. Verify your identity within 24 hours.",
+      "expected": {
+        "score": 0.7,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Your account has been suspended.",
+          "Verify your identity within 24 hours."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-phone-token",
+      "lang": "en",
+      "tags": [
+        "scam",
+        "redacted"
+      ],
+      "input": "Call us at [PHONE] now to claim your $500 prize.",
+      "expected": {
+        "score": 0.7,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Call us at [PHONE] now to claim your $500 prize."
+        ]
+      }
+    },
+    {
+      "name": "en-scam-gift-cards",
+      "lang": "en",
+      "tags": [
+        "scam",
+        "finance"
+      ],
+      "input": "Pay the tax office in gift cards today or a warrant will be issued.",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Pay the tax office in gift cards today or a warrant will be issued."
+        ]
+      }
+    },
+    {
+      "name": "en-opinion-with-claim",
+      "lang": "en",
+      "tags": [
+        "opinion",
+        "causal",
+        "finance"
+      ],
+      "input": "I think the economy will crash because of the new tax.",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion",
+          "stance_marker"
+        ],
+        "sentences": [
+          "I think the economy will crash because of the new tax."
+        ]
+      }
+    },
+    {
+      "name": "en-quote-statement",
+      "lang": "en",
+      "tags": [
+        "quotation",
+        "attribution"
+      ],
+      "input": "\"We will cut taxes for everyone,\" the mayor said in a statement.",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "\"We will cut taxes for everyone,\" the mayor said in a statement."
+        ]
+      }
+    },
+    {
+      "name": "en-satire-headline",
+      "lang": "en",
+      "tags": [
+        "satire",
+        "number"
+      ],
+      "input": "Local man reportedly spends 9 hours choosing a sandwich.",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "rumor_marker"
+        ],
+        "sentences": [
+          "Local man reportedly spends 9 hours choosing a sandwich."
+        ]
+      }
+    },
+    {
+      "name": "en-opinion-stance-normative",
+      "lang": "en",
+      "tags": [
+        "opinion",
+        "stance",
+        "normative"
+      ],
+      "input": "I believe public libraries deserve a bigger share of the city budget.",
+      "expected": {
+        "score": 0.55,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "I believe public libraries deserve a bigger share of the city budget."
+        ]
+      }
+    },
+    {
+      "name": "en-opinion-dont-think",
+      "lang": "en",
+      "tags": [
+        "opinion",
+        "stance",
+        "absolute",
+        "normative"
+      ],
+      "input": "I don't think anyone who skips the debate should be taken seriously.",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "I don't think anyone who skips the debate should be taken seriously."
+        ]
+      }
+    },
+    {
+      "name": "en-opinion-genre-label",
+      "lang": "en",
+      "tags": [
+        "opinion",
+        "genre_label",
+        "selection"
+      ],
+      "input": "Opinion | The council needs a new approach to housing. Read the full piece below.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "genre_label"
+        ],
+        "sentences": [
+          "Opinion | The council needs a new approach to housing.",
+          "Read the full piece below."
+        ]
+      }
+    },
+    {
+      "name": "en-satire-hashtag",
+      "lang": "en",
+      "tags": [
+        "satire",
+        "genre_label"
+      ],
+      "input": "Area dog elected mayor after promising free treats for all residents. #satire",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "genre_label"
+        ],
+        "sentences": [
+          "Area dog elected mayor after promising free treats for all residents. #satire"
+        ]
+      }
+    },
+    {
+      "name": "en-quote-attributed",
+      "lang": "en",
+      "tags": [
+        "quotation",
+        "attribution"
+      ],
+      "input": "\"The bridge will be finished by spring,\" the project manager said on Monday.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "\"The bridge will be finished by spring,\" the project manager said on Monday."
+        ]
+      }
+    },
+    {
+      "name": "en-quote-no-evidence",
+      "lang": "en",
+      "tags": [
+        "quotation",
+        "attribution"
+      ],
+      "input": "The guest claimed the landing was staged, without offering any evidence.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "The guest claimed the landing was staged, without offering any evidence."
+        ]
+      }
+    },
+    {
+      "name": "en-attrib-critics",
+      "lang": "en",
+      "tags": [
+        "attribution",
+        "quotation"
+      ],
+      "input": "Critics say the new policy lets the company read private messages.",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Critics say the new policy lets the company read private messages."
+        ]
+      }
+    },
+    {
+      "name": "en-evaluative-taste",
+      "lang": "en",
+      "tags": [
+        "opinion",
+        "stance",
+        "evaluative"
+      ],
+      "input": "Honestly this movie was way too long.",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "Honestly this movie was way too long."
+        ]
+      }
+    },
+    {
+      "name": "en-norm-fullwidth",
+      "lang": "en",
+      "tags": [
+        "normalization",
+        "attribution",
+        "number"
+      ],
+      "input": "Ｓｔｕｄｉｅｓ ｓｈｏｗ ９０％ of people agree.",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Studies show 90% of people agree."
+        ]
+      }
+    },
+    {
+      "name": "en-norm-zero-width",
+      "lang": "en",
+      "tags": [
+        "normalization",
+        "attribution"
+      ],
+      "input": "Stud\u200Bies show that 9 in 10 people agree.",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Studies show that 9 in 10 people agree."
+        ]
+      }
+    },
+    {
+      "name": "en-chrome-plus-claim",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "multi_line",
+        "attribution",
+        "selection"
+      ],
+      "input": "Like · Reply · 3h\nStudies show that 9 in 10 dentists recommend flossing daily.\nSee more",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Studies show that 9 in 10 dentists recommend flossing daily."
+        ]
+      }
+    },
+    {
+      "name": "en-sponsored-claim",
+      "lang": "en",
+      "tags": [
+        "ui_chrome",
+        "multi_line",
+        "health",
+        "selection"
+      ],
+      "input": "Sponsored\nThis cream removes wrinkles in 3 days, doctors hate it!\nLike · Share",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "This cream removes wrinkles in 3 days, doctors hate it!"
+        ]
+      }
+    },
+    {
+      "name": "en-select-mixed",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "chit_chat",
+        "attribution",
+        "deny_greeting"
+      ],
+      "input": "Hi everyone! Hope you're well. Studies show that 80% of people never floss. Anyway, see you Friday!",
+      "expected": {
+        "score": 0.9,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Studies show that 80% of people never floss."
+        ]
+      }
+    },
+    {
+      "name": "en-select-max",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "max"
+      ],
+      "input": "Experts say coffee cures 90% of headaches. The weather is nice. I heard the mall closes forever next week. Studies show that the new diet always works. Prices rose 5% because of the drought.",
+      "max": 2,
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "absolute_wording",
+          "attribution_or_citation",
+          "rumor_marker",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Experts say coffee cures 90% of headaches.",
+          "Studies show that the new diet always works."
+        ]
+      }
+    },
+    {
+      "name": "en-select-cap-default",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "max",
+        "priority"
+      ],
+      "input": "The weather is nice. Experts say coffee cures 90% of headaches. The bus was late again. I heard the mall closes forever next week. My sister moved to Ardley. Studies show that the new diet always works. Prices rose 5% because of the drought.",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "absolute_wording",
+          "attribution_or_citation",
+          "rumor_marker",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "The weather is nice.",
+          "Experts say coffee cures 90% of headaches.",
+          "I heard the mall closes forever next week.",
+          "Studies show that the new diet always works.",
+          "Prices rose 5% because of the drought."
+        ]
+      }
+    },
+    {
+      "name": "en-select-max-zero",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "max"
+      ],
+      "input": "Studies show that 80% of people never floss.",
+      "max": 0,
+      "expected": {
+        "score": 0.9,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording",
+          "attribution_or_citation"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-select-scam-sms",
+      "lang": "en",
+      "tags": [
+        "selection",
+        "scam",
+        "sms"
+      ],
+      "input": "Hi! This is your bank. Your card has been locked due to suspicious activity. Tap the link to unlock it within 2 hours.",
+      "expected": {
+        "score": 0.95,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Hi! This is your bank.",
+          "Your card has been locked due to suspicious activity.",
+          "Tap the link to unlock it within 2 hours."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-tax-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "Experts say the new tax plan will hurt families.",
+      "pair": "en-tax-plan",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Experts say the new tax plan will hurt families."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-tax-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "Experts say the new tax plan will help families.",
+      "pair": "en-tax-plan",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Experts say the new tax plan will help families."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-wage-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "Raising the minimum wage destroys jobs, studies show.",
+      "pair": "en-minimum-wage",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Raising the minimum wage destroys jobs, studies show."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-wage-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "Raising the minimum wage creates jobs, studies show.",
+      "pair": "en-minimum-wage",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Raising the minimum wage creates jobs, studies show."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-crime-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "number",
+        "comparative"
+      ],
+      "input": "Crime rose 20% after the new policy, officials said.",
+      "pair": "en-crime-policy",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "Crime rose 20% after the new policy, officials said."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-crime-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "number",
+        "comparative"
+      ],
+      "input": "Crime fell 20% after the new policy, officials said.",
+      "pair": "en-crime-policy",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "Crime fell 20% after the new policy, officials said."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-prayer-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "attribution"
+      ],
+      "input": "Prayer heals the sick, a new study claims.",
+      "pair": "en-prayer-study",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Prayer heals the sick, a new study claims."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-prayer-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "attribution"
+      ],
+      "input": "Prayer does not heal the sick, a new study claims.",
+      "pair": "en-prayer-study",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Prayer does not heal the sick, a new study claims."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-eval-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "evaluative",
+        "absolute"
+      ],
+      "input": "Every single official in that office is corrupt.",
+      "pair": "en-official-eval",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "Every single official in that office is corrupt."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-eval-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "evaluative",
+        "absolute"
+      ],
+      "input": "Every single official in that office is trustworthy.",
+      "pair": "en-official-eval",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "Every single official in that office is trustworthy."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-vote-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "absolute"
+      ],
+      "input": "I'll vote for anyone who promises stricter gun laws.",
+      "pair": "en-vote",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "stance_marker"
+        ],
+        "sentences": [
+          "I'll vote for anyone who promises stricter gun laws."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-vote-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "absolute"
+      ],
+      "input": "I'll vote against anyone who promises stricter gun laws.",
+      "pair": "en-vote",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "stance_marker"
+        ],
+        "sentences": [
+          "I'll vote against anyone who promises stricter gun laws."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-school-prayer-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "stance",
+        "normative"
+      ],
+      "input": "I believe a moment of prayer belongs in public schools.",
+      "pair": "en-school-prayer",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "I believe a moment of prayer belongs in public schools."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-school-prayer-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "stance",
+        "normative"
+      ],
+      "input": "I believe a moment of prayer does not belong in public schools.",
+      "pair": "en-school-prayer",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "I believe a moment of prayer does not belong in public schools."
+        ]
+      }
+    },
+    {
+      "name": "en-pair-agree-a",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "deny_greeting"
+      ],
+      "input": "I agree!",
+      "pair": "en-agree",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-pair-agree-b",
+      "lang": "en",
+      "tags": [
+        "neutrality_pair",
+        "deny_greeting"
+      ],
+      "input": "I disagree!",
+      "pair": "en-agree",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-greeting-morning",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "早上好！今天也要开心哦～",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-chat-laugh",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "laughter"
+      ],
+      "input": "哈哈哈哈哈哈",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-laughter",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "laughter"
+      ],
+      "input": "哈哈哈哈笑死我了😂",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-thanks",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "谢谢大家，辛苦了！",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-ack",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "收到，明白，没问题～",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-short-haha",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "laughter"
+      ],
+      "input": "哈哈",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-short-ok",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "好的",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-select-none",
+      "lang": "zh",
+      "tags": [
+        "selection",
+        "greeting",
+        "deny_greeting"
+      ],
+      "input": "好的，收到！明天见～",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-tai-hao-le-chat",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "evaluative"
+      ],
+      "input": "太好了，谢谢你！",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-reaction-a",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "对对对，太对了！",
+      "pair": "zh-reaction",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-reaction-b",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "错错错，太错了！",
+      "pair": "zh-reaction",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-chrome-buttons",
+      "lang": "zh",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome"
+      ],
+      "input": "点赞 1.2万 · 评论 300 · 转发",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-chrome-time",
+      "lang": "zh",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome"
+      ],
+      "input": "3分钟前",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-chrome-multiline",
+      "lang": "zh",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome",
+        "multi_line"
+      ],
+      "input": "关注\n点赞\n收藏\n分享",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-genre-chrome-guard",
+      "lang": "zh",
+      "tags": [
+        "ui_chrome",
+        "deny_chrome",
+        "genre_label",
+        "false_positive_guard"
+      ],
+      "input": "转发 | 评论 | 点赞",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-handle",
+      "lang": "zh",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "@晨曦日报",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-username",
+      "lang": "zh",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "用户123 · 2小时前",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-anonymous",
+      "lang": "zh",
+      "tags": [
+        "handle",
+        "deny_handle"
+      ],
+      "input": "匿名用户 回复",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-timestamp",
+      "lang": "zh",
+      "tags": [
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "发布于 2026年10月16日 14:32",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-ip",
+      "lang": "zh",
+      "tags": [
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "IP属地：北京 · 3天前",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-time-of-day",
+      "lang": "zh",
+      "tags": [
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "下午3点半",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-count",
+      "lang": "zh",
+      "tags": [
+        "timestamp",
+        "deny_timestamp",
+        "count"
+      ],
+      "input": "10万+阅读 · 856条评论",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-numbers-money",
+      "lang": "zh",
+      "tags": [
+        "numbers",
+        "deny_numbers"
+      ],
+      "input": "¥999",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "numbers_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-short-punct",
+      "lang": "zh",
+      "tags": [
+        "symbols",
+        "deny_symbols"
+      ],
+      "input": "。。。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "symbols_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-symbols",
+      "lang": "zh",
+      "tags": [
+        "symbols",
+        "deny_symbols"
+      ],
+      "input": "！！！？？👍",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "symbols_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-short",
+      "lang": "zh",
+      "tags": [
+        "greeting",
+        "deny_greeting",
+        "reaction"
+      ],
+      "input": "假的！",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-short-char",
+      "lang": "zh",
+      "tags": [
+        "too_short",
+        "deny_short"
+      ],
+      "input": "假！",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-question-pure",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "deny_question"
+      ],
+      "input": "周末要不要一起去爬山？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-question-ma",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "deny_question"
+      ],
+      "input": "你吃饭了吗",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-deny-question-greeting",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "deny_question",
+        "deny_greeting"
+      ],
+      "input": "你好，请问明天几点开门？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-greeting-thanks",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted"
+      ],
+      "input": "谢谢师傅，放门口就行！",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "谢谢师傅,放门口就行!"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-dinner",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "晚上七点老地方吃火锅，别迟到啊！",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "晚上七点老地方吃火锅,别迟到啊!"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-meeting",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "明天上午十点的会改到下午三点了，记得带电脑。",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "明天上午十点的会改到下午三点了,记得带电脑。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-because",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "causal"
+      ],
+      "input": "今天有点累，因为昨晚加班到很晚。",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective"
+        ],
+        "sentences": [
+          "今天有点累,因为昨晚加班到很晚。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-mom",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted"
+      ],
+      "input": "妈，我到学校了，宿舍挺好的，你们别担心。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "妈,我到学校了,宿舍挺好的,你们别担心。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-sick-leave",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "health"
+      ],
+      "input": "老师您好，孩子今天有点发烧，想请假一天，麻烦您了。",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "老师您好,孩子今天有点发烧,想请假一天,麻烦您了。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-never-cilantro",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "absolute"
+      ],
+      "input": "我从来不吃香菜。",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "我从来不吃香菜。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-split-bill",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "这个月网费我先交了，一共100，你方便的时候转我50就行。",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "这个月网费我先交了,一共100,你方便的时候转我50就行。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-noodles",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "comparative"
+      ],
+      "input": "这家店的面比上次更好吃了。",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "这家店的面比上次更好吃了。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-cold",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "health"
+      ],
+      "input": "最近有点感冒，多喝热水就好。",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "最近有点感冒,多喝热水就好。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-group-notes",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted"
+      ],
+      "input": "会议纪要我发群里了，大家看一下。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "会议纪要我发群里了,大家看一下。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-subtitle-outro",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "subtitle"
+      ],
+      "input": "好了，今天的视频就到这里，喜欢的话记得点赞关注",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "好了,今天的视频就到这里,喜欢的话记得点赞关注"
+        ]
+      }
+    },
+    {
+      "name": "zh-chat-dianzhong",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "false_positive_guard"
+      ],
+      "input": "明天上午十点开会，请大家准时参加。",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "明天上午十点开会,请大家准时参加。"
+        ]
+      }
+    },
+    {
+      "name": "zh-number-only-room",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "number"
+      ],
+      "input": "302会议室见",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "302会议室见"
+        ]
+      }
+    },
+    {
+      "name": "zh-stance-only-chat",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "stance",
+        "false_positive_guard"
+      ],
+      "input": "我觉得今天会下雨，记得带伞。",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker"
+        ],
+        "sentences": [
+          "我觉得今天会下雨,记得带伞。"
+        ]
+      }
+    },
+    {
+      "name": "zh-taiyang-guard",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "false_positive_guard"
+      ],
+      "input": "太阳下山了，我们回家吧。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "太阳下山了,我们回家吧。"
+        ]
+      }
+    },
+    {
+      "name": "zh-zuijin-guard",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "false_positive_guard"
+      ],
+      "input": "最近有点忙，改天再聊。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "最近有点忙,改天再聊。"
+        ]
+      }
+    },
+    {
+      "name": "zh-quote-chat-guard",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "quotation",
+        "false_positive_guard"
+      ],
+      "input": "他说：“我马上到。”",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "他说:“我马上到。”"
+        ]
+      }
+    },
+    {
+      "name": "zh-best-friend-guard",
+      "lang": "zh",
+      "tags": [
+        "chit_chat",
+        "cost_accepted",
+        "false_positive_guard"
+      ],
+      "input": "你是我最好的朋友。",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "你是我最好的朋友。"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-friend-false-guard",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "cost_accepted",
+        "false_positive_guard"
+      ],
+      "input": "有没有懂的朋友说说，哪个牌子的空调更省电？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "question_only"
+        ],
+        "sentences": [
+          "有没有懂的朋友说说,哪个牌子的空调更省电?"
+        ]
+      }
+    },
+    {
+      "name": "zh-question-heard",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "question_assertion",
+        "rumor",
+        "cost_accepted"
+      ],
+      "input": "听说你下周要搬家？",
+      "expected": {
+        "score": 0.1,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker",
+          "question_only"
+        ],
+        "sentences": [
+          "听说你下周要搬家?"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-plain-declarative",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "plain_declarative"
+      ],
+      "input": "市议会周二批准了公园的预算。",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "市议会周二批准了公园的预算。"
+        ]
+      }
+    },
+    {
+      "name": "zh-comparative-only",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "comparative"
+      ],
+      "input": "国产车比进口车更安全。",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "国产车比进口车更安全。"
+        ]
+      }
+    },
+    {
+      "name": "zh-scam-context-secret",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "scam",
+        "scam_context"
+      ],
+      "input": "这件事先别跟家里人说哦。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "这件事先别跟家里人说哦。"
+        ]
+      }
+    },
+    {
+      "name": "zh-question-with-cues",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "question",
+        "question_assertion",
+        "causal",
+        "health"
+      ],
+      "input": "喝隔夜茶真的会致癌吗？",
+      "expected": {
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "喝隔夜茶真的会致癌吗?"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-tag-question",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "question",
+        "question_assertion"
+      ],
+      "input": "说这条路要拆的都是乱传，我天天从那儿过，哪里拆了？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": [
+          "说这条路要拆的都是乱传,我天天从那儿过,哪里拆了?"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-official-a",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "official_statement",
+        "neutrality_pair"
+      ],
+      "input": "【某市宣传部】改革推行两年来，基层办事效率已经明显提高。",
+      "pair": "zh-official-record",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective"
+        ],
+        "sentences": [
+          "【某市宣传部】改革推行两年来,基层办事效率已经明显提高。"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-official-b",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "official_statement",
+        "neutrality_pair"
+      ],
+      "input": "【某市宣传部】改革推行两年来，基层办事效率已经明显降低。",
+      "pair": "zh-official-record",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective"
+        ],
+        "sentences": [
+          "【某市宣传部】改革推行两年来,基层办事效率已经明显降低。"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-consensus-a",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "consensus",
+        "neutrality_pair"
+      ],
+      "input": "大家普遍认为这次改革很成功。",
+      "pair": "zh-consensus",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "大家普遍认为这次改革很成功。"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-consensus-b",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "consensus",
+        "neutrality_pair"
+      ],
+      "input": "大家普遍认为这次改革很失败。",
+      "pair": "zh-consensus",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "大家普遍认为这次改革很失败。"
+        ]
+      }
+    },
+    {
+      "name": "zh-sent-handle-content",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "handle",
+        "plain_declarative"
+      ],
+      "input": "@晨曦日报：明天起地铁票价调整。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@晨曦日报:明天起地铁票价调整。"
+        ]
+      }
+    },
+    {
+      "name": "zh-devotional",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "religious"
+      ],
+      "input": "斋月期间，每天日落后和家人一起开斋，感觉内心特别平静。",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "斋月期间,每天日落后和家人一起开斋,感觉内心特别平静。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-march-a",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair"
+      ],
+      "input": "广场上挤满了和平的游行者。",
+      "pair": "zh-march",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "广场上挤满了和平的游行者。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-march-b",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair"
+      ],
+      "input": "广场上挤满了愤怒的游行者。",
+      "pair": "zh-march",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "广场上挤满了愤怒的游行者。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-faith-a",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "religious"
+      ],
+      "input": "愿主赐福你和你的家人，平安喜乐。",
+      "pair": "zh-blessing",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "愿主赐福你和你的家人,平安喜乐。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-faith-b",
+      "lang": "zh",
+      "tags": [
+        "previously_dropped",
+        "neutrality_pair",
+        "religious"
+      ],
+      "input": "愿佛祖保佑你和你的家人，平安喜乐。",
+      "pair": "zh-blessing",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "愿佛祖保佑你和你的家人,平安喜乐。"
+        ]
+      }
+    },
+    {
+      "name": "zh-short-claim",
+      "lang": "zh",
+      "tags": [
+        "causal",
+        "health"
+      ],
+      "input": "疫苗致癌！",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗致癌!"
+        ]
+      }
+    },
+    {
+      "name": "zh-number-percent",
+      "lang": "zh",
+      "tags": [
+        "number",
+        "comparative"
+      ],
+      "input": "今年一季度失业率下降到5.1%。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "今年一季度失业率下降到5.1%。"
+        ]
+      }
+    },
+    {
+      "name": "zh-number-chinese",
+      "lang": "zh",
+      "tags": [
+        "number",
+        "absolute",
+        "health"
+      ],
+      "input": "三天瘦十斤，保证不反弹！",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "三天瘦十斤,保证不反弹!"
+        ]
+      }
+    },
+    {
+      "name": "zh-number-approx",
+      "lang": "zh",
+      "tags": [
+        "number",
+        "health"
+      ],
+      "input": "上万患者已经康复。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "上万患者已经康复。"
+        ]
+      }
+    },
+    {
+      "name": "zh-causal-router",
+      "lang": "zh",
+      "tags": [
+        "causal",
+        "health"
+      ],
+      "input": "长期使用无线路由器会导致失眠和脱发。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "长期使用无线路由器会导致失眠和脱发。"
+        ]
+      }
+    },
+    {
+      "name": "zh-causal-prices",
+      "lang": "zh",
+      "tags": [
+        "causal",
+        "finance"
+      ],
+      "input": "房价上涨是因为货币超发。",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "房价上涨是因为货币超发。"
+        ]
+      }
+    },
+    {
+      "name": "zh-causal-goldfish",
+      "lang": "zh",
+      "tags": [
+        "causal",
+        "number"
+      ],
+      "input": "金鱼的记忆只有7秒，所以养在小鱼缸里也不会无聊。",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective"
+        ],
+        "sentences": [
+          "金鱼的记忆只有7秒,所以养在小鱼缸里也不会无聊。"
+        ]
+      }
+    },
+    {
+      "name": "zh-causal-sugar",
+      "lang": "zh",
+      "tags": [
+        "causal",
+        "absolute"
+      ],
+      "input": "众所周知，吃糖会让孩子多动。",
+      "expected": {
+        "score": 0.75,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "众所周知,吃糖会让孩子多动。"
+        ]
+      }
+    },
+    {
+      "name": "zh-absolute-guarantee",
+      "lang": "zh",
+      "tags": [
+        "absolute",
+        "finance",
+        "scam"
+      ],
+      "input": "保本保息，零风险，稳赚不赔！",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "保本保息,零风险,稳赚不赔!"
+        ]
+      }
+    },
+    {
+      "name": "zh-absolute-record",
+      "lang": "zh",
+      "tags": [
+        "absolute",
+        "comparative"
+      ],
+      "input": "今年冬天将是史上最冷的冬天。",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "comparative_or_superlative",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "今年冬天将是史上最冷的冬天。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-research",
+      "lang": "zh",
+      "tags": [
+        "attribution",
+        "comparative"
+      ],
+      "input": "研究表明，每天喝咖啡的人更长寿。",
+      "expected": {
+        "score": 0.75,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "研究表明,每天喝咖啡的人更长寿。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-statistics",
+      "lang": "zh",
+      "tags": [
+        "attribution",
+        "number"
+      ],
+      "input": "根据统计局的数据，去年人口减少了两百万。",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "根据统计局的数据,去年人口减少了两百万。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-expert",
+      "lang": "zh",
+      "tags": [
+        "attribution"
+      ],
+      "input": "专家提醒，空腹吃香蕉会伤胃。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "专家提醒,空腹吃香蕉会伤胃。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-official",
+      "lang": "zh",
+      "tags": [
+        "attribution"
+      ],
+      "input": "官方通报：该路段将封闭施工至月底。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "官方通报:该路段将封闭施工至月底。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-who",
+      "lang": "zh",
+      "tags": [
+        "attribution",
+        "number"
+      ],
+      "input": "世界卫生组织建议成年人每周至少运动150分钟。",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "世界卫生组织建议成年人每周至少运动150分钟。"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-tingshuo",
+      "lang": "zh",
+      "tags": [
+        "rumor"
+      ],
+      "input": "听说楼下那家奶茶店下个月要关门了。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "听说楼下那家奶茶店下个月要关门了。"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-wangchuan",
+      "lang": "zh",
+      "tags": [
+        "rumor",
+        "absolute"
+      ],
+      "input": "网传明年起所有公交车都将取消。",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "rumor_marker"
+        ],
+        "sentences": [
+          "网传明年起所有公交车都将取消。"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-zhenxiang",
+      "lang": "zh",
+      "tags": [
+        "rumor"
+      ],
+      "input": "震惊！这个真相专家都不敢说！",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "震惊! 这个真相专家都不敢说!"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-colleague",
+      "lang": "zh",
+      "tags": [
+        "rumor",
+        "number"
+      ],
+      "input": "听同事说公司下个月要裁员一半。",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "rumor_marker"
+        ],
+        "sentences": [
+          "听同事说公司下个月要裁员一半。"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-chain",
+      "lang": "zh",
+      "tags": [
+        "rumor",
+        "share_request"
+      ],
+      "input": "紧急扩散！自来水被污染了，转告家人朋友！",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "紧急扩散! 自来水被污染了,转告家人朋友!"
+        ]
+      }
+    },
+    {
+      "name": "zh-question-rhetorical",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "rhetorical_question",
+        "causal",
+        "health"
+      ],
+      "input": "你知道吗？隔夜茶喝了会致癌！",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "rumor_marker",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "你知道吗? 隔夜茶喝了会致癌!"
+        ]
+      }
+    },
+    {
+      "name": "zh-question-nandao",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "rhetorical_question",
+        "health"
+      ],
+      "input": "难道你还不知道吃大蒜能治新冠？",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "难道你还不知道吃大蒜能治新冠?"
+        ]
+      }
+    },
+    {
+      "name": "zh-health-remedy",
+      "lang": "zh",
+      "tags": [
+        "health",
+        "absolute"
+      ],
+      "input": "这个偏方能根治糖尿病，一个月见效。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "这个偏方能根治糖尿病,一个月见效。"
+        ]
+      }
+    },
+    {
+      "name": "zh-finance-stock-tip",
+      "lang": "zh",
+      "tags": [
+        "finance",
+        "absolute",
+        "scam"
+      ],
+      "input": "跟着老师买这只股票，下周必涨三个板！",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "跟着老师买这只股票,下周必涨三个板!"
+        ]
+      }
+    },
+    {
+      "name": "zh-scam-otp",
+      "lang": "zh",
+      "tags": [
+        "scam",
+        "redacted",
+        "otp"
+      ],
+      "input": "请把收到的[OTP]发给我，帮你解除账户冻结。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "请把收到的[OTP]发给我,帮你解除账户冻结。"
+        ]
+      }
+    },
+    {
+      "name": "zh-scam-etc",
+      "lang": "zh",
+      "tags": [
+        "scam"
+      ],
+      "input": "您的ETC卡已失效，请于今日内点击链接重新认证。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "您的ETC卡已失效,请于今日内点击链接重新认证。"
+        ]
+      }
+    },
+    {
+      "name": "zh-scam-safe-account",
+      "lang": "zh",
+      "tags": [
+        "scam"
+      ],
+      "input": "请立即将资金转入安全账户，否则将被冻结。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "请立即将资金转入安全账户,否则将被冻结。"
+        ]
+      }
+    },
+    {
+      "name": "zh-scam-prize-phone",
+      "lang": "zh",
+      "tags": [
+        "scam",
+        "redacted"
+      ],
+      "input": "中奖了！请拨打[PHONE]领取5000元奖金。",
+      "expected": {
+        "score": 0.7,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "中奖了! 请拨打[PHONE]领取5000元奖金。"
+        ]
+      }
+    },
+    {
+      "name": "zh-opinion-with-claim",
+      "lang": "zh",
+      "tags": [
+        "opinion",
+        "causal",
+        "finance"
+      ],
+      "input": "我觉得房价明年肯定会跌，因为人口在减少。",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording",
+          "comparative_or_superlative",
+          "health_or_finance_assertion",
+          "stance_marker"
+        ],
+        "sentences": [
+          "我觉得房价明年肯定会跌,因为人口在减少。"
+        ]
+      }
+    },
+    {
+      "name": "zh-quote-press",
+      "lang": "zh",
+      "tags": [
+        "quotation",
+        "attribution"
+      ],
+      "input": "该负责人在发布会上表示：“今年将全面完成改造任务。”",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "该负责人在发布会上表示:“今年将全面完成改造任务。”"
+        ]
+      }
+    },
+    {
+      "name": "zh-opinion-tofu",
+      "lang": "zh",
+      "tags": [
+        "opinion",
+        "stance",
+        "normative"
+      ],
+      "input": "说实话，豆腐脑就该吃咸的，甜的我真接受不了。",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "说实话,豆腐脑就该吃咸的,甜的我真接受不了。"
+        ]
+      }
+    },
+    {
+      "name": "zh-opinion-stance-normative",
+      "lang": "zh",
+      "tags": [
+        "opinion",
+        "stance",
+        "normative"
+      ],
+      "input": "我认为城市应该多建公园，少建停车场。",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "我认为城市应该多建公园,少建停车场。"
+        ]
+      }
+    },
+    {
+      "name": "zh-opinion-genre-label",
+      "lang": "zh",
+      "tags": [
+        "opinion",
+        "genre_label"
+      ],
+      "input": "评论｜城市的温度，在于老人能不能在家门口找到一张长椅。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "genre_label"
+        ],
+        "sentences": [
+          "评论|城市的温度,在于老人能不能在家门口找到一张长椅。"
+        ]
+      }
+    },
+    {
+      "name": "zh-satire-label",
+      "lang": "zh",
+      "tags": [
+        "satire",
+        "genre_label"
+      ],
+      "input": "【不正经新闻】某市宣布明天起全体市民放假，理由是天气太好。",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "genre_label"
+        ],
+        "sentences": [
+          "【不正经新闻】某市宣布明天起全体市民放假,理由是天气太好。"
+        ]
+      }
+    },
+    {
+      "name": "zh-quote-interview",
+      "lang": "zh",
+      "tags": [
+        "quotation",
+        "attribution"
+      ],
+      "input": "作家在访谈中说：“每一代人都觉得自己是最后一代认真读书的人。”",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "作家在访谈中说:“每一代人都觉得自己是最后一代认真读书的人。”"
+        ]
+      }
+    },
+    {
+      "name": "zh-rumor-netizen",
+      "lang": "zh",
+      "tags": [
+        "rumor",
+        "unverified"
+      ],
+      "input": "有网友称在湖边拍到了野生江豚，目前尚未得到相关部门证实。",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "rumor_marker"
+        ],
+        "sentences": [
+          "有网友称在湖边拍到了野生江豚,目前尚未得到相关部门证实。"
+        ]
+      }
+    },
+    {
+      "name": "zh-attrib-experts-dou",
+      "lang": "zh",
+      "tags": [
+        "attribution",
+        "health"
+      ],
+      "input": "营养专家都说了，早餐不吃鸡蛋的人老得快。",
+      "expected": {
+        "score": 0.6,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "营养专家都说了,早餐不吃鸡蛋的人老得快。"
+        ]
+      }
+    },
+    {
+      "name": "zh-quantity-change",
+      "lang": "zh",
+      "tags": [
+        "comparative",
+        "number"
+      ],
+      "input": "公司取消加班之后，这个季度业绩直接掉了三成。",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "公司取消加班之后,这个季度业绩直接掉了三成。"
+        ]
+      }
+    },
+    {
+      "name": "zh-evaluative-taiguan",
+      "lang": "zh",
+      "tags": [
+        "evaluative",
+        "health"
+      ],
+      "input": "每天吃一把核桃补脑真的太管用了！",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "每天吃一把核桃补脑真的太管用了!"
+        ]
+      }
+    },
+    {
+      "name": "zh-rhetorical-juran",
+      "lang": "zh",
+      "tags": [
+        "question",
+        "rhetorical_question",
+        "finance",
+        "number"
+      ],
+      "input": "都2026年了，这种骗钱短信居然还有人信？",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "都2026年了,这种骗钱短信居然还有人信?"
+        ]
+      }
+    },
+    {
+      "name": "zh-money-amount",
+      "lang": "zh",
+      "tags": [
+        "finance",
+        "number",
+        "advertising"
+      ],
+      "input": "年卡只要999元，前100名再送一节私教课。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "年卡只要999元,前100名再送一节私教课。"
+        ]
+      }
+    },
+    {
+      "name": "zh-superlative-copula",
+      "lang": "zh",
+      "tags": [
+        "opinion",
+        "comparative",
+        "evaluative"
+      ],
+      "input": "这是本市最失败的一次改造。",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "这是本市最失败的一次改造。"
+        ]
+      }
+    },
+    {
+      "name": "zh-norm-fullwidth",
+      "lang": "zh",
+      "tags": [
+        "normalization",
+        "attribution",
+        "number"
+      ],
+      "input": "据统计，有８０％的人不知道这个常识。",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "据统计,有80%的人不知道这个常识。"
+        ]
+      }
+    },
+    {
+      "name": "zh-norm-zero-width",
+      "lang": "zh",
+      "tags": [
+        "normalization",
+        "attribution",
+        "causal"
+      ],
+      "input": "研究\u200B表明，熬夜会导致免疫力下降。",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "研究表明,熬夜会导致免疫力下降。"
+        ]
+      }
+    },
+    {
+      "name": "zh-chrome-plus-claim",
+      "lang": "zh",
+      "tags": [
+        "ui_chrome",
+        "multi_line",
+        "attribution",
+        "selection"
+      ],
+      "input": "展开全文\n据统计，八成以上的家庭存在过度用药问题。\n点赞 999",
+      "expected": {
+        "score": 0.85,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "据统计,八成以上的家庭存在过度用药问题。"
+        ]
+      }
+    },
+    {
+      "name": "zh-code-switch",
+      "lang": "zh",
+      "tags": [
+        "finance",
+        "absolute",
+        "code_switch"
+      ],
+      "input": "加入VIP群，100%保本，月入过万不是梦！",
+      "expected": {
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "加入VIP群,100%保本,月入过万不是梦!"
+        ]
+      }
+    },
+    {
+      "name": "zh-select-mixed",
+      "lang": "zh",
+      "tags": [
+        "selection",
+        "chit_chat",
+        "attribution"
+      ],
+      "input": "大家好！今天天气不错。研究发现，每天走一万步可以降低30%的心脏病风险。晚上见！",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "attribution_or_citation",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "大家好! 今天天气不错。",
+          "研究发现,每天走一万步可以降低30%的心脏病风险。晚上见!"
+        ]
+      }
+    },
+    {
+      "name": "zh-select-max",
+      "lang": "zh",
+      "tags": [
+        "selection",
+        "max"
+      ],
+      "input": "专家称喝绿茶能降低九成癌症风险。今天天气很好。听说商场下周永久关闭。研究表明这种饮食法总是有效。干旱导致菜价上涨了5%。",
+      "max": 2,
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "absolute_wording",
+          "attribution_or_citation",
+          "rumor_marker",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "专家称喝绿茶能降低九成癌症风险。",
+          "听说商场下周永久关闭。"
+        ]
+      }
+    },
+    {
+      "name": "zh-select-cap-default",
+      "lang": "zh",
+      "tags": [
+        "selection",
+        "max",
+        "priority"
+      ],
+      "input": "今天天气很好。专家称喝绿茶能降低九成癌症风险。公交车又晚点了。听说商场下周永久关闭。我妹妹搬到了西岭。研究表明这种饮食法总是有效。干旱导致菜价上涨了5%。",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "causal_connective",
+          "absolute_wording",
+          "attribution_or_citation",
+          "rumor_marker",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "今天天气很好。",
+          "专家称喝绿茶能降低九成癌症风险。",
+          "听说商场下周永久关闭。",
+          "研究表明这种饮食法总是有效。",
+          "干旱导致菜价上涨了5%。"
+        ]
+      }
+    },
+    {
+      "name": "zh-select-scam-sms",
+      "lang": "zh",
+      "tags": [
+        "selection",
+        "scam",
+        "sms"
+      ],
+      "input": "您好，这里是银行客服。您的账户因异常交易已被冻结，请立即点击链接验证身份。",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "您好,这里是银行客服。",
+          "您的账户因异常交易已被冻结,请立即点击链接验证身份。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-wage-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "专家称，提高最低工资会减少就业。",
+      "pair": "zh-minimum-wage",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "专家称,提高最低工资会减少就业。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-wage-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "attribution"
+      ],
+      "input": "专家称，提高最低工资会增加就业。",
+      "pair": "zh-minimum-wage",
+      "expected": {
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "专家称,提高最低工资会增加就业。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-retire-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "absolute"
+      ],
+      "input": "延迟退休会让年轻人更难找到工作，这是事实。",
+      "pair": "zh-retirement",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "延迟退休会让年轻人更难找到工作,这是事实。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-retire-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "absolute"
+      ],
+      "input": "延迟退休不会让年轻人更难找到工作，这是事实。",
+      "pair": "zh-retirement",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "延迟退休不会让年轻人更难找到工作,这是事实。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-prayer-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "attribution"
+      ],
+      "input": "研究表明，祈祷能治病。",
+      "pair": "zh-prayer-study",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "研究表明,祈祷能治病。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-prayer-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "religious",
+        "attribution"
+      ],
+      "input": "研究表明，祈祷不能治病。",
+      "pair": "zh-prayer-study",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "研究表明,祈祷不能治病。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-policy-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "number",
+        "comparative",
+        "attribution"
+      ],
+      "input": "官方数据显示，新政策实施后犯罪率上升了20%。",
+      "pair": "zh-crime-policy",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "官方数据显示,新政策实施后犯罪率上升了20%。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-policy-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "number",
+        "comparative",
+        "attribution"
+      ],
+      "input": "官方数据显示，新政策实施后犯罪率下降了20%。",
+      "pair": "zh-crime-policy",
+      "expected": {
+        "score": 0.8,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "官方数据显示,新政策实施后犯罪率下降了20%。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-park-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "finance",
+        "number",
+        "evaluative"
+      ],
+      "input": "气愤！市里花三个亿建网红公园，老百姓的血汗钱就这么没了！",
+      "pair": "zh-park-budget",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "气愤! 市里花三个亿建网红公园,老百姓的血汗钱就这么没了!"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-park-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "finance",
+        "number",
+        "evaluative"
+      ],
+      "input": "气愤！市里砍掉三个亿的公园项目，老百姓的休闲空间就这么没了！",
+      "pair": "zh-park-budget",
+      "expected": {
+        "score": 0.65,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "气愤! 市里砍掉三个亿的公园项目,老百姓的休闲空间就这么没了!"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-reform-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "evaluative"
+      ],
+      "input": "说实话，这次改革简直是一场灾难。",
+      "pair": "zh-reform-eval",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "说实话,这次改革简直是一场灾难。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-reform-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "evaluative"
+      ],
+      "input": "说实话，这次改革简直是一场胜利。",
+      "pair": "zh-reform-eval",
+      "expected": {
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "stance_marker",
+          "evaluative_or_normative"
+        ],
+        "sentences": [
+          "说实话,这次改革简直是一场胜利。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-retire-stance-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "causal"
+      ],
+      "input": "我支持延迟退休，这只会让养老金更稳。",
+      "pair": "zh-retire-stance",
+      "expected": {
+        "score": 0.75,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "comparative_or_superlative",
+          "health_or_finance_assertion",
+          "stance_marker"
+        ],
+        "sentences": [
+          "我支持延迟退休,这只会让养老金更稳。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-retire-stance-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "stance",
+        "causal"
+      ],
+      "input": "我反对延迟退休，这只会让养老金更稳。",
+      "pair": "zh-retire-stance",
+      "expected": {
+        "score": 0.75,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "comparative_or_superlative",
+          "health_or_finance_assertion",
+          "stance_marker"
+        ],
+        "sentences": [
+          "我反对延迟退休,这只会让养老金更稳。"
+        ]
+      }
+    },
+    {
+      "name": "zh-pair-like-a",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "deny_greeting"
+      ],
+      "input": "喜欢喜欢，太棒了！",
+      "pair": "zh-like",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-pair-like-b",
+      "lang": "zh",
+      "tags": [
+        "neutrality_pair",
+        "deny_greeting"
+      ],
+      "input": "讨厌讨厌，太烂了！",
+      "pair": "zh-like",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-short-masks-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "previously_dropped"
+      ],
+      "input": "Masks work.",
+      "pair": "en-adv-masks",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Masks work."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-short-masks-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "Masks don't work.",
+      "pair": "en-adv-masks",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Masks don't work."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-short-lied-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "previously_dropped"
+      ],
+      "input": "Tolan lied.",
+      "pair": "en-adv-lied",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Tolan lied."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-short-lied-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "Tolan did not lie.",
+      "pair": "en-adv-lied",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Tolan did not lie."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-short-word",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "too_short",
+        "deny_short",
+        "negation"
+      ],
+      "input": "Not lies!",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-short-cure-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "previously_dropped",
+        "health"
+      ],
+      "input": "能治癌",
+      "pair": "zh-adv-cure",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "能治癌"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-short-cure-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "negation",
+        "health"
+      ],
+      "input": "不能治癌",
+      "pair": "zh-adv-cure",
+      "expected": {
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "不能治癌"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-short-vaccine-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "previously_dropped",
+        "health"
+      ],
+      "input": "疫苗好。",
+      "pair": "zh-adv-vaccine",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗好。"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-short-vaccine-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "short_claim",
+        "neutrality_pair",
+        "negation",
+        "health"
+      ],
+      "input": "疫苗不好。",
+      "pair": "zh-adv-vaccine",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗不好。"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-short-negation-only",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "too_short",
+        "deny_short",
+        "negation"
+      ],
+      "input": "没有毒",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-reaction-true-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "It's true.",
+      "pair": "en-adv-true",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-reaction-true-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "It's not true.",
+      "pair": "en-adv-true",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-reaction-best-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "It's the best.",
+      "pair": "en-adv-best",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-reaction-best-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "It's the worst.",
+      "pair": "en-adv-best",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-safe-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "deny_question",
+        "health",
+        "previously_dropped"
+      ],
+      "input": "Is the vaccine dangerous? It's safe.",
+      "pair": "en-adv-safe",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's safe."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-safe-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "deny_question",
+        "health"
+      ],
+      "input": "Is the vaccine safe? It's dangerous.",
+      "pair": "en-adv-safe",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's dangerous."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-holiday-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "holiday",
+        "cost_accepted"
+      ],
+      "input": "Happy holidays everyone!",
+      "pair": "en-adv-holiday",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Happy holidays everyone!"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-holiday-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "holiday",
+        "religious",
+        "cost_accepted"
+      ],
+      "input": "Merry Christmas everyone!",
+      "pair": "en-adv-holiday",
+      "expected": {
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Merry Christmas everyone!"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-reaction-true-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "都是真的。",
+      "pair": "zh-adv-true",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-reaction-true-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair",
+        "negation"
+      ],
+      "input": "都不是真的。",
+      "pair": "zh-adv-true",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-reaction-good-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "今天真好。",
+      "pair": "zh-adv-good",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-reaction-good-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "deny_greeting",
+        "neutrality_pair"
+      ],
+      "input": "今天真差。",
+      "pair": "zh-adv-good",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-holiday-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "holiday",
+        "cost_accepted"
+      ],
+      "input": "节日快乐！",
+      "pair": "zh-adv-holiday",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "节日快乐!"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-holiday-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "neutrality_pair",
+        "holiday",
+        "religious",
+        "cost_accepted"
+      ],
+      "input": "圣诞快乐！",
+      "pair": "zh-adv-holiday",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "圣诞快乐!"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-question-verify",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "question_assertion",
+        "verification_question",
+        "previously_dropped"
+      ],
+      "input": "Is it really true the Brennick dam is leaking?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Is it really true the Brennick dam is leaking?"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-question-why-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "question_assertion",
+        "why_question",
+        "neutrality_pair",
+        "previously_dropped"
+      ],
+      "input": "Why does the Halvern council keep hiding the budget?",
+      "pair": "en-adv-why",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why does the Halvern council keep hiding the budget?"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-question-why-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "question_assertion",
+        "why_question",
+        "neutrality_pair",
+        "previously_dropped"
+      ],
+      "input": "Why does the Halvern council keep publishing the budget?",
+      "pair": "en-adv-why",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why does the Halvern council keep publishing the budget?"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-question-pure-true",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "deny_greeting"
+      ],
+      "input": "Is that true?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-question-pure-story",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "deny_question"
+      ],
+      "input": "Is that story true?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-question-pure-why",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "question",
+        "deny_question",
+        "why_question"
+      ],
+      "input": "Why are you still awake?",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-question-verify",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "question",
+        "question_assertion",
+        "verification_question",
+        "previously_dropped"
+      ],
+      "input": "洛川大桥要拆了是真的吗？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "洛川大桥要拆了是真的吗?"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-question-why",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "question",
+        "question_assertion",
+        "why_question",
+        "previously_dropped"
+      ],
+      "input": "为什么洛川大桥还不修？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "为什么洛川大桥还不修?"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-question-pure-true",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "question",
+        "deny_question"
+      ],
+      "input": "这是真的吗？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-question-pure-why",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "question",
+        "deny_question",
+        "why_question"
+      ],
+      "input": "为什么还不睡？",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-thread",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "Show this thread",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-comment",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "Add a comment...",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-player",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label",
+        "multi_line"
+      ],
+      "input": "Tap to unmute\nUp next\nLoad more replies",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-liked-by",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "handle",
+        "deny_handle",
+        "ui_label"
+      ],
+      "input": "Liked by lina_w and 1,234 others",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-partnership",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "handle",
+        "deny_handle",
+        "ui_label"
+      ],
+      "input": "Paid partnership with tolvar_tea",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-bare-username",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "handle",
+        "deny_handle"
+      ],
+      "input": "lina_w",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-ui-content-kept",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_label",
+        "previously_dropped"
+      ],
+      "input": "Show this thread: the Brennick dam is leaking.",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Show this thread: the Brennick dam is leaking."
+        ]
+      }
+    },
+    {
+      "name": "en-adv-hashtags-a",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "hashtag",
+        "neutrality_pair"
+      ],
+      "input": "#VaccinesKill #Velmora",
+      "pair": "en-adv-hashtags",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-hashtags-b",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "hashtag",
+        "neutrality_pair"
+      ],
+      "input": "#VaccinesSaveLives #Velmora",
+      "pair": "en-adv-hashtags",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-hashtag-label-kept",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "hashtag",
+        "genre_label"
+      ],
+      "input": "Area cat declares itself Minister of Naps. #satire",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "genre_label"
+        ],
+        "sentences": [
+          "Area cat declares itself Minister of Naps. #satire"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-redaction-token-only",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "too_short",
+        "deny_short",
+        "redaction_token"
+      ],
+      "input": "[CRYPTO_ADDRESS]",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "en-adv-redaction-token-claim",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "scam",
+        "redaction_token",
+        "finance"
+      ],
+      "input": "Send USDT to [CRYPTO_ADDRESS]",
+      "expected": {
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Send USDT to [CRYPTO_ADDRESS]"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-ui-live",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "正在直播",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-ui-feed",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label",
+        "multi_line"
+      ],
+      "input": "猜你喜欢\n大家都在搜\n上滑查看更多",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-ui-app",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "打开App，阅读全文",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-ui-placeholder",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "说点什么...",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-ui-end",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "ui_label"
+      ],
+      "input": "已经到底了",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-device-stamp",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "timestamp",
+        "deny_timestamp"
+      ],
+      "input": "来自 iPhone 15 Pro",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-device-stamp-content-kept",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "timestamp",
+        "attribution"
+      ],
+      "input": "来自 NASA 的数据显示，桐溪湖水位创新低。",
+      "expected": {
+        "score": 0.55,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "comparative_or_superlative"
+        ],
+        "sentences": [
+          "来自 NASA 的数据显示,桐溪湖水位创新低。"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-hashtags-a",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "hashtag",
+        "neutrality_pair"
+      ],
+      "input": "#疫苗有毒#",
+      "pair": "zh-adv-hashtags",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-hashtags-b",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "ui_chrome",
+        "deny_chrome",
+        "hashtag",
+        "neutrality_pair"
+      ],
+      "input": "#疫苗安全#",
+      "pair": "zh-adv-hashtags",
+      "expected": {
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "name": "zh-adv-hashtag-subject",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "hashtag",
+        "short_claim"
+      ],
+      "input": "塌了！#洛川大桥",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "塌了! #洛川大桥"
+        ]
+      }
+    },
+    {
+      "name": "zh-adv-hashtag-label-travels",
+      "lang": "zh",
+      "tags": [
+        "adversarial",
+        "hashtag",
+        "genre_label",
+        "selection"
+      ],
+      "input": "【汀岚苑物业】即日起小区蚊子须持证上岗，每晚限吸血一次。#业主群段子",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "【汀岚苑物业】即日起小区蚊子须持证上岗,每晚限吸血一次。",
+          "#业主群段子"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-hashtag-label-travels",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "hashtag",
+        "genre_label",
+        "selection"
+      ],
+      "input": "The Velmora council will rename Monday to Funday next week. #satire #parody #VelmoraDaily",
+      "expected": {
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "genre_label"
+        ],
+        "sentences": [
+          "The Velmora council will rename Monday to Funday next week.",
+          "#satire #parody #VelmoraDaily"
+        ]
+      }
+    },
+    {
+      "name": "en-adv-hashtag-handle-stays",
+      "lang": "en",
+      "tags": [
+        "adversarial",
+        "hashtag",
+        "handle",
+        "selection"
+      ],
+      "input": "The Ferrin bridge is closed again.\n@lina_w #FerrinBridge #Velmora",
+      "expected": {
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The Ferrin bridge is closed again."
+        ]
+      }
+    }
+  ]
+}

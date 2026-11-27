@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Collapsed reading notification (nudge or scam alert), inside the system's DecoratedCustomViewStyle (Android 12+:
+  at most 48 dp). Line 1: which item (app · excerpt of the redacted text); line 2: the problems found (or the scam
+  reasons); right: a small label ("存疑" / "Unverified", "疑似诈骗" / "Possible scam") followed by the score as a large
+  number. System notification text styles and colors only (TextAppearance.Compat.Notification.*: they follow the
+  notification theme, light and dark). The score block is read as one item: "存疑 82 分，满分 100".
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/cf_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Title" />
+
+        <TextView
+            android:id="@+id/cf_summary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/cf_score_block"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:baselineAligned="true"
+        android:focusable="true"
+        android:importantForAccessibility="yes"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/cf_score_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Info" />
+
+        <TextView
+            android:id="@+id/cf_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Compat.Notification.Title"
+            android:textSize="@dimen/cf_notification_score_collapsed" />
+    </LinearLayout>
+</LinearLayout>

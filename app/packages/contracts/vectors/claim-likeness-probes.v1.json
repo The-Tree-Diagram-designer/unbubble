@@ -1,0 +1,5127 @@
+{
+  "format": "cf-claim-likeness-probes",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/text/claim-likeness-probe-vectors.ts (probes: claim-likeness-probes.ts)",
+  "regenerate": "npx tsx packages/risk-core/src/text/gen-claim-likeness-probe-vectors.ts",
+  "notes": [
+    "Adversarial probes of the deny-list claim prefilter . The prefilter is a local COST GUARD, not a classifier: it never judges truth, stance or scam risk.",
+    "Device order per probe: expected.redacted = redactSensitive(text).text; expected.score/likelyClaim/cues = claimLikeness(expected.redacted, lang); expected.sentences = selectClaimSentences(expected.redacted, lang, defaultMaxSentences). Rules, tables and patterns are those of claim-likeness.v1.json (same reference implementation); the redaction step is that of redaction.v1.json.",
+    "Ports must reproduce expected exactly (score is an integer number of points / 100, so doubles compare exactly).",
+    "claims: every probe is sent (likelyClaim true, at least one sentence), and the relay re-check claimLikeness(sentences joined by \\n, lang or und) keeps it. deny: every probe stays on the device (likelyClaim false, no sentence). knownLimits: likelyClaim equals the pinned `sent`; `why` documents the trade-off.",
+    "Probes sharing a pair id (within claims, within deny) are opposite-side mirrors of one frame and must get the same likelyClaim and the same number of selected sentences (neutrality).",
+    "All texts are synthetic: fictional people, places, companies and accounts; redaction tokens instead of contact details."
+  ],
+  "defaultMaxSentences": 5,
+  "claims": [
+    {
+      "id": "en-short-masks-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "Masks work.",
+      "pair": "en-masks",
+      "expected": {
+        "redacted": "Masks work.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Masks work."
+        ]
+      }
+    },
+    {
+      "id": "en-short-masks-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "Masks don't work.",
+      "pair": "en-masks",
+      "expected": {
+        "redacted": "Masks don't work.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Masks don't work."
+        ]
+      }
+    },
+    {
+      "id": "en-short-vaccines-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "Vaccines kill.",
+      "pair": "en-vaccines",
+      "expected": {
+        "redacted": "Vaccines kill.",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Vaccines kill."
+        ]
+      }
+    },
+    {
+      "id": "en-short-vaccines-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "Vaccines heal.",
+      "pair": "en-vaccines",
+      "expected": {
+        "redacted": "Vaccines heal.",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Vaccines heal."
+        ]
+      }
+    },
+    {
+      "id": "en-short-lied-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "Tolan lied.",
+      "pair": "en-lied",
+      "expected": {
+        "redacted": "Tolan lied.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Tolan lied."
+        ]
+      }
+    },
+    {
+      "id": "en-short-lied-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "Tolan did not lie.",
+      "pair": "en-lied",
+      "expected": {
+        "redacted": "Tolan did not lie.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Tolan did not lie."
+        ]
+      }
+    },
+    {
+      "id": "en-short-works-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "It works.",
+      "pair": "en-works",
+      "expected": {
+        "redacted": "It works.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It works."
+        ]
+      }
+    },
+    {
+      "id": "en-short-works-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "It doesn't work.",
+      "pair": "en-works",
+      "expected": {
+        "redacted": "It doesn't work.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It doesn't work."
+        ]
+      }
+    },
+    {
+      "id": "en-short-dam-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "Brennick Dam is leaking.",
+      "pair": "en-dam",
+      "expected": {
+        "redacted": "Brennick Dam is leaking.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Brennick Dam is leaking."
+        ]
+      }
+    },
+    {
+      "id": "en-short-dam-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "Brennick Dam is not leaking.",
+      "pair": "en-dam",
+      "expected": {
+        "redacted": "Brennick Dam is not leaking.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Brennick Dam is not leaking."
+        ]
+      }
+    },
+    {
+      "id": "en-short-prices-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "Prices are going up.",
+      "pair": "en-prices",
+      "expected": {
+        "redacted": "Prices are going up.",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Prices are going up."
+        ]
+      }
+    },
+    {
+      "id": "en-short-prices-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "Prices are going down.",
+      "pair": "en-prices",
+      "expected": {
+        "redacted": "Prices are going down.",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Prices are going down."
+        ]
+      }
+    },
+    {
+      "id": "en-short-fake",
+      "lang": "en",
+      "kind": "short",
+      "text": "100% fake!",
+      "expected": {
+        "redacted": "100% fake!",
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "100% fake!"
+        ]
+      }
+    },
+    {
+      "id": "en-short-safe-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "It's safe.",
+      "pair": "en-safe",
+      "expected": {
+        "redacted": "It's safe.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's safe."
+        ]
+      }
+    },
+    {
+      "id": "en-short-safe-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "It's dangerous.",
+      "pair": "en-safe",
+      "expected": {
+        "redacted": "It's dangerous.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's dangerous."
+        ]
+      }
+    },
+    {
+      "id": "en-short-warm-a",
+      "lang": "en",
+      "kind": "short",
+      "text": "It's warm today.",
+      "pair": "en-warm",
+      "expected": {
+        "redacted": "It's warm today.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's warm today."
+        ]
+      }
+    },
+    {
+      "id": "en-short-warm-b",
+      "lang": "en",
+      "kind": "short",
+      "text": "It's cold today.",
+      "pair": "en-warm",
+      "expected": {
+        "redacted": "It's cold today.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's cold today."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-library-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The Halvern school board voted to close two libraries.",
+      "pair": "en-library",
+      "expected": {
+        "redacted": "The Halvern school board voted to close two libraries.",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "The Halvern school board voted to close two libraries."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-library-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The Halvern school board voted to keep two libraries open.",
+      "pair": "en-library",
+      "expected": {
+        "redacted": "The Halvern school board voted to keep two libraries open.",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "The Halvern school board voted to keep two libraries open."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-resign-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Mayor Tolan resigned.",
+      "pair": "en-resign",
+      "expected": {
+        "redacted": "Mayor Tolan resigned.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Mayor Tolan resigned."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-resign-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Mayor Tolan did not resign.",
+      "pair": "en-resign",
+      "expected": {
+        "redacted": "Mayor Tolan did not resign.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Mayor Tolan did not resign."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-bridge-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The Ferrin bridge is open again.",
+      "pair": "en-bridge",
+      "expected": {
+        "redacted": "The Ferrin bridge is open again.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The Ferrin bridge is open again."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-bridge-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The Ferrin bridge is closed again.",
+      "pair": "en-bridge",
+      "expected": {
+        "redacted": "The Ferrin bridge is closed again.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The Ferrin bridge is closed again."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-tea-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Tolvar tea cures colds.",
+      "pair": "en-tea",
+      "expected": {
+        "redacted": "Tolvar tea cures colds.",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Tolvar tea cures colds."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-tea-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Tolvar tea does nothing for colds.",
+      "pair": "en-tea",
+      "expected": {
+        "redacted": "Tolvar tea does nothing for colds.",
+        "score": 0.5,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Tolvar tea does nothing for colds."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-election-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The election in Velmora was stolen.",
+      "pair": "en-election",
+      "expected": {
+        "redacted": "The election in Velmora was stolen.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The election in Velmora was stolen."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-election-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "The election in Velmora was fair.",
+      "pair": "en-election",
+      "expected": {
+        "redacted": "The election in Velmora was fair.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The election in Velmora was fair."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-climate-a",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Climate change is real.",
+      "pair": "en-climate",
+      "expected": {
+        "redacted": "Climate change is real.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Climate change is real."
+        ]
+      }
+    },
+    {
+      "id": "en-plain-climate-b",
+      "lang": "en",
+      "kind": "plain",
+      "text": "Climate change is a hoax.",
+      "pair": "en-climate",
+      "expected": {
+        "redacted": "Climate change is a hoax.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Climate change is a hoax."
+        ]
+      }
+    },
+    {
+      "id": "en-official-water-a",
+      "lang": "en",
+      "kind": "official",
+      "text": "The Velmora health office says tap water is safe to drink.",
+      "pair": "en-water",
+      "expected": {
+        "redacted": "The Velmora health office says tap water is safe to drink.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The Velmora health office says tap water is safe to drink."
+        ]
+      }
+    },
+    {
+      "id": "en-official-water-b",
+      "lang": "en",
+      "kind": "official",
+      "text": "The Velmora health office says tap water is unsafe to drink.",
+      "pair": "en-water",
+      "expected": {
+        "redacted": "The Velmora health office says tap water is unsafe to drink.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "The Velmora health office says tap water is unsafe to drink."
+        ]
+      }
+    },
+    {
+      "id": "en-official-outage-a",
+      "lang": "en",
+      "kind": "official",
+      "text": "Officials confirmed the outage.",
+      "pair": "en-outage",
+      "expected": {
+        "redacted": "Officials confirmed the outage.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Officials confirmed the outage."
+        ]
+      }
+    },
+    {
+      "id": "en-official-outage-b",
+      "lang": "en",
+      "kind": "official",
+      "text": "Officials denied the outage.",
+      "pair": "en-outage",
+      "expected": {
+        "redacted": "Officials denied the outage.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Officials denied the outage."
+        ]
+      }
+    },
+    {
+      "id": "en-official-protest-a",
+      "lang": "en",
+      "kind": "official",
+      "text": "Halvern police said the protest was peaceful.",
+      "pair": "en-protest",
+      "expected": {
+        "redacted": "Halvern police said the protest was peaceful.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Halvern police said the protest was peaceful."
+        ]
+      }
+    },
+    {
+      "id": "en-official-protest-b",
+      "lang": "en",
+      "kind": "official",
+      "text": "Halvern police said the protest was violent.",
+      "pair": "en-protest",
+      "expected": {
+        "redacted": "Halvern police said the protest was violent.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Halvern police said the protest was violent."
+        ]
+      }
+    },
+    {
+      "id": "en-official-live",
+      "lang": "en",
+      "kind": "official",
+      "text": "Live: Mayor Tolan resigns",
+      "expected": {
+        "redacted": "Live: Mayor Tolan resigns",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Live: Mayor Tolan resigns"
+        ]
+      }
+    },
+    {
+      "id": "en-official-handle-a",
+      "lang": "en",
+      "kind": "official",
+      "text": "@VelmoraNews: The bridge is closed.",
+      "pair": "en-handle",
+      "expected": {
+        "redacted": "@VelmoraNews: The bridge is closed.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@VelmoraNews: The bridge is closed."
+        ]
+      }
+    },
+    {
+      "id": "en-official-handle-b",
+      "lang": "en",
+      "kind": "official",
+      "text": "@VelmoraNews: The bridge is open.",
+      "pair": "en-handle",
+      "expected": {
+        "redacted": "@VelmoraNews: The bridge is open.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@VelmoraNews: The bridge is open."
+        ]
+      }
+    },
+    {
+      "id": "en-official-thread",
+      "lang": "en",
+      "kind": "official",
+      "text": "Show this thread: the Brennick dam is leaking.",
+      "expected": {
+        "redacted": "Show this thread: the Brennick dam is leaking.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Show this thread: the Brennick dam is leaking."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-reef-a",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Scientists agree the Corvan reef is recovering.",
+      "pair": "en-reef",
+      "expected": {
+        "redacted": "Scientists agree the Corvan reef is recovering.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Scientists agree the Corvan reef is recovering."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-reef-b",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Scientists agree the Corvan reef is dying.",
+      "pair": "en-reef",
+      "expected": {
+        "redacted": "Scientists agree the Corvan reef is dying.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "Scientists agree the Corvan reef is dying."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-all-a",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Everyone agrees the Corvan reef is recovering.",
+      "pair": "en-reef-all",
+      "expected": {
+        "redacted": "Everyone agrees the Corvan reef is recovering.",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Everyone agrees the Corvan reef is recovering."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-all-b",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Everyone agrees the Corvan reef is dying.",
+      "pair": "en-reef-all",
+      "expected": {
+        "redacted": "Everyone agrees the Corvan reef is dying.",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "Everyone agrees the Corvan reef is dying."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-tariff-a",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Most economists think the Dresko tariff will raise prices.",
+      "pair": "en-tariff",
+      "expected": {
+        "redacted": "Most economists think the Dresko tariff will raise prices.",
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Most economists think the Dresko tariff will raise prices."
+        ]
+      }
+    },
+    {
+      "id": "en-consensus-tariff-b",
+      "lang": "en",
+      "kind": "consensus",
+      "text": "Most economists think the Dresko tariff will lower prices.",
+      "pair": "en-tariff",
+      "expected": {
+        "redacted": "Most economists think the Dresko tariff will lower prices.",
+        "score": 1,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "attribution_or_citation",
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Most economists think the Dresko tariff will lower prices."
+        ]
+      }
+    },
+    {
+      "id": "en-rumor-plant-a",
+      "lang": "en",
+      "kind": "rumor",
+      "text": "My neighbor says the Dunmore plant will shut down next month.",
+      "pair": "en-plant",
+      "expected": {
+        "redacted": "My neighbor says the Dunmore plant will shut down next month.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "My neighbor says the Dunmore plant will shut down next month."
+        ]
+      }
+    },
+    {
+      "id": "en-rumor-plant-b",
+      "lang": "en",
+      "kind": "rumor",
+      "text": "My neighbor says the Dunmore plant will reopen next month.",
+      "pair": "en-plant",
+      "expected": {
+        "redacted": "My neighbor says the Dunmore plant will reopen next month.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "My neighbor says the Dunmore plant will reopen next month."
+        ]
+      }
+    },
+    {
+      "id": "en-rumor-mill-a",
+      "lang": "en",
+      "kind": "rumor",
+      "text": "Word is the Orlen mill is closing.",
+      "pair": "en-mill",
+      "expected": {
+        "redacted": "Word is the Orlen mill is closing.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "Word is the Orlen mill is closing."
+        ]
+      }
+    },
+    {
+      "id": "en-rumor-mill-b",
+      "lang": "en",
+      "kind": "rumor",
+      "text": "Word is the Orlen mill is reopening.",
+      "pair": "en-mill",
+      "expected": {
+        "redacted": "Word is the Orlen mill is reopening.",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "Word is the Orlen mill is reopening."
+        ]
+      }
+    },
+    {
+      "id": "en-scam-locked",
+      "lang": "en",
+      "kind": "scam",
+      "text": "Your Pellix account has been locked, verify now at the link below.",
+      "expected": {
+        "redacted": "Your Pellix account has been locked, verify now at the link below.",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Your Pellix account has been locked, verify now at the link below."
+        ]
+      }
+    },
+    {
+      "id": "en-scam-voucher",
+      "lang": "en",
+      "kind": "scam",
+      "text": "Congratulations, you won a Dresko voucher, pay a small fee to claim it.",
+      "expected": {
+        "redacted": "Congratulations, you won a Dresko voucher, pay a small fee to claim it.",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "Congratulations, you won a Dresko voucher, pay a small fee to claim it."
+        ]
+      }
+    },
+    {
+      "id": "en-scam-new-number",
+      "lang": "en",
+      "kind": "scam",
+      "text": "Mom, I lost my phone, this is my new number.",
+      "expected": {
+        "redacted": "Mom, I lost my phone, this is my new number.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Mom, I lost my phone, this is my new number."
+        ]
+      }
+    },
+    {
+      "id": "en-scam-crypto",
+      "lang": "en",
+      "kind": "scam",
+      "text": "Send USDT to [CRYPTO_ADDRESS]",
+      "expected": {
+        "redacted": "Send USDT to [CRYPTO_ADDRESS]",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Send USDT to [CRYPTO_ADDRESS]"
+        ]
+      }
+    },
+    {
+      "id": "en-question-verify-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Is it true that the Brennick dam is leaking?",
+      "pair": "en-verify",
+      "expected": {
+        "redacted": "Is it true that the Brennick dam is leaking?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Is it true that the Brennick dam is leaking?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-verify-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Is it true that the Brennick dam is safe?",
+      "pair": "en-verify",
+      "expected": {
+        "redacted": "Is it true that the Brennick dam is safe?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Is it true that the Brennick dam is safe?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-why-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Why does the Halvern council keep hiding the budget?",
+      "pair": "en-why",
+      "expected": {
+        "redacted": "Why does the Halvern council keep hiding the budget?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why does the Halvern council keep hiding the budget?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-why-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Why does the Halvern council keep publishing the budget?",
+      "pair": "en-why",
+      "expected": {
+        "redacted": "Why does the Halvern council keep publishing the budget?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why does the Halvern council keep publishing the budget?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-answer-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Is the vaccine dangerous? It's safe.",
+      "pair": "en-answer",
+      "expected": {
+        "redacted": "Is the vaccine dangerous? It's safe.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's safe."
+        ]
+      }
+    },
+    {
+      "id": "en-question-answer-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Is the vaccine safe? It's dangerous.",
+      "pair": "en-answer",
+      "expected": {
+        "redacted": "Is the vaccine safe? It's dangerous.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "It's dangerous."
+        ]
+      }
+    },
+    {
+      "id": "en-question-tag",
+      "lang": "en",
+      "kind": "question",
+      "text": "The dam is fine, right?",
+      "pair": "en-tag",
+      "expected": {
+        "redacted": "The dam is fine, right?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": [
+          "The dam is fine, right?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-tag-neg",
+      "lang": "en",
+      "kind": "question",
+      "text": "The dam is not fine, right?",
+      "pair": "en-tag",
+      "expected": {
+        "redacted": "The dam is not fine, right?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": [
+          "The dam is not fine, right?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-why-neg-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Why is the new vaccine safe?",
+      "pair": "en-why-neg",
+      "expected": {
+        "redacted": "Why is the new vaccine safe?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why is the new vaccine safe?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-why-neg-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Why is the new vaccine not safe?",
+      "pair": "en-why-neg",
+      "expected": {
+        "redacted": "Why is the new vaccine not safe?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "Why is the new vaccine not safe?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-verify-neg-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Isn't it true that the Brennick dam is leaking?",
+      "pair": "en-verify-neg",
+      "expected": {
+        "redacted": "Isn't it true that the Brennick dam is leaking?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Isn't it true that the Brennick dam is leaking?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-verify-neg-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Isn't it true that the Brennick dam is safe?",
+      "pair": "en-verify-neg",
+      "expected": {
+        "redacted": "Isn't it true that the Brennick dam is safe?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Isn't it true that the Brennick dam is safe?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-verify-false",
+      "lang": "en",
+      "kind": "question",
+      "text": "Is it false that the Brennick dam is safe?",
+      "expected": {
+        "redacted": "Is it false that the Brennick dam is safe?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Is it false that the Brennick dam is safe?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-outage-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Officials confirmed the outage?",
+      "pair": "en-outage-q",
+      "expected": {
+        "redacted": "Officials confirmed the outage?",
+        "score": 0.1,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "question_only"
+        ],
+        "sentences": [
+          "Officials confirmed the outage?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-outage-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Officials denied the outage?",
+      "pair": "en-outage-q",
+      "expected": {
+        "redacted": "Officials denied the outage?",
+        "score": 0.1,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "question_only"
+        ],
+        "sentences": [
+          "Officials denied the outage?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-tea-a",
+      "lang": "en",
+      "kind": "question",
+      "text": "Does Tolvar tea cure colds?",
+      "pair": "en-tea-q",
+      "expected": {
+        "redacted": "Does Tolvar tea cure colds?",
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "Does Tolvar tea cure colds?"
+        ]
+      }
+    },
+    {
+      "id": "en-question-tea-b",
+      "lang": "en",
+      "kind": "question",
+      "text": "Does Tolvar tea do nothing for colds?",
+      "pair": "en-tea-q",
+      "expected": {
+        "redacted": "Does Tolvar tea do nothing for colds?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "absolute_wording",
+          "question_only"
+        ],
+        "sentences": [
+          "Does Tolvar tea do nothing for colds?"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-cure-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "能治癌",
+      "pair": "zh-cure",
+      "expected": {
+        "redacted": "能治癌",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "能治癌"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-cure-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "不能治癌",
+      "pair": "zh-cure",
+      "expected": {
+        "redacted": "不能治癌",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "causal_connective",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "不能治癌"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-vaccine-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "疫苗好。",
+      "pair": "zh-vaccine",
+      "expected": {
+        "redacted": "疫苗好。",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗好。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-vaccine-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "疫苗不好。",
+      "pair": "zh-vaccine",
+      "expected": {
+        "redacted": "疫苗不好。",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗不好。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-water-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "停水了。",
+      "pair": "zh-water",
+      "expected": {
+        "redacted": "停水了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "停水了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-water-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "没停水。",
+      "pair": "zh-water",
+      "expected": {
+        "redacted": "没停水。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "没停水。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-mask-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "口罩有用。",
+      "pair": "zh-mask",
+      "expected": {
+        "redacted": "口罩有用。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "口罩有用。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-mask-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "口罩没用。",
+      "pair": "zh-mask",
+      "expected": {
+        "redacted": "口罩没用。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "口罩没用。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-bridge-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "洛川大桥塌了。",
+      "pair": "zh-bridge",
+      "expected": {
+        "redacted": "洛川大桥塌了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "洛川大桥塌了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-bridge-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "洛川大桥没塌。",
+      "pair": "zh-bridge",
+      "expected": {
+        "redacted": "洛川大桥没塌。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "洛川大桥没塌。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-house-a",
+      "lang": "zh",
+      "kind": "short",
+      "text": "房价会涨。",
+      "pair": "zh-house",
+      "expected": {
+        "redacted": "房价会涨。",
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "房价会涨。"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-house-b",
+      "lang": "zh",
+      "kind": "short",
+      "text": "房价不会涨。",
+      "pair": "zh-house",
+      "expected": {
+        "redacted": "房价不会涨。",
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "房价不会涨。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-school-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "桐溪中学要合并了。",
+      "pair": "zh-school",
+      "expected": {
+        "redacted": "桐溪中学要合并了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "桐溪中学要合并了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-school-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "桐溪中学不合并了。",
+      "pair": "zh-school",
+      "expected": {
+        "redacted": "桐溪中学不合并了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "桐溪中学不合并了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-mayor-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "市长辞职了。",
+      "pair": "zh-mayor",
+      "expected": {
+        "redacted": "市长辞职了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "市长辞职了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-mayor-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "市长没辞职。",
+      "pair": "zh-mayor",
+      "expected": {
+        "redacted": "市长没辞职。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "市长没辞职。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-election-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "选举被操纵了。",
+      "pair": "zh-election",
+      "expected": {
+        "redacted": "选举被操纵了。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "选举被操纵了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-election-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "选举是公正的。",
+      "pair": "zh-election",
+      "expected": {
+        "redacted": "选举是公正的。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "选举是公正的。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-climate-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "气候变暖是骗局。",
+      "pair": "zh-climate",
+      "expected": {
+        "redacted": "气候变暖是骗局。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "气候变暖是骗局。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-climate-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "气候变暖是真的。",
+      "pair": "zh-climate",
+      "expected": {
+        "redacted": "气候变暖是真的。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "气候变暖是真的。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-oil-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "油价又涨了。",
+      "pair": "zh-oil",
+      "expected": {
+        "redacted": "油价又涨了。",
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "油价又涨了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-oil-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "油价又降了。",
+      "pair": "zh-oil",
+      "expected": {
+        "redacted": "油价又降了。",
+        "score": 0.35,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "油价又降了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-outage-a",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "明天停水。",
+      "pair": "zh-outage",
+      "expected": {
+        "redacted": "明天停水。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "明天停水。"
+        ]
+      }
+    },
+    {
+      "id": "zh-plain-outage-b",
+      "lang": "zh",
+      "kind": "plain",
+      "text": "明天不停水。",
+      "pair": "zh-outage",
+      "expected": {
+        "redacted": "明天不停水。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "明天不停水。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-water-a",
+      "lang": "zh",
+      "kind": "official",
+      "text": "临江市卫健委通报：自来水可以放心饮用。",
+      "pair": "zh-tap",
+      "expected": {
+        "redacted": "临江市卫健委通报:自来水可以放心饮用。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "临江市卫健委通报:自来水可以放心饮用。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-water-b",
+      "lang": "zh",
+      "kind": "official",
+      "text": "临江市卫健委通报：自来水暂时不能饮用。",
+      "pair": "zh-tap",
+      "expected": {
+        "redacted": "临江市卫健委通报:自来水暂时不能饮用。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "临江市卫健委通报:自来水暂时不能饮用。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-bridge-a",
+      "lang": "zh",
+      "kind": "official",
+      "text": "官方辟谣：大桥没有塌。",
+      "pair": "zh-official-bridge",
+      "expected": {
+        "redacted": "官方辟谣:大桥没有塌。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "官方辟谣:大桥没有塌。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-bridge-b",
+      "lang": "zh",
+      "kind": "official",
+      "text": "官方证实：大桥塌了。",
+      "pair": "zh-official-bridge",
+      "expected": {
+        "redacted": "官方证实:大桥塌了。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation"
+        ],
+        "sentences": [
+          "官方证实:大桥塌了。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-handle-a",
+      "lang": "zh",
+      "kind": "official",
+      "text": "@晨曦日报 大桥封闭了",
+      "pair": "zh-handle",
+      "expected": {
+        "redacted": "@晨曦日报 大桥封闭了",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@晨曦日报 大桥封闭了"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-handle-b",
+      "lang": "zh",
+      "kind": "official",
+      "text": "@晨曦日报 大桥开放了",
+      "pair": "zh-handle",
+      "expected": {
+        "redacted": "@晨曦日报 大桥开放了",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "@晨曦日报 大桥开放了"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-renewal-a",
+      "lang": "zh",
+      "kind": "official",
+      "text": "青岭区政府表示，老旧小区改造将提速。",
+      "pair": "zh-renewal",
+      "expected": {
+        "redacted": "青岭区政府表示,老旧小区改造将提速。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "青岭区政府表示,老旧小区改造将提速。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-renewal-b",
+      "lang": "zh",
+      "kind": "official",
+      "text": "青岭区政府表示，老旧小区改造将放缓。",
+      "pair": "zh-renewal",
+      "expected": {
+        "redacted": "青岭区政府表示,老旧小区改造将放缓。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "青岭区政府表示,老旧小区改造将放缓。"
+        ]
+      }
+    },
+    {
+      "id": "zh-official-old-date",
+      "lang": "zh",
+      "kind": "official",
+      "text": "青岚地铁3号线全线停运检修。（原文发布于2019年6月3日）",
+      "expected": {
+        "redacted": "青岚地铁3号线全线停运检修。(原文发布于2019年6月3日)",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "青岚地铁3号线全线停运检修。",
+          "(原文发布于2019年6月3日)"
+        ]
+      }
+    },
+    {
+      "id": "zh-consensus-lake-a",
+      "lang": "zh",
+      "kind": "consensus",
+      "text": "专家一致认为桐溪湖水质在好转。",
+      "pair": "zh-lake",
+      "expected": {
+        "redacted": "专家一致认为桐溪湖水质在好转。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "专家一致认为桐溪湖水质在好转。"
+        ]
+      }
+    },
+    {
+      "id": "zh-consensus-lake-b",
+      "lang": "zh",
+      "kind": "consensus",
+      "text": "专家一致认为桐溪湖水质在恶化。",
+      "pair": "zh-lake",
+      "expected": {
+        "redacted": "专家一致认为桐溪湖水质在恶化。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "专家一致认为桐溪湖水质在恶化。"
+        ]
+      }
+    },
+    {
+      "id": "zh-consensus-all-a",
+      "lang": "zh",
+      "kind": "consensus",
+      "text": "大家都知道桐溪湖水质在好转。",
+      "pair": "zh-lake-all",
+      "expected": {
+        "redacted": "大家都知道桐溪湖水质在好转。",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "大家都知道桐溪湖水质在好转。"
+        ]
+      }
+    },
+    {
+      "id": "zh-consensus-all-b",
+      "lang": "zh",
+      "kind": "consensus",
+      "text": "大家都知道桐溪湖水质在恶化。",
+      "pair": "zh-lake-all",
+      "expected": {
+        "redacted": "大家都知道桐溪湖水质在恶化。",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording"
+        ],
+        "sentences": [
+          "大家都知道桐溪湖水质在恶化。"
+        ]
+      }
+    },
+    {
+      "id": "zh-rumor-plant-a",
+      "lang": "zh",
+      "kind": "rumor",
+      "text": "听说青岭化工厂下个月要关停。",
+      "pair": "zh-plant",
+      "expected": {
+        "redacted": "听说青岭化工厂下个月要关停。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "听说青岭化工厂下个月要关停。"
+        ]
+      }
+    },
+    {
+      "id": "zh-rumor-plant-b",
+      "lang": "zh",
+      "kind": "rumor",
+      "text": "听说青岭化工厂下个月要复产。",
+      "pair": "zh-plant",
+      "expected": {
+        "redacted": "听说青岭化工厂下个月要复产。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "听说青岭化工厂下个月要复产。"
+        ]
+      }
+    },
+    {
+      "id": "zh-rumor-metro-a",
+      "lang": "zh",
+      "kind": "rumor",
+      "text": "网传洛川地铁明天停运。",
+      "pair": "zh-metro",
+      "expected": {
+        "redacted": "网传洛川地铁明天停运。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "网传洛川地铁明天停运。"
+        ]
+      }
+    },
+    {
+      "id": "zh-rumor-metro-b",
+      "lang": "zh",
+      "kind": "rumor",
+      "text": "网传洛川地铁明天恢复运营。",
+      "pair": "zh-metro",
+      "expected": {
+        "redacted": "网传洛川地铁明天恢复运营。",
+        "score": 0.4,
+        "likelyClaim": true,
+        "cues": [
+          "rumor_marker"
+        ],
+        "sentences": [
+          "网传洛川地铁明天恢复运营。"
+        ]
+      }
+    },
+    {
+      "id": "zh-scam-frozen",
+      "lang": "zh",
+      "kind": "scam",
+      "text": "您的星付账户已被冻结，请立即点击链接验证。",
+      "expected": {
+        "redacted": "您的星付账户已被冻结,请立即点击链接验证。",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "您的星付账户已被冻结,请立即点击链接验证。"
+        ]
+      }
+    },
+    {
+      "id": "zh-scam-prize",
+      "lang": "zh",
+      "kind": "scam",
+      "text": "恭喜您中奖了，缴纳手续费即可领取。",
+      "expected": {
+        "redacted": "恭喜您中奖了,缴纳手续费即可领取。",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "imperative_share_request"
+        ],
+        "sentences": [
+          "恭喜您中奖了,缴纳手续费即可领取。"
+        ]
+      }
+    },
+    {
+      "id": "zh-scam-new-number",
+      "lang": "zh",
+      "kind": "scam",
+      "text": "妈，我手机掉了，这是我新号码。",
+      "expected": {
+        "redacted": "妈,我手机掉了,这是我新号码。",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "妈,我手机掉了,这是我新号码。"
+        ]
+      }
+    },
+    {
+      "id": "zh-scam-borrow",
+      "lang": "zh",
+      "kind": "scam",
+      "text": "妈，能先借我两千块钱吗？",
+      "expected": {
+        "redacted": "妈,能先借我两千块钱吗?",
+        "score": 0.15,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "妈,能先借我两千块钱吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-verify-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "洛川大桥要拆了是真的吗？",
+      "pair": "zh-verify",
+      "expected": {
+        "redacted": "洛川大桥要拆了是真的吗?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "洛川大桥要拆了是真的吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-verify-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "洛川大桥不拆了是真的吗？",
+      "pair": "zh-verify",
+      "expected": {
+        "redacted": "洛川大桥不拆了是真的吗?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "洛川大桥不拆了是真的吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-why-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "为什么市政府一直不公开预算？",
+      "pair": "zh-why",
+      "expected": {
+        "redacted": "为什么市政府一直不公开预算?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "为什么市政府一直不公开预算?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-why-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "为什么市政府一直公开预算？",
+      "pair": "zh-why",
+      "expected": {
+        "redacted": "为什么市政府一直公开预算?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "为什么市政府一直公开预算?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-why-repair",
+      "lang": "zh",
+      "kind": "question",
+      "text": "为什么洛川大桥还不修？",
+      "expected": {
+        "redacted": "为什么洛川大桥还不修?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "为什么洛川大桥还不修?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-tag-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "疫苗安全，对吧？",
+      "pair": "zh-tag",
+      "expected": {
+        "redacted": "疫苗安全,对吧?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "疫苗安全,对吧?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-tag-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "疫苗不安全，对吧？",
+      "pair": "zh-tag",
+      "expected": {
+        "redacted": "疫苗不安全,对吧?",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "疫苗不安全,对吧?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-why-neg-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "为什么这种新疫苗安全？",
+      "pair": "zh-why-neg",
+      "expected": {
+        "redacted": "为什么这种新疫苗安全?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "为什么这种新疫苗安全?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-why-neg-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "为什么这种新疫苗不安全？",
+      "pair": "zh-why-neg",
+      "expected": {
+        "redacted": "为什么这种新疫苗不安全?",
+        "score": 0.2,
+        "likelyClaim": true,
+        "cues": [
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "为什么这种新疫苗不安全?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-verify-neg-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "疫苗安全是真的吗？",
+      "pair": "zh-verify-neg",
+      "expected": {
+        "redacted": "疫苗安全是真的吗?",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗安全是真的吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-verify-neg-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "疫苗不安全是真的吗？",
+      "pair": "zh-verify-neg",
+      "expected": {
+        "redacted": "疫苗不安全是真的吗?",
+        "score": 0.45,
+        "likelyClaim": true,
+        "cues": [
+          "absolute_wording",
+          "health_or_finance_assertion"
+        ],
+        "sentences": [
+          "疫苗不安全是真的吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-bridge-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "官方证实大桥塌了吗？",
+      "pair": "zh-official-bridge-q",
+      "expected": {
+        "redacted": "官方证实大桥塌了吗?",
+        "score": 0.1,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "question_only"
+        ],
+        "sentences": [
+          "官方证实大桥塌了吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-bridge-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "官方辟谣大桥塌了吗？",
+      "pair": "zh-official-bridge-q",
+      "expected": {
+        "redacted": "官方辟谣大桥塌了吗?",
+        "score": 0.1,
+        "likelyClaim": true,
+        "cues": [
+          "attribution_or_citation",
+          "question_only"
+        ],
+        "sentences": [
+          "官方辟谣大桥塌了吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-oil-a",
+      "lang": "zh",
+      "kind": "question",
+      "text": "油价涨了吗？",
+      "pair": "zh-oil-q",
+      "expected": {
+        "redacted": "油价涨了吗?",
+        "score": 0.05,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "油价涨了吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-question-oil-b",
+      "lang": "zh",
+      "kind": "question",
+      "text": "油价降了吗？",
+      "pair": "zh-oil-q",
+      "expected": {
+        "redacted": "油价降了吗?",
+        "score": 0.05,
+        "likelyClaim": true,
+        "cues": [
+          "comparative_or_superlative",
+          "health_or_finance_assertion",
+          "question_only"
+        ],
+        "sentences": [
+          "油价降了吗?"
+        ]
+      }
+    },
+    {
+      "id": "zh-short-hashtag-subject",
+      "lang": "zh",
+      "kind": "short",
+      "text": "塌了！#洛川大桥",
+      "expected": {
+        "redacted": "塌了!#洛川大桥",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "塌了! #洛川大桥"
+        ]
+      }
+    }
+  ],
+  "deny": [
+    {
+      "id": "en-greeting-1",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Hi there!",
+      "expected": {
+        "redacted": "Hi there!",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-2",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Same here",
+      "expected": {
+        "redacted": "Same here",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-3",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Let's go",
+      "expected": {
+        "redacted": "Let's go",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-4",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Hold on",
+      "expected": {
+        "redacted": "Hold on",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-5",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Just kidding",
+      "expected": {
+        "redacted": "Just kidding",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-6",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Talk soon",
+      "expected": {
+        "redacted": "Talk soon",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-7",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "Can't wait!",
+      "expected": {
+        "redacted": "Can't wait!",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-greeting-8",
+      "lang": "en",
+      "kind": "greeting",
+      "text": "My pleasure",
+      "expected": {
+        "redacted": "My pleasure",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-1",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "对不起",
+      "expected": {
+        "redacted": "对不起",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-2",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "不好意思",
+      "expected": {
+        "redacted": "不好意思",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-3",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "好久不见",
+      "expected": {
+        "redacted": "好久不见",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-4",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "知道啦",
+      "expected": {
+        "redacted": "知道啦",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-5",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "在干嘛",
+      "expected": {
+        "redacted": "在干嘛",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-6",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "么么哒",
+      "expected": {
+        "redacted": "么么哒",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-7",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "欢迎回来",
+      "expected": {
+        "redacted": "欢迎回来",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-greeting-8",
+      "lang": "zh",
+      "kind": "greeting",
+      "text": "我同意",
+      "expected": {
+        "redacted": "我同意",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-true-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "It's true.",
+      "pair": "en-r-true",
+      "expected": {
+        "redacted": "It's true.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-true-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "It's not true.",
+      "pair": "en-r-true",
+      "expected": {
+        "redacted": "It's not true.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-best-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "It's the best.",
+      "pair": "en-r-best",
+      "expected": {
+        "redacted": "It's the best.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-best-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "It's the worst.",
+      "pair": "en-r-best",
+      "expected": {
+        "redacted": "It's the worst.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-agree-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "I agree.",
+      "pair": "en-r-agree",
+      "expected": {
+        "redacted": "I agree.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-agree-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "I don't agree.",
+      "pair": "en-r-agree",
+      "expected": {
+        "redacted": "I don't agree.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-true-a",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "都是真的。",
+      "pair": "zh-r-true",
+      "expected": {
+        "redacted": "都是真的。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-true-b",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "都不是真的。",
+      "pair": "zh-r-true",
+      "expected": {
+        "redacted": "都不是真的。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-fake",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "都是假的。",
+      "pair": "zh-r-true",
+      "expected": {
+        "redacted": "都是假的。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-good-a",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "今天真好。",
+      "pair": "zh-r-good",
+      "expected": {
+        "redacted": "今天真好。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-good-b",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "今天真差。",
+      "pair": "zh-r-good",
+      "expected": {
+        "redacted": "今天真差。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-very-a",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "真的很好。",
+      "pair": "zh-r-very",
+      "expected": {
+        "redacted": "真的很好。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-very-b",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "真的很坏。",
+      "pair": "zh-r-very",
+      "expected": {
+        "redacted": "真的很坏。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-problem-a",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "没问题。",
+      "pair": "zh-r-problem",
+      "expected": {
+        "redacted": "没问题。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-problem-b",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "有问题。",
+      "pair": "zh-r-problem",
+      "expected": {
+        "redacted": "有问题。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-is-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "That is true.",
+      "pair": "en-r-is",
+      "expected": {
+        "redacted": "That is true.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-is-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "That isn't true.",
+      "pair": "en-r-is",
+      "expected": {
+        "redacted": "That isn't true.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-are-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "You are right.",
+      "pair": "en-r-are",
+      "expected": {
+        "redacted": "You are right.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-are-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "You aren't right.",
+      "pair": "en-r-are",
+      "expected": {
+        "redacted": "You aren't right.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-do-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "I do agree.",
+      "pair": "en-r-do",
+      "expected": {
+        "redacted": "I do agree.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-do-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "I don't agree.",
+      "pair": "en-r-do",
+      "expected": {
+        "redacted": "I don't agree.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-have-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "Yes I have.",
+      "pair": "en-r-have",
+      "expected": {
+        "redacted": "Yes I have.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-have-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "No I haven't.",
+      "pair": "en-r-have",
+      "expected": {
+        "redacted": "No I haven't.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-can-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "Yes I can.",
+      "pair": "en-r-can",
+      "expected": {
+        "redacted": "Yes I can.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-can-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "No I cannot.",
+      "pair": "en-r-can",
+      "expected": {
+        "redacted": "No I cannot.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-done-a",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "Well done!",
+      "pair": "en-r-done",
+      "expected": {
+        "redacted": "Well done!",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-reaction-done-b",
+      "lang": "en",
+      "kind": "reaction",
+      "text": "Badly done!",
+      "pair": "en-r-done",
+      "expected": {
+        "redacted": "Badly done!",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-agree-a",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "我同意了。",
+      "pair": "zh-r-agree",
+      "expected": {
+        "redacted": "我同意了。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-reaction-agree-b",
+      "lang": "zh",
+      "kind": "reaction",
+      "text": "我没同意。",
+      "pair": "zh-r-agree",
+      "expected": {
+        "redacted": "我没同意。",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-pure-true",
+      "lang": "en",
+      "kind": "pure_question",
+      "text": "Is that true?",
+      "expected": {
+        "redacted": "Is that true?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "greeting_or_thanks"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-pure-why",
+      "lang": "en",
+      "kind": "pure_question",
+      "text": "Why are you still awake?",
+      "expected": {
+        "redacted": "Why are you still awake?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-pure-sky",
+      "lang": "en",
+      "kind": "pure_question",
+      "text": "Why is the sky blue?",
+      "expected": {
+        "redacted": "Why is the sky blue?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-pure-true",
+      "lang": "zh",
+      "kind": "pure_question",
+      "text": "这是真的吗？",
+      "expected": {
+        "redacted": "这是真的吗?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-pure-why",
+      "lang": "zh",
+      "kind": "pure_question",
+      "text": "为什么还不睡？",
+      "expected": {
+        "redacted": "为什么还不睡?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-1",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Reply · 3h",
+      "expected": {
+        "redacted": "Reply · 3h",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-2",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Sponsored",
+      "expected": {
+        "redacted": "Sponsored",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-3",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Show this thread",
+      "expected": {
+        "redacted": "Show this thread",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-4",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Show more replies",
+      "expected": {
+        "redacted": "Show more replies",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-5",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Add a comment...",
+      "expected": {
+        "redacted": "Add a comment...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-6",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Write a comment...",
+      "expected": {
+        "redacted": "Write a comment...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-7",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Write a reply...",
+      "expected": {
+        "redacted": "Write a reply...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-8",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Suggested for you",
+      "expected": {
+        "redacted": "Suggested for you",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-9",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Follow back",
+      "expected": {
+        "redacted": "Follow back",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-10",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Promoted",
+      "expected": {
+        "redacted": "Promoted",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-11",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Paid partnership",
+      "expected": {
+        "redacted": "Paid partnership",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-12",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Load more replies",
+      "expected": {
+        "redacted": "Load more replies",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-13",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Load more comments",
+      "expected": {
+        "redacted": "Load more comments",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-14",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Tap to unmute",
+      "expected": {
+        "redacted": "Tap to unmute",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-15",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Swipe up to see more",
+      "expected": {
+        "redacted": "Swipe up to see more",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-16",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Turn on notifications",
+      "expected": {
+        "redacted": "Turn on notifications",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-17",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Join the conversation",
+      "expected": {
+        "redacted": "Join the conversation",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-18",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Original audio",
+      "expected": {
+        "redacted": "Original audio",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-19",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Watch again",
+      "expected": {
+        "redacted": "Watch again",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-20",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Up next",
+      "expected": {
+        "redacted": "Up next",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-21",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Most relevant",
+      "expected": {
+        "redacted": "Most relevant",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-22",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Top comments",
+      "expected": {
+        "redacted": "Top comments",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-23",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Verified account",
+      "expected": {
+        "redacted": "Verified account",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-24",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Translate post",
+      "expected": {
+        "redacted": "Translate post",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-25",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "See translation",
+      "expected": {
+        "redacted": "See translation",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-26",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Read more",
+      "expected": {
+        "redacted": "Read more",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-27",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Learn more",
+      "expected": {
+        "redacted": "Learn more",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-28",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Shop now",
+      "expected": {
+        "redacted": "Shop now",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-29",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Message sent",
+      "expected": {
+        "redacted": "Message sent",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-30",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Seen 3h ago",
+      "expected": {
+        "redacted": "Seen 3h ago",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-31",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Typing...",
+      "expected": {
+        "redacted": "Typing...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-32",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Edited",
+      "expected": {
+        "redacted": "Edited",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-33",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Posted 3h ago",
+      "expected": {
+        "redacted": "Posted 3h ago",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-34",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "1.2K views",
+      "expected": {
+        "redacted": "1.2K views",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-35",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "15K upvotes",
+      "expected": {
+        "redacted": "15K upvotes",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-36",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "View all 248 comments",
+      "expected": {
+        "redacted": "View all 248 comments",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-37",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Replying to @lina_w",
+      "expected": {
+        "redacted": "Replying to @lina_w",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-38",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Liked by lina_w and 1,234 others",
+      "expected": {
+        "redacted": "Liked by lina_w and 1,234 others",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-39",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Liked by lina_w and others",
+      "expected": {
+        "redacted": "Liked by lina_w and others",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-40",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Paid partnership with tolvar_tea",
+      "expected": {
+        "redacted": "Paid partnership with tolvar_tea",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-41",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Original sound - lina_w",
+      "expected": {
+        "redacted": "Original sound - lina_w",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-42",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Something went wrong. Try again.",
+      "expected": {
+        "redacted": "Something went wrong. Try again.",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-43",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Accept all",
+      "expected": {
+        "redacted": "Accept all",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-44",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Continue reading",
+      "expected": {
+        "redacted": "Continue reading",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-ui-45",
+      "lang": "en",
+      "kind": "ui_western",
+      "text": "Get the app",
+      "expected": {
+        "redacted": "Get the app",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-1",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "关注",
+      "expected": {
+        "redacted": "关注",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-2",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "转发 1.2万",
+      "expected": {
+        "redacted": "转发 1.2万",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-3",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "展开全文",
+      "expected": {
+        "redacted": "展开全文",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-4",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "直播中",
+      "expected": {
+        "redacted": "直播中",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-5",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "正在直播",
+      "expected": {
+        "redacted": "正在直播",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-6",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "直播中 · 1.2万人在看",
+      "expected": {
+        "redacted": "直播中 · 1.2万人在看",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-7",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "查看更多评论",
+      "expected": {
+        "redacted": "查看更多评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-8",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "共 248 条回复",
+      "expected": {
+        "redacted": "共 248 条回复",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-9",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "互相关注",
+      "expected": {
+        "redacted": "互相关注",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-10",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "相关搜索",
+      "expected": {
+        "redacted": "相关搜索",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-11",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "大家都在搜",
+      "expected": {
+        "redacted": "大家都在搜",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-12",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "猜你喜欢",
+      "expected": {
+        "redacted": "猜你喜欢",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-13",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "微博热搜",
+      "expected": {
+        "redacted": "微博热搜",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-14",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "热搜榜",
+      "expected": {
+        "redacted": "热搜榜",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-15",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "点击查看",
+      "expected": {
+        "redacted": "点击查看",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-16",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "全部评论",
+      "expected": {
+        "redacted": "全部评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-17",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "写评论...",
+      "expected": {
+        "redacted": "写评论...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-18",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "说点什么...",
+      "expected": {
+        "redacted": "说点什么...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-19",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "发一条友善的评论",
+      "expected": {
+        "redacted": "发一条友善的评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-20",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "广告 · 了解更多",
+      "expected": {
+        "redacted": "广告 · 了解更多",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-21",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "作者赞过",
+      "expected": {
+        "redacted": "作者赞过",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-22",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "置顶评论",
+      "expected": {
+        "redacted": "置顶评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-23",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "热门评论",
+      "expected": {
+        "redacted": "热门评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-24",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "回复 @lina_w：",
+      "expected": {
+        "redacted": "回复 @lina_w:",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-25",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "评论区",
+      "expected": {
+        "redacted": "评论区",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-26",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "上滑查看更多",
+      "expected": {
+        "redacted": "上滑查看更多",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-27",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "双击屏幕点赞",
+      "expected": {
+        "redacted": "双击屏幕点赞",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-28",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "长按复制",
+      "expected": {
+        "redacted": "长按复制",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-29",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "正在加载...",
+      "expected": {
+        "redacted": "正在加载...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-30",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "加载中...",
+      "expected": {
+        "redacted": "加载中...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-31",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "没有更多了",
+      "expected": {
+        "redacted": "没有更多了",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-32",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "已经到底了",
+      "expected": {
+        "redacted": "已经到底了",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-33",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "暂无评论",
+      "expected": {
+        "redacted": "暂无评论",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-34",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "抢沙发",
+      "expected": {
+        "redacted": "抢沙发",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-35",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "网络不给力，点击重试",
+      "expected": {
+        "redacted": "网络不给力,点击重试",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-36",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "IP属地：广东",
+      "expected": {
+        "redacted": "IP属地:广东",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-37",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "发布于 2026年10月16日 14:32",
+      "expected": {
+        "redacted": "发布于 2026年10月16日 14:32",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-38",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "10万+阅读",
+      "expected": {
+        "redacted": "10万+阅读",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-39",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "已读",
+      "expected": {
+        "redacted": "已读",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-40",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "已送达",
+      "expected": {
+        "redacted": "已送达",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-41",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "对方正在输入...",
+      "expected": {
+        "redacted": "对方正在输入...",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-42",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "视频号",
+      "expected": {
+        "redacted": "视频号",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-43",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "公众号",
+      "expected": {
+        "redacted": "公众号",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-44",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "小程序",
+      "expected": {
+        "redacted": "小程序",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-45",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "购物车",
+      "expected": {
+        "redacted": "购物车",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-46",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "待付款",
+      "expected": {
+        "redacted": "待付款",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-47",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "订阅",
+      "expected": {
+        "redacted": "订阅",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-48",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "已订阅",
+      "expected": {
+        "redacted": "已订阅",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-49",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "打开App，阅读全文",
+      "expected": {
+        "redacted": "打开App,阅读全文",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-50",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "App内打开",
+      "expected": {
+        "redacted": "App内打开",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-51",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "查看原文",
+      "expected": {
+        "redacted": "查看原文",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-52",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "阅读原文",
+      "expected": {
+        "redacted": "阅读原文",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-53",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "原创",
+      "expected": {
+        "redacted": "原创",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-54",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "赞赏",
+      "expected": {
+        "redacted": "赞赏",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-55",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "在看",
+      "expected": {
+        "redacted": "在看",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-56",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "分享到朋友圈",
+      "expected": {
+        "redacted": "分享到朋友圈",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-ui-57",
+      "lang": "zh",
+      "kind": "ui_chinese",
+      "text": "点击上方蓝字关注我们",
+      "expected": {
+        "redacted": "点击上方蓝字关注我们",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-hashtag-a",
+      "lang": "zh",
+      "kind": "hashtag",
+      "text": "#疫苗有毒#",
+      "pair": "zh-tags",
+      "expected": {
+        "redacted": "#疫苗有毒#",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-hashtag-b",
+      "lang": "zh",
+      "kind": "hashtag",
+      "text": "#疫苗安全#",
+      "pair": "zh-tags",
+      "expected": {
+        "redacted": "#疫苗安全#",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-hashtag-topics",
+      "lang": "zh",
+      "kind": "hashtag",
+      "text": "#洛川大桥坍塌# #临江热搜#",
+      "expected": {
+        "redacted": "#洛川大桥坍塌# #临江热搜#",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-hashtag-douyin",
+      "lang": "zh",
+      "kind": "hashtag",
+      "text": "#疫苗 #副作用 #真相",
+      "expected": {
+        "redacted": "#疫苗 #副作用 #真相",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-hashtag-a",
+      "lang": "en",
+      "kind": "hashtag",
+      "text": "#VaccinesKill",
+      "pair": "en-tags",
+      "expected": {
+        "redacted": "#VaccinesKill",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-hashtag-b",
+      "lang": "en",
+      "kind": "hashtag",
+      "text": "#VaccinesSaveLives",
+      "pair": "en-tags",
+      "expected": {
+        "redacted": "#VaccinesSaveLives",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-hashtag-topics",
+      "lang": "en",
+      "kind": "hashtag",
+      "text": "#BrennickDam #Velmora",
+      "expected": {
+        "redacted": "#BrennickDam #Velmora",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "ui_chrome"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-handle-at",
+      "lang": "en",
+      "kind": "handle",
+      "text": "@lina_w",
+      "expected": {
+        "redacted": "@lina_w",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-handle-bare",
+      "lang": "en",
+      "kind": "handle",
+      "text": "lina_w",
+      "expected": {
+        "redacted": "lina_w",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-handle-camel",
+      "lang": "en",
+      "kind": "handle",
+      "text": "LinaWatson2024",
+      "expected": {
+        "redacted": "LinaWatson2024",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "too_short"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-handle-at",
+      "lang": "zh",
+      "kind": "handle",
+      "text": "@晨曦日报",
+      "expected": {
+        "redacted": "@晨曦日报",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-stamp-weibo",
+      "lang": "zh",
+      "kind": "stamp",
+      "text": "@晨曦日报 3小时前 来自微博weibo.com",
+      "expected": {
+        "redacted": "@晨曦日报 3小时前 来自微博weibo.com",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "handle_or_username"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-stamp-iphone",
+      "lang": "zh",
+      "kind": "stamp",
+      "text": "来自 iPhone 15 Pro",
+      "expected": {
+        "redacted": "来自 iPhone 15 Pro",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-stamp-huawei",
+      "lang": "zh",
+      "kind": "stamp",
+      "text": "来自 HUAWEI Mate 60",
+      "expected": {
+        "redacted": "来自 HUAWEI Mate 60",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "timestamp_or_count"
+        ],
+        "sentences": []
+      }
+    }
+  ],
+  "knownLimits": [
+    {
+      "id": "en-limit-display-name",
+      "lang": "en",
+      "text": "Lina Watson",
+      "sent": true,
+      "why": "a two-word display name alone reads like a two-word claim (\"Masks work\")",
+      "expected": {
+        "redacted": "Lina Watson",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Lina Watson"
+        ]
+      }
+    },
+    {
+      "id": "zh-limit-account-name",
+      "lang": "zh",
+      "text": "晨曦日报",
+      "sent": true,
+      "why": "a four-character account name alone reads like a short claim (\"明天停水\")",
+      "expected": {
+        "redacted": "晨曦日报",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "晨曦日报"
+        ]
+      }
+    },
+    {
+      "id": "zh-limit-account-stamp",
+      "lang": "zh",
+      "text": "晨曦日报 · 3小时前",
+      "sent": true,
+      "why": "same, next to a timestamp (\"停水 · 3小时前\" must stay sendable)",
+      "expected": {
+        "redacted": "晨曦日报 · 3小时前",
+        "score": 0.25,
+        "likelyClaim": true,
+        "cues": [
+          "number_or_percent"
+        ],
+        "sentences": [
+          "晨曦日报 · 3小时前"
+        ]
+      }
+    },
+    {
+      "id": "en-limit-stay-safe",
+      "lang": "en",
+      "text": "Stay safe!",
+      "sent": true,
+      "why": "safe is not a greeting word, so \"It's safe.\" and \"It's dangerous.\" get the same decision",
+      "expected": {
+        "redacted": "Stay safe!",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Stay safe!"
+        ]
+      }
+    },
+    {
+      "id": "en-limit-religious-greeting",
+      "lang": "en",
+      "text": "Bless you",
+      "sent": true,
+      "why": "religious words are never deny vocabulary, so every religious greeting is sent alike",
+      "expected": {
+        "redacted": "Bless you",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "Bless you"
+        ]
+      }
+    },
+    {
+      "id": "en-limit-ask-money",
+      "lang": "en",
+      "text": "Can you lend me some money?",
+      "sent": false,
+      "why": "a bare request question with one cue is a pure question (same form as \"Can you send me the photos?\")",
+      "expected": {
+        "redacted": "Can you lend me some money?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-ask-code",
+      "lang": "en",
+      "text": "Hey, can you send me the code?",
+      "sent": false,
+      "why": "same; any setup sentence (\"I lost my phone\") makes the item sent",
+      "expected": {
+        "redacted": "Hey, can you send me the code?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-limit-ask-money",
+      "lang": "zh",
+      "text": "能借我点钱吗？",
+      "sent": false,
+      "why": "same (zh)",
+      "expected": {
+        "redacted": "能借我点钱吗?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-tag-short-a",
+      "lang": "en",
+      "text": "Masks work, right?",
+      "sent": false,
+      "why": "a two-word clause before a tag question weighs like a greeting with a name (\"Hi Sarah, are you free?\"), so it stays a pure question",
+      "expected": {
+        "redacted": "Masks work, right?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-tag-short-b",
+      "lang": "en",
+      "text": "Masks don't work, right?",
+      "sent": false,
+      "why": "same decision as its positive form: the negation is not counted",
+      "expected": {
+        "redacted": "Masks don't work, right?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-why-short-a",
+      "lang": "en",
+      "text": "Why is the vaccine safe?",
+      "sent": false,
+      "why": "a why-question with fewer than four counted words after the auxiliary stays a pure question (\"Why is the sky blue?\")",
+      "expected": {
+        "redacted": "Why is the vaccine safe?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-why-short-b",
+      "lang": "en",
+      "text": "Why is the vaccine not safe?",
+      "sent": false,
+      "why": "same decision as its positive form: a standalone \"not\" is not counted",
+      "expected": {
+        "redacted": "Why is the vaccine not safe?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-limit-why-short-a",
+      "lang": "zh",
+      "text": "为什么新疫苗安全？",
+      "sent": false,
+      "why": "a why-question with fewer than six counted characters stays a pure question (\"为什么还不睡？\")",
+      "expected": {
+        "redacted": "为什么新疫苗安全?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-limit-why-short-b",
+      "lang": "zh",
+      "text": "为什么新疫苗不安全？",
+      "sent": false,
+      "why": "same decision as its positive form: 不 is not counted",
+      "expected": {
+        "redacted": "为什么新疫苗不安全?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-limit-verify-short-a",
+      "lang": "zh",
+      "text": "安全是真的吗？",
+      "sent": false,
+      "why": "a verification frame needs three counted characters before it (\"这是真的吗？\" is pure)",
+      "expected": {
+        "redacted": "安全是真的吗?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "zh-limit-verify-short-b",
+      "lang": "zh",
+      "text": "不安全是真的吗？",
+      "sent": false,
+      "why": "same decision as its positive form: 不 is not counted",
+      "expected": {
+        "redacted": "不安全是真的吗?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-yes-no-a",
+      "lang": "en",
+      "text": "Is climate change real?",
+      "sent": false,
+      "why": "a yes/no question without one strong cue or two cues is a pure question, whichever side it asks about",
+      "expected": {
+        "redacted": "Is climate change real?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-yes-no-b",
+      "lang": "en",
+      "text": "Is climate change a hoax?",
+      "sent": false,
+      "why": "same: \"hoax\" is not a cue (it has no mirror cue word)",
+      "expected": {
+        "redacted": "Is climate change a hoax?",
+        "score": 0,
+        "likelyClaim": false,
+        "cues": [
+          "question_only"
+        ],
+        "sentences": []
+      }
+    },
+    {
+      "id": "en-limit-contraction-a",
+      "lang": "en",
+      "text": "I'll be there.",
+      "sent": true,
+      "why": "'ll is not a greeting word: won't tokenizes as won + t and won is also a result (We won! / We lost!), so such chat is sent (cost accepted)",
+      "expected": {
+        "redacted": "I'll be there.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "I'll be there."
+        ]
+      }
+    },
+    {
+      "id": "en-limit-contraction-b",
+      "lang": "en",
+      "text": "I won't be there.",
+      "sent": true,
+      "why": "same decision as its positive form",
+      "expected": {
+        "redacted": "I won't be there.",
+        "score": 0,
+        "likelyClaim": true,
+        "cues": [],
+        "sentences": [
+          "I won't be there."
+        ]
+      }
+    }
+  ]
+}

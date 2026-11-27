@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default UI language: English. Simplified Chinese: values-zh-rCN/strings.xml. Product name: Unbubble; no "protection"
+  / "reading companion" wording. Selective Apps copy matches core/gating/Prompts.kt. No string may claim verification,
+  truth, safety or a legal finding.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">Unbubble</string>
+
+    <!-- Accessibility service (Play policy: this is NOT an accessibility tool; isAccessibilityTool=false). -->
+    <!-- Accessibility service description shown in system settings -->
+    <string name="a11y_service_description">Unbubble uses this service only if you choose Automatic Mode and agree to its disclosure in the app, or set up Wake Apps. Once on, it keeps running in the background, also after the phone restarts, until you pause or stop it in the app; it shows nothing in the status bar. It checks which app is in the foreground (package name, window type and position). During a session it reads visible text only in apps your scope permits: with Chosen apps only, only apps you explicitly allow; with All apps except sensitive, every app except sensitive ones. Banking, payment, crypto, password-manager and authenticator apps and system settings are never read; messaging, SMS and email apps are read only after you confirm each one; reading and literature apps are never read; phone, contacts and system security apps stay excluded unless you allow each one. For images or videos with little readable text it may take a screenshot of only that app window (Android 14 and later) and recognize the text on this device; windows marked secure are never captured and screenshots are never stored. For Wake Apps alone it reads no text. It never reads what you type or password fields. Optional experiment: it can read system live-caption text, never during calls; it never records audio. Everything is processed on this phone: Unbubble has no internet permission and sends nothing. It keeps only the sentences it marks, on this phone, and you can delete them in the app. The marked sentence appears in system notifications. Results are preliminary and not fact-checked. Experimental build.</string>
+
+    <!-- Notification channels -->
+    <string name="channel_status_name">Unbubble status</string>
+    <string name="channel_status_desc">Screen recording mode only: shows that recording and analysis are on, with Pause and Stop. Accessibility mode never shows this notification.</string>
+    <string name="channel_start_name">Start Unbubble</string>
+    <string name="channel_start_desc">Asks you to start a new session when one is needed. Tapping it only opens the app.</string>
+    <!-- Scam alert channel name -->
+    <string name="channel_alerts_name">Scam alerts</string>
+    <!-- Scam alert channel description -->
+    <string name="channel_alerts_desc">Pops up when a post uses clear scam tactics, such as asking for a transfer, a verification code or a password. Preliminary, not a fact-check.</string>
+    <!-- App reading request channel name -->
+    <string name="channel_prompts_name">App reading requests</string>
+    <!-- App reading request channel description -->
+    <string name="channel_prompts_desc">Asks whether Unbubble may read visible text in an app (Chosen apps only).</string>
+
+    <!-- Ongoing status notification -->
+    <string name="status_line">%1$s · %2$s</string>
+    <string name="status_recording_on">Recording: on</string>
+    <string name="status_recording_off">Recording: off</string>
+    <string name="status_analysis_on">Analysis: on</string>
+    <string name="status_analysis_off">Analysis: paused</string>
+    <string name="status_analysis_unavailable">Analysis: model not ready</string>
+    <string name="status_waiting_consent">Waiting for your permission…</string>
+    <string name="status_interrupted">Capture interrupted</string>
+    <string name="status_scope_global">Automatic Mode</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+
+    <!-- Start Protection CTA: opens the app only; the user then taps Start. -->
+    <string name="start_title">Start Unbubble</string>
+    <string name="start_text">Unbubble is not running. Tap to open Unbubble, then tap Start there.</string>
+
+    <!-- Selective Apps prompt -->
+    <string name="prompt_body">Nothing in this app has been read. Monitoring stays off unless you allow it.</string>
+    <string name="prompt_public_title">Unbubble</string>
+    <string name="prompt_public_text">An app monitoring request is waiting. Unlock to review it.</string>
+    <string name="confirm_needed_title">Confirm in Unbubble</string>
+    <string name="confirm_needed_text">This app may show sensitive content. Open Unbubble to review before allowing.</string>
+
+    <!-- Common -->
+    <string name="loading">Loading…</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_agree_continue">Agree and Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_ok">OK</string>
+    <string name="action_add">Add</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_allow">Allow</string>
+    <string name="action_deny">Deny</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_switch">Switch</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_clear">Clear</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_analyze">Analyze</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="cd_stop_session">Stop Unbubble</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Choose a Mode</string>
+    <string name="onboarding_subtitle">Nothing is selected until you choose. You can change this later in Settings.</string>
+    <string name="mode_global_title">Automatic Mode</string>
+    <string name="mode_global_body">With your permission, Unbubble can check visible screen content during an active session, even when another app is open. This can include banking, messages and other sensitive content. Everything is processed on this phone: sensitive details are removed as well as possible before Unbubble’s own model checks the text, and nothing is sent anywhere. Filtering is not guaranteed. You can stop it at any time.</string>
+    <string name="mode_private_title">Private Mode</string>
+    <string name="mode_private_body">No passive screen recording. Analyze only the text, links, images or screenshots you deliberately share.</string>
+    <string name="mode_not_chosen">Not chosen</string>
+    <string name="global_experimental_label">Automatic Mode is experimental on this device</string>
+    <string name="global_experimental_detail">It has not been validated on a real device yet.</string>
+    <string name="global_experimental_joined">%1$s. %2$s</string>
+    <string name="global_unavailable">Automatic Mode is not available on this OS or device. Private Mode and manual analysis remain available.</string>
+    <string name="review_privacy_details">Review Privacy Details</string>
+    <string name="onboarding_choose_first">Choose a mode to continue.</string>
+    <string name="onboarding_private_route">You can always use Private Mode instead, even if you later decline screen sharing.</string>
+
+    <!-- Global Protection disclosure (affirmative consent before MODE_SELECTED global_protection) -->
+    <string name="disclosure_title">Before You Turn On Automatic Mode</string>
+    <string name="disclosure_capture_title">What may be read or captured</string>
+    <string name="disclosure_capture_body">Accessibility mode (default): while a session you started is running, the Unbubble accessibility service reads visible text in the apps your scope permits. Chosen apps only: only apps you allow. All apps except sensitive (you opt in): every app except sensitive ones. Banking, payment, crypto, password-manager and authenticator apps and system settings are never read, in either scope; messaging, SMS and email apps only after you confirm each one; phone, contacts and system security apps stay excluded unless you allow each one. Reading and literature apps (e-books, novels, web fiction, comics, poetry) and literature websites are never read. Keyboards, system dialogs and overlays are not read, and neither is what you type or password fields. Window screenshots: when you stay on an image or video with little readable text, it may take a screenshot of only that app window (Android 14 and later; can be turned off in Settings). Windows that apps mark as secure are never captured. Screen recording mode (optional fallback): Android shares the whole screen with Unbubble, including notifications and, where Android does not hide them, passwords and one-time codes; Android asks every time.</string>
+    <string name="disclosure_local_title">Everything is processed on this phone</string>
+    <string name="disclosure_local_body">Unbubble checks what you read with its own models on this phone. It is not a fact-check and never judges political or other stances. It has no internet permission: it sends nothing anywhere, and there is no server and no account. Screenshots are turned into text on this phone and discarded at once; they are never stored. The text it reads stays in memory only while you are on that screen. So that the same thing is not checked twice, it keeps fingerprints of what it already checked (not the text itself) on this phone for up to 30 days. Daily digest: counts only, computed and kept on this phone. Nothing is uploaded or backed up.</string>
+    <string name="disclosure_kept_title">The sentences it flags, and where they appear</string>
+    <string name="disclosure_kept_body">When Unbubble flags a sentence, it keeps that one sentence, with the app, the time and the reason, in the reminder record on this phone for up to 90 days, then deletes it automatically. It never keeps the rest of what you read. The flagged sentence is also shown in the notification once the phone is unlocked (the lock screen shows only the count). Android keeps it in its notification history, and apps you gave notification access, or a connected watch, may see it. You can delete one entry or everything at any time in the app; uninstalling Unbubble deletes it all. If you tap Look it up, your own browser sends the search words to the search engine you chose; Unbubble itself sends nothing.</string>
+    <string name="disclosure_filter_title">Filtering is best-effort</string>
+    <string name="disclosure_filter_body">Removing sensitive details is best-effort and not guaranteed. Secure windows stay blank or unscanned. In screen recording mode, Android 15 and later hide some notifications, password fields and one-time-code screens, but this is not guaranteed on every device, and other apps may be able to detect that the screen is being recorded. Android may show a reminder that this app can view your screen.</string>
+    <string name="disclosure_stop_title">How to stop or revoke</string>
+    <string name="disclosure_stop_body">Tap Pause or Stop in this app at any time (in screen recording mode also in the status notification and the system screen-sharing indicator). You can switch to Private Mode or revoke this consent in Settings › Privacy; both stop any running session immediately, and revoking also deletes what Unbubble remembers about what it checked. Settings › Delete all local data deletes the reminder record and everything else it keeps.</string>
+    <string name="disclosure_agree_note">Agreeing does not start anything by itself. Unbubble starts when you turn on its accessibility service in the next steps (or tap Start in this app), and then keeps running in the background, also after the phone restarts, until you pause or stop it (you can turn this off in Settings). It shows no permanent notification and nothing in the status bar: status, Pause and Stop are in this app. Screen recording mode never resumes by itself.</string>
+    <string name="disclosure_agree">I understand and agree</string>
+    <string name="disclosure_not_now">Not now</string>
+    <string name="action_use_private_instead">Use Private Mode Instead</string>
+
+    <!-- Global scope (Android only) -->
+    <string name="scope_selective_title">Chosen apps only</string>
+
+    <!-- Selective Apps -->
+    <string name="selective_onboarding_title">Choose Apps to Monitor</string>
+    <string name="selective_onboarding_body">No apps are monitored until you allow them.</string>
+    <string name="app_not_approved">Monitoring is off for this app.</string>
+
+    <!-- Privacy details -->
+    <string name="privacy_details_title">Privacy Details</string>
+    <string name="privacy_private_title">Private Mode</string>
+    <string name="privacy_private_body">Private Mode never records the screen. Only an item you deliberately paste, share or choose is analyzed, one item at a time.</string>
+    <string name="privacy_history_title">What is kept, and for how long</string>
+    <string name="privacy_history_body">The reminder record keeps each flagged sentence with its app, the time and the reason, on this phone, for up to 90 days; then it is deleted automatically. Fingerprints of text that was already checked (not the text) are kept for up to 30 days so that nothing is checked twice. The daily digest keeps counts only. No images and no other text are kept. Nothing is uploaded or backed up. You can delete one entry in the reminder record, or everything in Settings › Delete all local data; uninstalling Unbubble deletes it all.</string>
+    <string name="privacy_no_analytics">There are no analytics, ads or tracking SDKs, and the app has no internet permission. On-device counters (numbers only) never leave the phone.</string>
+    <string name="privacy_not_fact_check">Results are preliminary signals from fixed rules and an on-device model, not a verdict on whether content is true. Not fact-checked.</string>
+    <string name="privacy_build_status">This experimental build has only been compiled and unit-tested. It has not been run on an emulator or a real device.</string>
+
+    <!-- Home / status -->
+    <string name="home_title">Unbubble</string>
+    <string name="home_mode">Mode: %1$s</string>
+    <string name="home_scope_selective">Scope: Chosen apps only (apps you allow)</string>
+    <string name="recording_label">Recording</string>
+    <string name="recording_screen_live">On: the screen is being shared with Unbubble</string>
+    <string name="recording_text_live">On: accessibility mode (visible text in permitted apps; for images or videos, only that app window)</string>
+    <string name="recording_text_paused_companion">Paused: the session is kept, but no screen text is read until you resume</string>
+    <string name="recording_waiting">Waiting for your permission. Nothing is captured yet.</string>
+    <string name="recording_interrupted">Interrupted by the system. Nothing is being captured.</string>
+    <string name="recording_off">Off</string>
+    <string name="recording_unavailable">Unavailable on this OS or device</string>
+    <string name="analysis_label">Analysis</string>
+    <string name="analysis_analyzing">Analyzing visible content</string>
+    <string name="analysis_engine_unavailable">Not analyzing: the on-device model is not ready yet, so nothing is read or checked automatically. The app has no internet access.</string>
+    <string name="analysis_paused_user">Paused by you</string>
+    <string name="analysis_paused_auto">Paused automatically</string>
+    <string name="analysis_auto_scan_off">Off: Auto Scan is turned off</string>
+    <string name="analysis_screen_locked">Paused: screen locked or off</string>
+    <string name="analysis_waiting">Waiting for your permission</string>
+    <string name="analysis_interrupted">Off: session interrupted</string>
+    <string name="analysis_no_session">Off: Unbubble is not running</string>
+    <string name="analysis_private">Off: Private Mode analyzes only what you share</string>
+    <string name="analysis_not_authorized">Off: not authorized</string>
+    <string name="action_start">Start</string>
+    <string name="cd_status_recording">Recording status: %1$s</string>
+    <string name="cd_status_analysis">Analysis status: %1$s</string>
+    <string name="home_alerts_off_note">Automatic Alerts are off: no risk notifications will be shown.</string>
+    <string name="lock_note">On Android 15 and later, Android may end screen sharing when the screen locks. If it does, tap Start again after unlocking.</string>
+    <string name="start_blocked_notifications">Allow notifications first: scam warnings and nudges are shown as notifications (in screen recording mode also the Pause and Stop controls).</string>
+    <string name="start_blocked_disclosure">Review and accept the Automatic Mode disclosure first.</string>
+    <string name="action_allow_notifications">Allow notifications</string>
+    <string name="home_opened_from_cta">Your previous session ended. Tap Start above to begin a new one.</string>
+    <string name="start_outcome_denied">Unbubble did not start because the system permission was not given, so nothing was captured. You can try again, or use Private Mode to analyze only what you choose.</string>
+    <string name="start_outcome_failed">Capture could not be started, so nothing was captured. You can try again, or use Private Mode.</string>
+    <string name="home_private_body">Private Mode: no screen recording. Use Analyze to check text or an image you choose.</string>
+    <string name="home_never_auto_start">Screen recording mode never starts on its own. In accessibility mode, Unbubble resumes by itself after a restart only while \"Keep running after restart\" is on and you did not pause or stop it. A wake app can only resume an automatically paused session or show a Start Unbubble notification.</string>
+
+    <!-- Prominent disclosure immediately before the system permission UI -->
+    <string name="preconsent_capture_title">Start screen recording mode?</string>
+    <string name="preconsent_capture_body">Android will now ask to share your screen with Unbubble. While the session runs, anything on screen, including banking, messages and notifications, may be captured and processed on this phone. If the accessibility service is on, frames from sensitive or not-permitted apps are dropped unread. Screen images are never stored; everything is processed on this phone and nothing is sent anywhere. You can stop at any time.</string>
+    <string name="preconsent_a11y_title">Turn on the accessibility service?</string>
+    <string name="preconsent_a11y_body">Unbubble uses an Android accessibility service. Android Settings opens next: find Unbubble under Accessibility and turn it on, then return here. During the session it reads visible text only in apps your scope permits and, for images or videos with little text, may take screenshots of only that app window (text recognized on this phone, images never stored). It never reads what you type or password fields. Banking, payment, password and authenticator apps and reading or literature apps are never read; messaging and email apps only if you confirmed them. Everything is processed on this phone, after best-effort removal of sensitive details; Unbubble has no internet permission and sends nothing. Results are not fact-checked.</string>
+    <string name="preconsent_a11y_connected_title">Start Unbubble?</string>
+    <string name="preconsent_a11y_connected_body">The Unbubble accessibility service is already on. If you agree, a session starts now: it reads visible text only in apps your scope permits and, for images or videos with little text, may take screenshots of only that app window (text recognized on this phone, images never stored). It never reads what you type or password fields. Banking, payment, password and authenticator apps and reading or literature apps are never read; messaging and email apps only if you confirmed them. Everything is processed on this phone, after best-effort removal of sensitive details; Unbubble has no internet permission and sends nothing. Results are not fact-checked. You can stop at any time.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_mode_section">Mode</string>
+    <string name="settings_mode_switch_note">Switching modes stops any running session and discards anything queued.</string>
+    <string name="dialog_switch_private_title">Switch to Private Mode?</string>
+    <string name="dialog_switch_private_live">This stops the current session now and discards anything queued. Private Mode never records the screen.</string>
+    <string name="dialog_switch_private_idle">Automatic Mode will be turned off. Private Mode never records the screen; manual analysis stays available.</string>
+    <string name="settings_selective_desc">Read only apps you allow. Sensitive apps are excluded by default.</string>
+    <string name="dialog_scope_title">Change the scope?</string>
+    <string name="dialog_scope_body">Changing this stops the current session. Tap Start again to begin a new one.</string>
+    <string name="settings_scanning_section">Scanning and Alerts</string>
+    <string name="settings_auto_scan">Auto Scan</string>
+    <string name="settings_auto_scan_desc">Automatically analyze content you are viewing during a session. With Auto Scan off nothing is analyzed, but the session continues until you tap Stop.</string>
+    <string name="settings_alerts">Automatic Alerts</string>
+    <string name="settings_alerts_desc">Show a scam warning when a post uses clear scam tactics, such as asking you to transfer money or share a code or password. Manual analysis still works with this off.</string>
+    <string name="settings_threshold">Alert threshold: %1$d</string>
+    <string name="settings_threshold_default">Default: 80</string>
+    <string name="settings_threshold_tradeoff">Lower values show more alerts, including more false alarms; higher values show fewer alerts but may miss risky content. The default of 80 favors fewer, more certain warnings. It was kept after a test on 1,000 sample texts whose labels are not yet human-reviewed, so it is not a proven value. Changing it never re-analyzes anything.</string>
+    <string name="cd_threshold_slider">Alert threshold, 0 to 100</string>
+    <string name="grants_empty">No app decisions yet. When you open a new app during a session you may be asked whether to allow it. Nothing is read before you allow.</string>
+    <string name="grants_add_label">Package name, for example com.example.news</string>
+    <string name="grants_add_allow">Allow this app</string>
+    <string name="grants_sensitive_default_note">Banking, payment, crypto, password-manager and authenticator apps can never be allowed. Messaging, SMS and email apps are excluded by default and can only be allowed after an extra confirmation.</string>
+    <string name="grants_selective_off_note">With All apps except sensitive, Allow is not needed, but Deny and Never ask still exclude an app and sensitive apps still need Allow Anyway.</string>
+    <string name="grant_status_allowed">Allowed: visible text is scanned during a session</string>
+    <string name="grant_status_sensitive">Excluded: sensitive app (banking, payments, messages or passwords)</string>
+    <string name="grant_status_denied">Excluded: denied</string>
+    <string name="grant_status_not_now">Excluded: not now</string>
+    <string name="grant_status_never_ask">Excluded: never ask</string>
+    <string name="grant_status_unknown">Not decided: monitoring is off</string>
+    <string name="grant_status_unidentified">Excluded: never scanned (system surface or this app)</string>
+    <string name="grant_sensitive_tag">Sensitive by default</string>
+    <string name="sensitive_confirm_title">This app may show sensitive content</string>
+    <string name="sensitive_confirm_body">Banking, payment, private message or password screens may be read on this phone. Unbubble tries to remove sensitive details before checking text on this phone, but filtering is not guaranteed. Nothing is sent anywhere.</string>
+    <string name="sensitive_confirm_allow">Allow Anyway</string>
+    <string name="settings_wake_title">Wake Apps</string>
+    <string name="settings_wake_desc">Opening one of these apps can resume an automatically paused session or show a Start Unbubble notification. It never starts screen capture by itself.</string>
+    <string name="settings_wake_a11y_note">Wake Apps need the Unbubble accessibility service (Settings › Permissions). It then sees which app is in the foreground: package name and window type only. For Wake Apps alone it reads no text.</string>
+    <string name="wake_empty">No wake apps.</string>
+    <string name="wake_add_label">Package name</string>
+    <string name="settings_permissions_title">Permissions</string>
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_accessibility">Accessibility service</string>
+    <string name="perm_usage_access">Usage access</string>
+    <string name="perm_status_granted">Allowed</string>
+    <string name="perm_status_not_granted">Not allowed</string>
+    <string name="perm_status_connected">On and connected</string>
+    <string name="perm_status_enabled_not_connected">On, not connected yet</string>
+    <string name="perm_status_off">Off</string>
+    <string name="perm_status_not_used">Not used by this build</string>
+    <string name="action_review_permission">Review</string>
+    <string name="cd_review_permission">Review %1$s</string>
+    <string name="guide_disclosure_before">Read this first. Android settings open only after you tap the button below.</string>
+    <string name="guide_notifications_title">Notifications</string>
+    <string name="guide_notifications_body">Unbubble uses notifications for nudges without sound or vibration (when a claim goes further than the evidence it shows; they pop up briefly unless you choose quiet delivery), for preliminary scam warnings (not fact-checked), and to ask you to start or resume Unbubble when needed. Accessibility mode shows no permanent notification; only screen recording mode shows one while it records, with Pause and Stop buttons. A nudge or scam warning names the app and shows the first words of the item, after best-effort removal of sensitive details. While your phone is locked, a nudge shows only “1 nudge”, whatever your lock-screen setting; the whole nudge appears after you unlock. A scam warning shows only “Unbubble · Scam risk alert” while your phone is locked, also whatever your lock-screen setting; the whole warning appears after you unlock (in screen recording mode, once recording runs again: Android may end it when the screen locks).</string>
+    <string name="guide_notifications_request">Allow notifications</string>
+    <string name="guide_notifications_settings">Open notification settings</string>
+    <string name="guide_a11y_title">Accessibility service</string>
+    <string name="guide_a11y_body">Unbubble uses an Android accessibility service only in Automatic Mode: to read visible text in the apps your scope permits (Chosen apps only, or All apps except sensitive) and for Wake Apps. It checks which app is in the foreground (package name, window type and position). During a session, and only in apps your scope permits, it reads visible text on this phone and, for images or videos with little readable text, may take a screenshot of only that app window to recognize text on this phone (never stored; secure windows are never captured). For Wake Apps alone it reads no text. It never reads what you type or password fields, and never reads reading or literature apps. Everything is processed on this phone after best-effort removal of sensitive details; Unbubble has no internet permission and sends nothing. Results are preliminary and not fact-checked. Android may remind you that this app can view your screen. Unbubble is not an accessibility tool for people with disabilities.</string>
+    <string name="guide_a11y_open">Agree and Open Accessibility Settings</string>
+    <string name="guide_restricted_title">If Android says “Restricted setting”</string>
+    <string name="guide_restricted_body">Apps installed outside an app store may be blocked from turning on accessibility. Open App info for Unbubble, tap ⋮ (top right) › Allow restricted settings, confirm, then turn the service on again in Accessibility settings. Unbubble reads only apps your scope permits.</string>
+    <string name="guide_open_app_info">Open App info</string>
+    <string name="guide_usage_title">Usage access</string>
+    <string name="guide_usage_body">Usage access lets an app see which apps you used and when (app names and times, never content). Unbubble could use it only as an optional cross-check of which app is in the foreground. This build does not use it and does not request it, so there is nothing to turn on. If a future build needs it, this screen will explain why before sending you to Settings.</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="action_privacy_details">Privacy Details</string>
+    <string name="action_revoke_consent">Revoke Automatic Mode Consent</string>
+    <string name="dialog_revoke_title">Revoke Automatic Mode consent?</string>
+    <string name="dialog_revoke_body_live">This stops the current session now. You will choose a mode again.</string>
+    <string name="dialog_revoke_body_idle">You will choose a mode again. Nothing is recorded until you choose and start a session.</string>
+    <string name="action_revoke">Revoke</string>
+    <string name="action_delete_history">Delete Local History</string>
+    <string name="dialog_delete_history_title">Delete all history on this device?</string>
+    <string name="dialog_delete_history_body">This removes every entry of the reminder record and of the history, with your feedback. It cannot be undone.</string>
+    <string name="settings_history_note">The reminder record keeps each flagged sentence with its app, time and reason on this phone for up to 90 days. Fingerprints of checked text (no text) are kept for up to 30 days. No images. Nothing is uploaded or backed up.</string>
+    <string name="settings_usage_title">Usage</string>
+    <string name="usage_history_rows">Local history rows: %1$d</string>
+    <string name="usage_manual">Manual analyses requested since the app started: %1$d</string>
+    <string name="usage_auto_observations">Automatic observations since the app started: %1$d</string>
+    <string name="usage_auto_sent">Automatic checks since the app started: %1$d</string>
+    <string name="usage_note">Numbers only, kept on this device and reset when the app restarts. Nothing is uploaded; there are no analytics.</string>
+    <string name="msg_history_deleted">Local history deleted.</string>
+    <string name="msg_invalid_package">Not a valid Android package name.</string>
+    <string name="msg_never_scan_package">This app can never be scanned (system surface or Unbubble itself).</string>
+    <string name="msg_app_not_selectable">This app cannot be monitored. Banking, payment, investment, password, security and system apps are never read.</string>
+    <string name="msg_grants_not_loaded">App decisions are still loading. Try again in a moment.</string>
+    <string name="msg_grant_refused">That change is not allowed.</string>
+    <string name="msg_global_not_accepted">Automatic Mode was not turned on.</string>
+    <string name="settings_about_title">About</string>
+
+    <!-- Manual analysis -->
+    <string name="manual_title">Analyze This Content</string>
+    <string name="manual_intro">Only the item you submit is analyzed. Nothing else on your screen is read.</string>
+    <string name="manual_text_label">Paste or type the text you want to check</string>
+    <string name="manual_truncated">Only the first 10,000 characters are kept.</string>
+    <string name="action_choose_image">Choose a Screenshot or Image</string>
+    <string name="manual_image_selected">Image selected. Text is recognized on this phone only when you tap Check on this phone. The image is not stored or uploaded.</string>
+    <string name="manual_image_shared">Image received from the Share menu. Nothing has been read yet.</string>
+    <string name="manual_text_shared">Text received from the Share menu. It stays on this phone.</string>
+    <string name="action_remove_image">Remove image</string>
+    <string name="action_check_on_device">Check on this phone</string>
+    <string name="manual_reading_image">Reading text from the image on this device…</string>
+    <string name="manual_analyzing">Analyzing…</string>
+    <string name="manual_footer">Preliminary risk check only. Not fact-checked.</string>
+    <string name="result_title">Result</string>
+    <string name="result_suspicion">Checked for signs of a scam · Not fact-checked</string>
+    <string name="headline_potentially_misleading">Potentially misleading claim</string>
+    <string name="headline_possible_scam">Possible scam warning</string>
+    <string name="result_no_fact_check">No independent fact-check performed</string>
+    <string name="result_not_analyzed_no_text">Not analyzed — no accessible text</string>
+    <string name="result_not_ported_body">Nothing left this phone. No independent fact-check performed.</string>
+    <string name="result_not_analyzed">Not analyzed · Not fact-checked</string>
+    <string name="result_image_unreadable">Not analyzed — the image could not be read</string>
+    <string name="result_invalid_input">Not analyzed — this input was not accepted</string>
+    <string name="result_cancelled">Analysis cancelled</string>
+    <string name="result_limitations_title">Limitations</string>
+    <string name="limitation_submitted_text">Only the text you submitted was considered; surrounding context was not available.</string>
+    <string name="limitation_image_ocr">Text was recognized on this device from your image and may be incomplete or misread. The image is not stored or uploaded.</string>
+    <string name="limitation_low_ocr">Recognition quality was low, so words may be missing or wrong.</string>
+    <string name="limitation_truncated">Your input was cut to the first 10,000 characters.</string>
+    <string name="limitation_nothing_sent">Nothing left this phone.</string>
+    <string name="share_target_label">Analyze This Content</string>
+
+    <!-- Reason templates (scoring/strings.ts RISK_REASON_TEMPLATES, en-US) -->
+    <string name="reason_asks_for_money_or_transfer">Asks for money or a transfer</string>
+    <string name="reason_asks_for_password_or_code">Asks for a password or verification code</string>
+    <string name="reason_claims_official_authority">Claims to be an official authority or company</string>
+    <string name="reason_creates_urgency_or_secrecy">Pressures you to act fast or keep it secret</string>
+    <string name="reason_promises_guaranteed_returns">Promises guaranteed or unusually high returns</string>
+    <string name="reason_promises_miracle_cure">Promises a miracle cure or sweeping health benefit</string>
+    <string name="reason_extraordinary_claim_without_evidence">Makes an extraordinary claim without evidence</string>
+    <string name="reason_cites_unverifiable_source">Cites a vague or uncheckable source</string>
+    <string name="reason_context_appears_missing">Important context may be missing</string>
+    <string name="reason_possible_satire_or_quote">May be satire, parody or a quotation</string>
+    <string name="reason_opinion_not_rated">Opinion or viewpoint, not rated</string>
+    <string name="reason_insufficient_text">Not enough text to assess</string>
+    <string name="reason_incomplete_unit">To be continued; not assessed</string>
+    <string name="reason_low_extraction_quality">Text could not be read reliably</string>
+    <string name="reason_model_unavailable">Analysis is unavailable right now</string>
+    <string name="reason_low_model_confidence">The model was unsure, so no score is shown</string>
+    <string name="reason_sensitive_screen_skipped">Skipped because this screen may contain sensitive information</string>
+    <string name="reason_budget_exhausted">Daily analysis limit reached; try again later</string>
+    <string name="reason_no_claim">No claim to assess here</string>
+
+    <!-- Risk categories -->
+    <string name="category_payment_or_transfer_request">Payment or transfer request</string>
+    <string name="category_credential_or_otp_request">Password or code request</string>
+    <string name="category_impersonation">Impersonation</string>
+    <string name="category_urgency_or_secrecy_pressure">Urgency or secrecy pressure</string>
+    <string name="category_guaranteed_investment">Guaranteed-return investment</string>
+    <string name="category_miracle_cure_or_health_misinformation">Miracle cure or health claim</string>
+    <string name="category_unsupported_extraordinary_claim">Extraordinary claim without support</string>
+    <string name="category_misleading_citation">Misleading citation</string>
+    <string name="category_missing_context">Missing context</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_intro">Kept: the time, what was shown, the problems or category, the source, the model version and your feedback. The short excerpt of a shown item stays encrypted on this device for 24 hours, then it is deleted. No other text, no images.</string>
+    <string name="history_empty">No history yet.</string>
+    <string name="history_score">Shown</string>
+    <string name="history_not_rated">Not rated</string>
+    <string name="history_source">Source: %1$s</string>
+    <string name="source_manual">Manual</string>
+    <string name="source_shared">Shared</string>
+    <string name="source_android_screen">Screen (Automatic Mode)</string>
+    <string name="source_ios_screen">Screen (iOS)</string>
+    <string name="source_unknown">Unknown</string>
+    <string name="history_model">Model: %1$s · Rubric: %2$s</string>
+    <string name="history_no_category">No category</string>
+    <string name="history_origin_manual">Manual analysis</string>
+    <string name="history_origin_auto">Automatic</string>
+    <string name="history_unknown_time">Unknown time</string>
+
+    <!-- Capture status, resume CTA -->
+    <string name="status_scope_reading">Accessibility mode</string>
+    <string name="resume_title">Tap to resume</string>
+    <string name="resume_text">Unbubble is not running after a restart. Tap to open Unbubble, then tap Start there. Nothing starts until you do.</string>
+    <string name="tile_recording_label">Start screen recording mode</string>
+    <string name="disclosure_captions_title">Live captions (optional experiment)</string>
+    <string name="disclosure_captions_body">Off by default. If you turn on Android Live Caption and also enable Read system live captions (experimental) in Settings, the caption text shown on screen is read like other visible text, only while the app underneath is permitted and never during phone or voice calls. Live Caption captions whatever audio is playing, so captions of audio from another app playing in the background can be read too. Unbubble never records or receives audio.</string>
+    <string name="disclosure_overlay_title">Overlay labels (experimental, off by default)</string>
+    <string name="disclosure_overlay_body">Only if you turn them on in Settings (with its own confirmation): a small label with fixed wording, such as \"This is an opinion · Not fact-checked\", may appear next to content through the accessibility service. It cannot be tapped, never covers input fields and disappears after a few seconds.</string>
+    <string name="scope_all_apps_title">All apps except sensitive</string>
+    <string name="scope_all_apps_body">Read every app you open during a session except sensitive ones: banking, payment, password-manager and similar apps are never read, and messengers stay excluded unless you confirm each one. This is an explicit opt-in.</string>
+    <string name="settings_scope_title">Scope</string>
+    <string name="dialog_all_apps_title">Read all apps except sensitive?</string>
+    <string name="dialog_all_apps_body">Unbubble will read visible text (and, for images or videos, screenshots of only that app window) in every app you open during a session, except sensitive ones: banking, payment, crypto, password-manager and authenticator apps, reading and literature apps and system settings are never read; messaging and email apps, and phone, contacts and system security apps, stay excluded unless you allow each one. Apps you denied stay excluded. Keyboards, system dialogs and overlays are never read. Everything is processed on this phone; nothing is sent anywhere. You can switch back to Chosen apps only at any time.</string>
+    <string name="settings_capture_title">How Unbubble reads</string>
+    <string name="settings_capture_note">Applies the next time you tap Start. Start always shows what will happen first.</string>
+    <string name="method_reading_title">Accessibility mode (recommended)</string>
+    <string name="method_reading_body">Uses an Android accessibility service: reads visible text in permitted apps and, for images or videos with little text, screenshots of only that app window. Sensitive apps and secure windows stay unscanned.</string>
+    <string name="method_recording_title">Screen recording mode</string>
+    <string name="method_recording_body">Fallback using Android screen sharing, for Android 10 or if you prefer not to use accessibility. Android asks every time and shows a recording indicator; it may end when the screen locks. If the accessibility service is on, frames from sensitive or not-permitted apps are dropped unread.</string>
+    <string name="method_recording_tile_note">You can also add the Quick Settings tile Start screen recording mode. It only opens this app; you still agree before anything starts.</string>
+    <string name="settings_window_shots">Window screenshots for images and videos</string>
+    <string name="settings_window_shots_desc">When you stay on an image or video with little readable text, take a screenshot of only that app window, recognize text on this device and discard the image immediately. Never stored or uploaded. At most one per second.</string>
+    <string name="settings_window_shots_unsupported">Needs Android 14 or later.</string>
+    <string name="settings_live_captions">Read system live captions (experimental)</string>
+    <string name="settings_live_captions_desc">Off by default. Reads the caption text of Android Live Caption while the app underneath is permitted. Paused during calls. Never records audio. Untested on most devices.</string>
+    <string name="settings_live_captions_unsupported">Needs Android 13 or later.</string>
+    <string name="dialog_live_captions_title">Read system live captions?</string>
+    <string name="dialog_live_captions_body">Experimental. If you turn on Android Live Caption, Unbubble will read the caption text shown on screen, only while the app under the captions is permitted by your scope and never during phone or voice calls, to check spoken claims in videos. Live Caption captions whatever audio is playing, so captions of audio from another app playing in the background can be read too. Unbubble never records or receives audio: the system feature creates the captions on your phone. Caption text is handled like other visible text: best-effort redaction, then a check on this phone. Supported caption apps are limited and untested on most devices. Needs Android 13 or later.</string>
+    <string name="action_agree">Agree</string>
+    <string name="home_scope_all_apps">Scope: all apps except sensitive (banking, payment and password apps are never read; messaging apps only if you confirm them)</string>
+    <string name="home_method_reading">Start uses: accessibility mode</string>
+    <string name="home_method_recording">Start uses: screen recording mode (screen sharing)</string>
+    <string name="home_tile_blocked">Screen recording mode cannot start right now.</string>
+    <string name="start_blocked_recording_selective">Screen recording mode shares the whole screen, so it cannot be limited to Chosen apps only. Choose All apps except sensitive, or use accessibility mode.</string>
+    <string name="msg_method_reset_reading">Screen recording mode cannot be limited to chosen apps, so Start now uses accessibility mode.</string>
+    <!-- Nudge channel name -->
+    <string name="channel_nudges_name">Nudges</string>
+    <!-- Nudge channel description -->
+    <string name="channel_nudges_desc">Pops up when a high-stakes claim comes without evidence. Tap it to see which sentence. No sound or vibration. Preliminary, not a fact-check.</string>
+    <!-- Quiet nudge channel name -->
+    <string name="channel_nudges_quiet_name">Nudges (quiet)</string>
+    <!-- Quiet nudge channel description -->
+    <string name="channel_nudges_quiet_desc">Nudges that don\'t pop up come here: they stay in the notification shade, with no pop-up and no sound.</string>
+    <string name="nudge_public_title">1 nudge</string>
+    <!-- A scam alert on the lock screen (title: app_name). -->
+    <string name="alert_public_text">Scam risk alert</string>
+    <!-- Reading notifications and History. -->
+    <string name="notif_unverified_label">Unverified</string>
+    <string name="notif_scam_label">Possible scam</string>
+    <string name="notif_alert_label">Suspicion</string>
+    <string name="notif_score_description" tools:ignore="PluralsCandidate">%1$s %2$d out of 100</string>
+    <string name="notif_fallback_title">%1$s %2$d · %3$s</string>
+    <string name="notif_fallback_title_no_app">%1$s %2$d</string>
+    <string name="notif_item_line">%1$s · %2$s</string>
+    <string name="notif_problems_found">Problems found: %1$s</string>
+    <string name="notif_preliminary">Preliminary estimate · Not fact-checked</string>
+    <string name="notif_preliminary_short">Preliminary estimate</string>
+    <string name="problem_source">Source unclear</string>
+    <string name="problem_numbers">Numbers without context</string>
+    <string name="problem_reasoning">Reasoning leap</string>
+    <string name="problem_emotion">Emotion over evidence</string>
+    <string name="problem_certainty">Too certain</string>
+    <string name="problem_extraordinary">Extraordinary claim</string>
+    <string name="problem_context">Context missing</string>
+    <string name="history_kind_nudge">Nudge</string>
+    <string name="history_kind_label">Label shown</string>
+    <string name="history_kind_analyzed">Analyzed, nothing shown</string>
+    <string name="history_excerpt_note">Excerpt kept only on this device, encrypted, and deleted 24 hours after it was shown.</string>
+    <string name="history_excerpt_deleted">No excerpt: excerpts are kept for 24 hours only.</string>
+    <string name="history_unverified_not_recorded">Not recorded (row from an earlier version).</string>
+    <!-- Onboarding example of a nudge notification (an example item; nothing was read). -->
+    <string name="nudge_preview_app">News app</string>
+    <string name="nudge_preview_excerpt">Studies show this tea cures a…</string>
+    <string name="reconsent_title">Review the updated disclosure</string>
+    <string name="reconsent_needed_note">What Unbubble reads or keeps has changed since you agreed. Nothing is read until you review the updated Automatic Mode disclosure and agree.</string>
+    <string name="action_review_disclosure">Review the updated disclosure</string>
+    <string name="reconsent_text">What Unbubble reads or keeps has changed. Unbubble stays off until you open the app, read the new disclosure, agree and tap Start.</string>
+    <string name="settings_nudges_title">Nudges</string>
+    <string name="settings_instant_nudges">Instant nudges (notification)</string>
+    <string name="settings_instant_nudges_desc">A notification naming the item, the problems found and one question to ask yourself. It pops up briefly at the top of the screen, without sound or vibration, unless you turn off Pop-up nudges in Settings. At most one every 2 minutes and 10 per hour, once per item.</string>
+    <string name="settings_popup_nudges">Pop-up nudges</string>
+    <string name="settings_popup_nudges_desc">On: an instant nudge pops up briefly at the top of the screen, also while a video plays, without sound or vibration. Do Not Disturb or your phone\'s own notification settings can still keep it from popping up. Off: it is shown quietly in the notification shade only. Scam warnings are not affected.</string>
+    <string name="settings_reading_digest">Daily digest (this device only)</string>
+    <string name="settings_reading_digest_desc">Counts of nudges by signal, topic and app, and the opinion-versus-fact ratio. Computed and stored only on this device, never uploaded. Turning it off deletes it.</string>
+    <string name="settings_overlay_labels">Overlay labels (experimental)</string>
+    <string name="settings_overlay_labels_desc">Off by default. A small label next to the content, shown through the accessibility service. It cannot be tapped, never covers input fields and disappears after a few seconds.</string>
+    <string name="settings_nudge_threshold">Nudge threshold: %1$d</string>
+    <string name="settings_nudge_threshold_desc">Evidence-gap score from which an instant nudge or label is shown, both for statements presented as fact and for text that mixes opinion with claims. The default of 75 balances catching more claims that outrun their evidence against an occasional prompt you may not need. Raise it for fewer prompts; lower it for more. Changing it never re-analyzes anything.</string>
+    <string name="settings_delete_digest">Delete daily digest</string>
+    <string name="settings_digest_summary">Last 7 days · analyzed: %1$d · nudges: %2$d · opinion labels: %3$d · scam warnings: %4$d</string>
+    <string name="msg_digest_deleted">Daily digest deleted.</string>
+    <string name="settings_always_on">Keep running after restart (always on)</string>
+    <string name="settings_always_on_desc">Unbubble resumes by itself after the phone restarts, unless you paused or stopped it. There is no permanent notification: status, Pause and Stop are in this app. Screen recording mode never resumes by itself.</string>
+    <string name="dialog_overlay_title">Turn on overlay labels?</string>
+    <string name="dialog_overlay_body">Unbubble will show a small label such as \"This is an opinion · Not fact-checked\" next to content it assessed, drawn by its accessibility service over the app you are reading. The label shows only fixed wording (never what you read), cannot be tapped, never covers input fields and disappears after a few seconds. This is experimental and may not position correctly on every device.</string>
+    <string name="start_blocked_recording_a11y_on">Screen recording mode is available only while the Unbubble accessibility service is off. Use accessibility mode, or turn the service off in Android settings first.</string>
+    <string name="result_kind_factual_claim">Factual claim</string>
+    <string name="result_kind_opinion_or_commentary">Opinion or commentary</string>
+    <string name="result_kind_mixed">Claims mixed with opinion</string>
+    <string name="result_kind_no_claim">No claim to assess</string>
+    <string name="result_kind_satire_or_parody">Satire or parody</string>
+    <string name="result_kind_quotation_or_reporting">Reports what someone else said</string>
+
+    <!-- Onboarding steps, app picker, setup guides, home card, reading digest -->
+    <string name="onboarding_step" tools:ignore="PluralsCandidate">Step %1$d of %2$d</string>
+    <string name="preview_label">Example</string>
+    <string name="onboarding_purpose">Unbubble is a quiet helper against information bubbles. While you read, it notices when a claim goes further than the evidence it shows, especially when you might want it to be true, and tells you in one plain line what evidence is missing. It never decides what is true and never judges anyone\'s views.</string>
+    <string name="mode_global_lead">Reads along in the apps you choose and nudges you without sound or vibration.</string>
+    <string name="mode_private_lead">Checks only what you share with it, one item at a time.</string>
+    <string name="disclosure_intro">Please read what Automatic Mode does before you agree. Nothing is turned on until you tap I understand and agree, and nothing is read until you choose apps and turn on the accessibility service.</string>
+    <string name="disclosure_background_title">Runs quietly in the background</string>
+    <string name="disclosure_background_body">Once you turn on the accessibility service, Unbubble keeps running in the background, also after the phone restarts, until you pause or stop it. Nothing is shown in the status bar and there is no permanent notification: status, Pause and Stop are in this app, one tap each. Android itself may show a one-time reminder that this app can view your screen, and lists it in Safety Center. You can turn off Keep running after restart in Settings.</string>
+    <string name="nudges_step_title">How should nudges reach you?</string>
+    <string name="nudges_step_intro">A nudge appears when a claim goes further than the evidence it shows. Choose any of these; you can change them later. Scam warnings are separate and always use a normal notification.</string>
+    <string name="nudges_need_notifications">Instant nudges are notifications without sound or vibration. Allow notifications so they can appear.</string>
+    <string name="digest_preview_title">This week: 12 nudges</string>
+    <string name="digest_preview_body">Most often: No source given (5) · Mostly in news apps · Opinion vs fact: 4 to 6</string>
+    <string name="nudges_step_note">Everything stays on this phone. The digest is never uploaded. The reminder record keeps flagged sentences on this phone for up to 90 days.</string>
+    <string name="a11y_step_title">Turn on the accessibility service</string>
+    <string name="a11y_status_on">Unbubble\'s accessibility service is on.</string>
+    <string name="a11y_status_enabled">The service is on in Android settings and is connecting.</string>
+    <string name="a11y_status_off">The accessibility service is off. Nothing is read.</string>
+    <string name="a11y_set_up_later">Set up later</string>
+    <string name="a11y_later_note">Without the service nothing is read automatically. You can turn it on later from Settings › Permissions or with Start on the Home tab.</string>
+    <string name="a11y_steps_title">Step by step</string>
+    <string name="a11y_step_1">Tap Agree and Open Accessibility Settings below.</string>
+    <string name="a11y_step_2">Under Downloaded apps (on some phones Installed apps or Installed services), tap Unbubble.</string>
+    <string name="a11y_step_3">Turn on Use Unbubble, then tap Allow. Android lists what the service can do.</string>
+    <string name="a11y_step_4">Come back to this app. Unbubble then starts and keeps running quietly, also after a restart, until you pause or stop it here.</string>
+    <string name="pixel_notes_title">Notes for Pixel and stock Android</string>
+    <string name="pixel_note_restricted_likely">This build was installed outside an app store, so you will probably see this.</string>
+    <string name="pixel_note_advanced_title">Advanced Protection must be off</string>
+    <string name="pixel_note_advanced">On Android 16 and later, Advanced Protection (Settings › Security &amp; privacy › Advanced Protection) blocks accessibility services that are not accessibility tools and blocks installing apps from outside the Play Store. Leave it off to use the Unbubble preview.</string>
+    <string name="pixel_note_play_title">Google Play Protect may warn</string>
+    <string name="pixel_note_play">When you install or update the preview, Play Protect may warn that it asks for accessibility. If you trust this build, choose More details › Install anyway.</string>
+    <string name="pixel_note_reminder_title">Android\'s reminder</string>
+    <string name="pixel_note_reminder">Android may later show a one-time notification that Unbubble can view and control your screen, and lists it in Safety Center. That reminder comes from Android, not from this app; Unbubble never controls your screen.</string>
+    <string name="battery_guide_title">Keep it running on your phone</string>
+    <string name="battery_guide_intro">Some phones stop background services to save battery. If Unbubble keeps turning off, allow it to run in the background.</string>
+    <string name="battery_guide_show_others">Show other phone brands</string>
+    <string name="battery_guide_hide_others">Hide other phone brands</string>
+    <string name="battery_open_settings">Open battery optimization settings</string>
+    <string name="battery_guide_unverified">These steps come from the phone makers\' help pages and have not been tested on every phone; menu names differ between versions. Nothing here changes what Unbubble may read.</string>
+    <string name="brand_pixel">Google Pixel</string>
+    <string name="brand_pixel_steps">No extra step is needed on Pixel.</string>
+    <string name="brand_samsung">Samsung (One UI)</string>
+    <string name="brand_samsung_steps">Settings › Apps › Unbubble › Battery › Unrestricted. Then check Settings › Battery › Background usage limits: Unbubble must not be in Sleeping apps or Deep sleeping apps.</string>
+    <string name="brand_xiaomi">Xiaomi, Redmi, POCO (HyperOS / MIUI)</string>
+    <string name="brand_xiaomi_steps">Settings › Apps › Manage apps › Unbubble: turn on Autostart and set Battery saver to No restrictions. Optionally lock the app in the recent apps view.</string>
+    <string name="brand_oppo">OPPO, OnePlus, realme (ColorOS / OxygenOS)</string>
+    <string name="brand_oppo_steps">Settings › Apps › App management › Unbubble › Battery usage: allow background activity and allow auto launch (names vary by version).</string>
+    <string name="brand_vivo">vivo, iQOO (OriginOS / Funtouch OS)</string>
+    <string name="brand_vivo_steps">Settings › Battery › Background power consumption management › Unbubble: Allow. Then allow Autostart for Unbubble (Settings › Apps › Autostart, or i Manager › App manager).</string>
+    <string name="brand_huawei">Huawei, Honor (HarmonyOS / EMUI / MagicOS)</string>
+    <string name="brand_huawei_steps">Settings › Battery › App launch › Unbubble: switch to Manage manually and turn on Auto-launch, Secondary launch and Run in background.</string>
+    <string name="brand_other">Other phones</string>
+    <string name="brand_other_steps">In App info for Unbubble, look for Battery › Unrestricted (or Don\'t optimize) and for an Autostart or Background activity switch.</string>
+    <string name="picker_scope_note">Chosen apps only is on: only checked apps are read. You can switch to All apps except sensitive later in Settings.</string>
+    <string name="picker_all_apps_note">All apps except sensitive is on: apps not marked sensitive are read even if unchecked. Unchecking an app you allowed excludes it; messaging and email apps still need confirmation.</string>
+    <string name="picker_intro_onboarding">Installed news, social, video and browser apps from the recommended list are already checked. Nothing is saved until you tap Confirm.</string>
+    <string name="picker_intro_settings">Checked apps may be read during a session. Changes take effect when you tap Save.</string>
+    <string name="picker_search">Search apps</string>
+    <string name="picker_select_recommended">Check recommended</string>
+    <string name="picker_clear">Uncheck all</string>
+    <string name="picker_none_found">No apps found. You can add a package name in Settings (advanced).</string>
+    <string name="picker_no_match">No app matches your search.</string>
+    <string name="picker_section_recommended">Recommended</string>
+    <string name="picker_section_recommended_note">News, social, short-video and browser apps. Messaging apps are never pre-checked.</string>
+    <string name="picker_section_other">Other apps</string>
+    <string name="picker_section_private">Messages and email</string>
+    <string name="picker_section_private_note">These show private conversations. Each one asks before it is checked.</string>
+    <string name="picker_section_blocked">Not available</string>
+    <string name="picker_section_blocked_note">These are never read, whatever you choose.</string>
+    <string name="picker_selected_count">Selected: %1$d</string>
+    <string name="picker_none_selected_note">No app selected: nothing will be read until you choose apps.</string>
+    <string name="picker_confirm">Confirm</string>
+    <string name="picker_save">Save</string>
+    <string name="picker_warn_title">Read private conversations in %1$s?</string>
+    <string name="picker_warn_body">This app shows private conversations. If you allow it, visible messages, names and contact details in it will be read on this phone during a session. Unbubble tries to remove sensitive details before checking the text on this phone, but redaction is best-effort and not guaranteed. A flagged sentence is kept in the reminder record and shown in the notification. You can uncheck it at any time.</string>
+    <string name="picker_warn_confirm">Read this app</string>
+    <string name="picker_blocked_finance">Not available: banking, payment, password and authenticator apps are never read</string>
+    <string name="picker_blocked_system">Not available: system apps, keyboards and Unbubble itself are never read</string>
+    <string name="picker_warn_row">Private conversations: asks before reading</string>
+    <string name="picker_some_not_applied">Some changes were not saved. Apps that cannot be monitored stay excluded.</string>
+    <string name="companion_on">On</string>
+    <string name="companion_paused">Paused</string>
+    <string name="companion_off">Stopped</string>
+    <string name="companion_starting">Waiting for Android</string>
+    <string name="companion_interrupted">Interrupted</string>
+    <string name="companion_recording">On (screen recording mode)</string>
+    <string name="companion_private">Private Mode</string>
+    <string name="companion_unavailable">Unavailable on this device</string>
+    <string name="cd_companion_status">Unbubble status: %1$s</string>
+    <string name="strip_status">Unbubble: %1$s</string>
+    <string name="home_apps_all_except_sensitive">Reads: all apps except sensitive ones</string>
+    <string name="home_apps_none">Reads: no apps chosen yet</string>
+    <string name="home_apps_some_more">Reads: %1$s (+%2$d)</string>
+    <string name="home_apps_list">Reads: %1$s</string>
+    <string name="action_choose_apps">Choose apps</string>
+    <string name="cd_pause_companion">Pause Unbubble</string>
+    <string name="home_pause_note">Pause and Stop stay in effect after a restart. Resume or Start whenever you like.</string>
+    <string name="home_nudges_title">Latest nudges</string>
+    <string name="action_open_digest">Open daily digest</string>
+    <string name="home_digest_off">The daily digest is off (Settings › Nudges).</string>
+    <string name="home_details_show">Show details</string>
+    <string name="home_details_hide">Hide details</string>
+    <string name="digest_title">Daily digest</string>
+    <string name="digest_intro">Counted only on this device and never uploaded. A nudge means a claim went further than the evidence shown, not that it is false.</string>
+    <string name="digest_off">The daily digest is off. Turn it on in Settings › Nudges. Nothing is counted while it is off.</string>
+    <string name="digest_today">Today</string>
+    <string name="digest_week">This week</string>
+    <string name="digest_unavailable">The digest is not available yet. Try again in a moment.</string>
+    <string name="digest_empty">Nothing counted in this period yet.</string>
+    <string name="digest_nudges_total">Nudges: %1$d</string>
+    <string name="digest_totals">Analyzed: %1$d · Opinion labels: %2$d · Scam warnings: %3$d</string>
+    <string name="digest_ratio_title">Opinion vs fact</string>
+    <string name="digest_ratio_none">No opinion or factual-claim items in this period.</string>
+    <string name="digest_ratio">Opinion %1$d%% · Fact %2$d%%</string>
+    <string name="digest_ratio_counts">Opinion items: %1$d · Factual claims: %2$d</string>
+    <string name="digest_by_signal">Nudges by signal</string>
+    <string name="digest_by_topic">Nudges by topic</string>
+    <string name="digest_topic_note">Topics are broad subjects, never a viewpoint.</string>
+    <string name="digest_by_app">Nudges by app</string>
+    <string name="digest_meaning">The same standard applies to every side. Not fact-checked.</string>
+    <string name="digest_delete_body">This deletes every reading-digest count on this device. It cannot be undone.</string>
+    <string name="cd_count_row">%1$s: %2$d</string>
+    <!-- Topic names (checked by StringResourcesTest). -->
+    <string name="topic_politics_government">Politics &amp; government</string>
+    <string name="topic_health_medicine">Health &amp; medicine</string>
+    <string name="topic_science_technology">Science &amp; technology</string>
+    <string name="topic_economy_finance">Economy &amp; finance</string>
+    <string name="topic_society_public_safety">Society &amp; public safety</string>
+    <string name="topic_international">International</string>
+    <string name="topic_environment">Environment</string>
+    <string name="topic_culture_entertainment">Culture &amp; entertainment</string>
+    <string name="topic_sports">Sports</string>
+    <string name="topic_personal_life">Everyday life</string>
+    <string name="topic_other">Other</string>
+    <string name="settings_apps_title">Apps to read</string>
+    <string name="settings_apps_none">No apps chosen yet. Nothing is read until you choose apps.</string>
+    <string name="settings_apps_count">Apps chosen: %1$d</string>
+    <string name="cd_nudge_threshold_slider">Nudge threshold, 0 to 100, now %1$d</string>
+    <string name="settings_method_title">Capture method</string>
+    <string name="settings_grants_advanced_title">Advanced: app decisions by package name</string>
+    <string name="settings_grants_advanced_note">Developer fallback. Use Choose apps for normal use. Banking, payment, password and authenticator apps can never be allowed.</string>
+    <string name="action_delete_all_data">Delete all local data</string>
+    <string name="dialog_delete_all_title">Delete all local data?</string>
+    <string name="dialog_delete_all_body">This deletes, on this phone, the reminder record (the flagged sentences), notifications still waiting to be shown, the fingerprints of checked text, the history and the daily digest. Your settings, chosen apps and consent stay. It cannot be undone.</string>
+    <string name="msg_all_data_deleted">History and daily digest deleted.</string>
+    <!-- User-selectable topics. -->
+    <string name="topics_title">Topics</string>
+    <string name="topics_intro">Choose the topics you want reminders for. Topics you turn off get no reminders and no digest entries.</string>
+    <string name="topics_estimated">Topics are estimated automatically and can be wrong.</string>
+    <string name="topics_scam_all">Scam warnings are shown for every topic.</string>
+    <string name="topics_preset_serious">Serious news only</string>
+    <string name="topics_preset_all">All topics</string>
+    <string name="topic_off_for_automatic">Topic off for automatic prompts</string>
+    <string name="topics_step_title">What should we check?</string>
+    <string name="topics_step_note">Your topic choice stays on this device. It is never uploaded.</string>
+    <string name="topics_none_on">No topic is on: only scam warnings will be shown.</string>
+    <string name="topics_count">Topics on: %1$d/%2$d</string>
+    <string name="action_choose_topics">Choose topics</string>
+    <string name="home_topics_all">Checks: all topics</string>
+    <string name="home_topics_list">Checks: %1$s</string>
+    <string name="home_topics_some_more">Checks: %1$s (+%2$d)</string>
+    <string name="home_topics_none">Checks: scam warnings only (no topic on)</string>
+    <string name="digest_topics_on">Topics counted: %1$s</string>
+    <string name="topics_names_more">%1$s (+%2$d)</string>
+    <string name="digest_topics_note">Topics you turn off are not counted. Scam warnings are always counted.</string>
+    <string name="settings_opinion_labels">Opinion, satire and quote labels</string>
+    <string name="settings_opinion_labels_desc">Part of overlay labels. Turn off to show labels only for claims that go further than their evidence.</string>
+    <!-- Onboarding asks once whether to read video text (step 5). -->
+    <string name="onboarding_video_question">Also read text in videos? Many short videos put their claims right on the picture. This is experimental and uses more battery; you can turn it off in Settings at any time.</string>
+    <string name="settings_video_subtitles">Read video text (experimental)</string>
+    <string name="settings_video_subtitles_desc">While a video plays, Unbubble screenshots the video area on your phone and reads the subtitles and text on it. Uses more battery, and reminders can come a few seconds late; audio is not used. Off by default. Requires Android 14 or later.</string>
+    <string name="disclosure_video_subtitles_body">Only in apps you choose, and only while a video is playing, Unbubble takes screenshots of the video area and recognizes text on your phone. Screenshots are never saved or uploaded. The recognized text is handled under the same rules, all on this phone: sensitive details are removed as well as possible and sensitive screens are skipped. Capture stops when you pause the video, leave it, or lock your phone. You can turn this off at any time in Settings.</string>
+    <!-- The reading flow's scam warning (law v3.33 scam_warning) on the scam alert channel. -->
+    <string name="scam_warning_title">Possible scam</string>
+    <string name="scam_warning_seen_in">Seen in %1$s.</string>
+    <string name="scam_warning_body">This has the usual signs of a scam. Before you pay, send money or give personal details, check through the official channel yourself. A preliminary check, not a fact-check.</string>
+    <string name="scam_warning_sample_prefix">Debug sample · </string>
+</resources>

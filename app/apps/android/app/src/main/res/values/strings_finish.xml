@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Manual result card and Settings notes. Kept in its own file.
+-->
+<resources>
+    <!-- Manual result card (law-program verdict): judged, nothing to nudge or look up. -->
+    <string name="manual_verdict_nothing">No obvious problems found in this text.</string>
+    <!-- Manual result card: the law did not judge it (cut off, or no claim it can judge). -->
+    <string name="manual_verdict_not_judged">This text has nothing that can be judged.</string>
+    <!-- Manual result card, case C: an incidental level-5 item whose sentence could not be found. -->
+    <string name="manual_unlocated_incidental">Something with serious consequences is mentioned in passing, but it can\'t be pinned to a single sentence in the original text.</string>
+    <!--
+  Manual result card, case A: the law's pay-check prompt (scam_verify; post-level, no sentence). Not shown under a
+  scam warning.
+-->
+    <string name="manual_pay_check_notice">This text involves paying, transferring money or contacting someone. Before you pay or get in touch, check through official channels.</string>
+    <!--
+  Settings › How Unbubble reads: the automatic pause rule (ReadingPipelineConfig: Battery Saver, battery under 15%,
+  heat; charging lifts the Battery Saver and low-battery pauses; FreeTierGate also 15%).
+-->
+    <string name="settings_auto_pause_note" formatted="false">When your phone is in Battery Saver, below 15% battery (except while charging) or hot, Unbubble pauses its checks automatically and continues on its own once that ends.</string>
+    <!--
+  Settings › Nudges: the note under "Pop up only personal-safety nudges" (ReminderDeliveryPolicy.LEVEL5_ONLY_OTHERS =
+  DIGEST_ONLY).
+-->
+    <string name="settings_mode_level5_note">Only nudges about personal safety pop up. Other nudges don\'t pop up; they\'re only kept in your nudge history (and counted in the daily digest if you\'ve turned it on).</string>
+</resources>

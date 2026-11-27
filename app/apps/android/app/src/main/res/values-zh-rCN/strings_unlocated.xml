@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 手动分析 B 情况（判了论断但和原文逐字对不上）专用文字。正常提醒仍用“这句话”那套。 -->
+<resources>
+    <string name="manual_unlocated_lead">这段内容中有论断无法在原文中精确定位到单独某一句话：</string>
+    <string name="fact_claim_r1">这个论断没有写出处。</string>
+    <string name="fact_claim_r1h">这个论断没有写出处，帖子里没提到任何研究或医学指南。</string>
+    <string name="fact_claim_r2">这个论断从一些人的经历推到了整个群体。</string>
+    <string name="fact_claim_r2p">这个论断从一些人的经历推到了所有人身上。</string>
+    <string name="fact_claim_r3">帖子里给的依据，覆盖的范围比这个论断说的小。</string>
+    <string name="fact_claim_r3h">帖子里提到的研究，覆盖的范围比这个论断说的小。</string>
+    <string name="fact_claim_r4">这个论断的依据只是匿名消息或听说。</string>
+    <string name="fact_claim_r7">帖子里没有材料支持这个论断。</string>
+    <string name="look_up_not_a_nudge_claim">这不是提醒：这个论断提到了可以查的出处或记录。戳泡泡不替你查，也不判断真假。</string>
+    <string name="look_up_claim_t1">这个论断引用了%1$s，帖子里没有附原文。可以搜一下原文。</string>
+    <string name="look_up_claim_t1n">这个论断引用了具体的出处，帖子里没有附原文。可以搜一下原文。</string>
+    <string name="look_up_claim_t2">这个论断说的事出自%1$s，帖子里没有附那份原文。可以搜一下原文。</string>
+    <string name="look_up_claim_t3">这个论断说的事属于公开记录，帖子里没有附记录本身。可以搜一下相关记录。</string>
+    <string name="look_up_claim_t4">这个论断说依据在一段视频、图片或链接里，这里看不到。可以搜一下原内容。</string>
+    <string name="reminder_also_look_up_claim">另外，这个论断可以去查一下。</string>
+</resources>

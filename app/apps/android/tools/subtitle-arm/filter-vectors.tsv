@@ -1,0 +1,17 @@
+# name video box contrast reason
+bottom-caption	0,0,1000,1000	200,800,800,850	-	KEEP
+raised-caption	0,0,1000,1000	150,340,850,410	-	KEEP
+upper-central-caption	0,0,1000,1000	400,300,600,350	-	KEEP
+top-title	0,0,1000,1000	200,60,800,110	-	HEADLINE
+top-right-watermark	0,0,1000,1000	800,30,950,70	-	CORNER
+bottom-left-watermark	0,0,1000,1000	10,940,150,980	-	CORNER
+low-contrast-corner	0,0,1000,1000	800,180,950,220	20	LOW_CONTRAST_CORNER
+bright-corner	0,0,1000,1000	800,180,950,220	100	KEEP
+missing-pixels	0,0,1000,1000	800,180,950,220	-	KEEP
+left-fragment	0,0,1000,1000	0,400,90,450	-	CLIPPED_SIDE
+right-fragment	0,0,1000,1000	930,400,1000,450	-	CLIPPED_SIDE
+left-bottom-subtitle	0,0,1000,1000	0,800,200,850	-	KEEP
+big-false-box	0,0,1000,1000	450,780,1000,1000	-	KEEP
+big-square	0,0,1000,1000	450,750,900,1000	-	LARGE_NON_TEXT
+offset-video-title	100,200,1100,1200	300,260,900,310	-	HEADLINE
+two-row-subtitle	0,0,1080,607	100,440,980,570	-	KEEP

@@ -1,0 +1,340 @@
+{
+  "format": "cf-app-presets",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/gating/presets-vectors.ts buildAppPresetVectors()",
+  "contractVersion": "2.5.1",
+  "regenerate": "CF_UPDATE_VECTORS=1 npx vitest run packages/risk-core/src/gating/presets.test.ts",
+  "description": "Recommended preset: pre-checked = installed ∩ preset (exact ids, preset order, normal tier only). Pre-checking grants nothing; the selection takes effect only when the user confirms the picker (applyGrantAction allow, source onboarding, per checked app). Messengers are never in the preset.",
+  "groups": [
+    {
+      "group": "news",
+      "displayName": {
+        "en-US": "News",
+        "zh-CN": "新闻"
+      },
+      "apps": [
+        {
+          "packageId": "com.ss.android.article.news",
+          "displayName": {
+            "en-US": "Toutiao",
+            "zh-CN": "今日头条"
+          }
+        },
+        {
+          "packageId": "com.tencent.news",
+          "displayName": {
+            "en-US": "Tencent News",
+            "zh-CN": "腾讯新闻"
+          }
+        },
+        {
+          "packageId": "com.netease.newsreader.activity",
+          "displayName": {
+            "en-US": "NetEase News",
+            "zh-CN": "网易新闻"
+          }
+        },
+        {
+          "packageId": "com.wondertek.paper",
+          "displayName": {
+            "en-US": "The Paper",
+            "zh-CN": "澎湃新闻"
+          }
+        }
+      ]
+    },
+    {
+      "group": "social",
+      "displayName": {
+        "en-US": "Social",
+        "zh-CN": "社交"
+      },
+      "apps": [
+        {
+          "packageId": "com.sina.weibo",
+          "displayName": {
+            "en-US": "Weibo",
+            "zh-CN": "微博"
+          }
+        },
+        {
+          "packageId": "com.xingin.xhs",
+          "displayName": {
+            "en-US": "Xiaohongshu (RED)",
+            "zh-CN": "小红书"
+          }
+        },
+        {
+          "packageId": "com.zhihu.android",
+          "displayName": {
+            "en-US": "Zhihu",
+            "zh-CN": "知乎"
+          }
+        },
+        {
+          "packageId": "com.douban.frodo",
+          "displayName": {
+            "en-US": "Douban",
+            "zh-CN": "豆瓣"
+          }
+        },
+        {
+          "packageId": "com.twitter.android",
+          "displayName": {
+            "en-US": "X",
+            "zh-CN": "X"
+          }
+        },
+        {
+          "packageId": "com.facebook.katana",
+          "displayName": {
+            "en-US": "Facebook",
+            "zh-CN": "Facebook"
+          }
+        },
+        {
+          "packageId": "com.reddit.frontpage",
+          "displayName": {
+            "en-US": "Reddit",
+            "zh-CN": "Reddit"
+          }
+        }
+      ]
+    },
+    {
+      "group": "short_video",
+      "displayName": {
+        "en-US": "Short video",
+        "zh-CN": "短视频"
+      },
+      "apps": [
+        {
+          "packageId": "com.ss.android.ugc.aweme",
+          "displayName": {
+            "en-US": "Douyin",
+            "zh-CN": "抖音"
+          }
+        },
+        {
+          "packageId": "com.smile.gifmaker",
+          "displayName": {
+            "en-US": "Kuaishou",
+            "zh-CN": "快手"
+          }
+        },
+        {
+          "packageId": "tv.danmaku.bili",
+          "displayName": {
+            "en-US": "Bilibili",
+            "zh-CN": "哔哩哔哩"
+          }
+        },
+        {
+          "packageId": "com.google.android.youtube",
+          "displayName": {
+            "en-US": "YouTube",
+            "zh-CN": "YouTube"
+          }
+        },
+        {
+          "packageId": "com.zhiliaoapp.musically",
+          "displayName": {
+            "en-US": "TikTok",
+            "zh-CN": "TikTok"
+          }
+        }
+      ]
+    },
+    {
+      "group": "browsers",
+      "displayName": {
+        "en-US": "Browsers",
+        "zh-CN": "浏览器"
+      },
+      "apps": [
+        {
+          "packageId": "com.android.chrome",
+          "displayName": {
+            "en-US": "Chrome",
+            "zh-CN": "Chrome"
+          }
+        },
+        {
+          "packageId": "com.quark.browser",
+          "displayName": {
+            "en-US": "Quark",
+            "zh-CN": "夸克"
+          }
+        },
+        {
+          "packageId": "com.UCMobile",
+          "displayName": {
+            "en-US": "UC Browser",
+            "zh-CN": "UC浏览器"
+          }
+        }
+      ]
+    }
+  ],
+  "selectionCases": [
+    {
+      "name": "nothing_installed",
+      "description": "No preset app installed: nothing is pre-checked.",
+      "input": {
+        "installedPackages": []
+      },
+      "expect": []
+    },
+    {
+      "name": "typical_cn_phone",
+      "description": "Only installed preset apps are pre-checked, in preset order; messengers, payments, banks, settings and unknown apps never are.",
+      "input": {
+        "installedPackages": [
+          "com.tencent.mm",
+          "com.eg.android.AlipayGphone",
+          "com.UCMobile",
+          "com.ss.android.ugc.aweme",
+          "cmb.pb",
+          "com.sina.weibo",
+          "com.android.settings",
+          "com.android.chrome",
+          "com.example.somegame"
+        ]
+      },
+      "expect": [
+        "com.sina.weibo",
+        "com.ss.android.ugc.aweme",
+        "com.android.chrome",
+        "com.UCMobile"
+      ]
+    },
+    {
+      "name": "typical_us_pixel",
+      "description": "A stock Pixel: Gmail, Messages, WhatsApp, Wallet, a bank, the launcher and this app are never pre-checked.",
+      "input": {
+        "installedPackages": [
+          "com.google.android.youtube",
+          "com.android.chrome",
+          "com.google.android.gm",
+          "com.google.android.apps.messaging",
+          "com.whatsapp",
+          "com.google.android.apps.walletnfcrel",
+          "com.chase.sig.android",
+          "com.google.android.apps.nexuslauncher",
+          "app.unbubble",
+          "com.cognitivefirewall.android",
+          "com.reddit.frontpage",
+          "com.twitter.android"
+        ]
+      },
+      "expect": [
+        "com.twitter.android",
+        "com.reddit.frontpage",
+        "com.google.android.youtube",
+        "com.android.chrome"
+      ]
+    },
+    {
+      "name": "exact_ids_only",
+      "description": "Package ids match exactly and case-sensitively; duplicates collapse; nothing is guessed from similar ids.",
+      "input": {
+        "installedPackages": [
+          "com.ucmobile",
+          "COM.SINA.WEIBO",
+          "com.sina.weibo",
+          "com.sina.weibo",
+          " com.zhihu.android",
+          "com.zhihu.android.lite",
+          ""
+        ]
+      },
+      "expect": [
+        "com.sina.weibo"
+      ]
+    },
+    {
+      "name": "every_preset_installed",
+      "description": "Every preset app installed: all are pre-checked, in group then entry order.",
+      "input": {
+        "installedPackages": [
+          "com.UCMobile",
+          "com.quark.browser",
+          "com.android.chrome",
+          "com.zhiliaoapp.musically",
+          "com.google.android.youtube",
+          "tv.danmaku.bili",
+          "com.smile.gifmaker",
+          "com.ss.android.ugc.aweme",
+          "com.reddit.frontpage",
+          "com.facebook.katana",
+          "com.twitter.android",
+          "com.douban.frodo",
+          "com.zhihu.android",
+          "com.xingin.xhs",
+          "com.sina.weibo",
+          "com.wondertek.paper",
+          "com.netease.newsreader.activity",
+          "com.tencent.news",
+          "com.ss.android.article.news"
+        ]
+      },
+      "expect": [
+        "com.ss.android.article.news",
+        "com.tencent.news",
+        "com.netease.newsreader.activity",
+        "com.wondertek.paper",
+        "com.sina.weibo",
+        "com.xingin.xhs",
+        "com.zhihu.android",
+        "com.douban.frodo",
+        "com.twitter.android",
+        "com.facebook.katana",
+        "com.reddit.frontpage",
+        "com.ss.android.ugc.aweme",
+        "com.smile.gifmaker",
+        "tv.danmaku.bili",
+        "com.google.android.youtube",
+        "com.zhiliaoapp.musically",
+        "com.android.chrome",
+        "com.quark.browser",
+        "com.UCMobile"
+      ]
+    },
+    {
+      "name": "user_listed_preset_not_prechecked",
+      "description": "A preset app on the user's own sensitive list ('warn' tier) is not pre-checked.",
+      "input": {
+        "installedPackages": [
+          "com.zhihu.android",
+          "com.douban.frodo"
+        ],
+        "configOverrides": {
+          "extraSensitivePackages": [
+            "com.zhihu.android"
+          ]
+        }
+      },
+      "expect": [
+        "com.douban.frodo"
+      ]
+    },
+    {
+      "name": "runtime_never_scan_not_prechecked",
+      "description": "A preset app that is a runtime never-scan surface (e.g. set as the default HOME) is not pre-checked.",
+      "input": {
+        "installedPackages": [
+          "com.android.chrome",
+          "com.quark.browser"
+        ],
+        "configOverrides": {
+          "extraNeverScanPackages": [
+            "com.quark.browser"
+          ]
+        }
+      },
+      "expect": [
+        "com.android.chrome"
+      ]
+    }
+  ]
+}

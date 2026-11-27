@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Entry labels for the plain-language guide (res/raw/how_it_works.md). Only the entry labels live here; the page
+  itself is the raw file.
+-->
+<resources>
+    <!-- Settings › About: the row above "Open-source licenses" (the guide's own title). -->
+    <string name="guide_entry_about">How Unbubble decides</string>
+    <!-- Reminder detail page and manual result card: the link next to the "preliminary" note. -->
+    <string name="guide_entry_link">How it decides</string>
+</resources>

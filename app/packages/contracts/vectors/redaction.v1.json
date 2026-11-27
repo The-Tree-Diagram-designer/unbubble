@@ -1,0 +1,3586 @@
+{
+  "format": "cf-redaction-vectors",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/text/redaction-vectors.ts",
+  "regenerate": "npx tsx packages/risk-core/src/text/gen-redaction-vectors.ts",
+  "notes": [
+    "Redaction is BEST-EFFORT, not complete protection; see packages/risk-core/src/text/README.md for known misses.",
+    "redactSensitive normalizes first (NFKC, invisible/bidi chars removed, whitespace collapsed, line breaks kept); expected.text is normalized output.",
+    "Ports must reproduce expected exactly: text, count, kinds and sensitiveSignals in canonical order, sensitiveScreenLikely.",
+    "All values are fake: published test card numbers, example.com, fictional 555-01xx / 138 0000 0000 phones, documentation IPs, sample IBANs and IDs."
+  ],
+  "tokens": {
+    "email": "[EMAIL]",
+    "phone": "[PHONE]",
+    "card": "[CARD]",
+    "iban": "[IBAN]",
+    "id_number": "[ID_NUMBER]",
+    "ssn": "[SSN]",
+    "otp": "[OTP]",
+    "password": "[PASSWORD]",
+    "account": "[ACCOUNT]",
+    "balance": "[BALANCE]",
+    "crypto_address": "[CRYPTO_ADDRESS]",
+    "url_secret": "[URL_SECRET]",
+    "ip": "[IP]"
+  },
+  "cases": [
+    {
+      "name": "en-email-chat",
+      "lang": "en",
+      "tags": [
+        "email",
+        "chat"
+      ],
+      "input": "Hey, email me at jane.doe@example.com tomorrow about the refund.",
+      "expected": {
+        "text": "Hey, email me at [EMAIL] tomorrow about the refund.",
+        "count": 1,
+        "kinds": [
+          "email"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-email-two",
+      "lang": "en",
+      "tags": [
+        "email"
+      ],
+      "input": "CC alex@example.org and billing+test@example.com on this thread",
+      "expected": {
+        "text": "CC [EMAIL] and [EMAIL] on this thread",
+        "count": 2,
+        "kinds": [
+          "email"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phone-e164-scam",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "scam"
+      ],
+      "input": "Call our agent at +1 555-0100 right now to unlock your prize.",
+      "expected": {
+        "text": "Call our agent at [PHONE] right now to unlock your prize.",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phone-us-formats",
+      "lang": "en",
+      "tags": [
+        "phone"
+      ],
+      "input": "Questions? Call (555) 555-0123 or 555-555-0199.",
+      "expected": {
+        "text": "Questions? Call [PHONE] or [PHONE].",
+        "count": 2,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phone-uk",
+      "lang": "en",
+      "tags": [
+        "phone"
+      ],
+      "input": "UK desk: +44 20 7946 0000 (open 24 hours).",
+      "expected": {
+        "text": "UK desk: [PHONE] (open 24 hours).",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phone-unformatted",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "sms"
+      ],
+      "input": "Text STOP to 5555550100 to unsubscribe",
+      "expected": {
+        "text": "Text STOP to [PHONE] to unsubscribe",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phone-local-keyword",
+      "lang": "en",
+      "tags": [
+        "phone"
+      ],
+      "input": "Call 555-0188 before 5 pm",
+      "expected": {
+        "text": "Call [PHONE] before 5 pm",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-card-visa-cvv",
+      "lang": "en",
+      "tags": [
+        "card"
+      ],
+      "input": "Card 4111 1111 1111 1111 exp 12/28 CVV 123",
+      "expected": {
+        "text": "Card [CARD] exp 12/28 CVV [CARD]",
+        "count": 2,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-card-mc-unspaced",
+      "lang": "en",
+      "tags": [
+        "card"
+      ],
+      "input": "Pay with 5555555555554444 before midnight",
+      "expected": {
+        "text": "Pay with [CARD] before midnight",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-card-amex",
+      "lang": "en",
+      "tags": [
+        "card"
+      ],
+      "input": "Amex 3782 822463 10005 on file",
+      "expected": {
+        "text": "Amex [CARD] on file",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-card-discover-dashes",
+      "lang": "en",
+      "tags": [
+        "card"
+      ],
+      "input": "Discover 6011-1111-1111-1117 was declined",
+      "expected": {
+        "text": "Discover [CARD] was declined",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-card-cvc-only",
+      "lang": "en",
+      "tags": [
+        "card"
+      ],
+      "input": "CVC: 4321 is on the back",
+      "expected": {
+        "text": "CVC: [CARD] is on the back",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-card-luhn-invalid-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "Order 1234 5678 9012 3456 shipped today",
+      "expected": {
+        "text": "Order 1234 5678 9012 3456 shipped today",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-card-luhn-invalid-keyword",
+      "lang": "en",
+      "tags": [
+        "account"
+      ],
+      "input": "credit card 1234 5678 9012 3456 on file",
+      "expected": {
+        "text": "credit card [ACCOUNT] on file",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-iban-gb",
+      "lang": "en",
+      "tags": [
+        "iban"
+      ],
+      "input": "Please wire it to GB82 WEST 1234 5698 7654 32 TODAY.",
+      "expected": {
+        "text": "Please wire it to [IBAN] TODAY.",
+        "count": 1,
+        "kinds": [
+          "iban"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "iban"
+        ]
+      }
+    },
+    {
+      "name": "en-iban-de-money-kept",
+      "lang": "en",
+      "tags": [
+        "iban",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Pay EUR 250 to DE89 3704 0044 0532 0130 00 to release the parcel",
+      "expected": {
+        "text": "Pay EUR 250 to [IBAN] to release the parcel",
+        "count": 1,
+        "kinds": [
+          "iban"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "iban"
+        ]
+      }
+    },
+    {
+      "name": "en-ssn-formatted",
+      "lang": "en",
+      "tags": [
+        "ssn",
+        "scam"
+      ],
+      "input": "Confirm your SSN 123-45-6789 to keep benefits",
+      "expected": {
+        "text": "Confirm your SSN [SSN] to keep benefits",
+        "count": 1,
+        "kinds": [
+          "ssn"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "en-ssn-keyword",
+      "lang": "en",
+      "tags": [
+        "ssn"
+      ],
+      "input": "SSN: 987654321",
+      "expected": {
+        "text": "SSN: [SSN]",
+        "count": 1,
+        "kinds": [
+          "ssn"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "en-ssn-invalid-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "Part 000-12-3456 is back-ordered",
+      "expected": {
+        "text": "Part 000-12-3456 is back-ordered",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-otp-sms-after",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "Your verification code is 482913. Do not share it with anyone.",
+      "expected": {
+        "text": "Your verification code is [OTP]. Do not share it with anyone.",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-sms-before",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "482913 is your Example login code. It expires in 10 minutes.",
+      "expected": {
+        "text": "[OTP] is your Example login code. It expires in 10 minutes.",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-g-prefix",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "G-482913 is your Example verification code.",
+      "expected": {
+        "text": "G-[OTP] is your Example verification code.",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-alnum",
+      "lang": "en",
+      "tags": [
+        "otp"
+      ],
+      "input": "Your one-time code: A7K9Q2",
+      "expected": {
+        "text": "Your one-time code: [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-split",
+      "lang": "en",
+      "tags": [
+        "otp"
+      ],
+      "input": "Your code is 482 913",
+      "expected": {
+        "text": "Your code is [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-four-digit",
+      "lang": "en",
+      "tags": [
+        "otp"
+      ],
+      "input": "Enter code 4829 to continue",
+      "expected": {
+        "text": "Enter code [OTP] to continue",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-loose-window",
+      "lang": "en",
+      "tags": [
+        "otp"
+      ],
+      "input": "Your OTP for login is 735921",
+      "expected": {
+        "text": "Your OTP for login is [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-zero-width-evasion",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "evasion"
+      ],
+      "input": "Your code is 4\u200B8\u200B2\u200B9\u200B1\u200B3",
+      "expected": {
+        "text": "Your code is [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-inbox-screen",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sensitive_screen",
+        "multi_line"
+      ],
+      "input": "Messages\nExample Bank: Your code is 482913\nExampleShop: 771204 is your verification code",
+      "expected": {
+        "text": "Messages\nExample Bank: Your code is [OTP]\nExampleShop: [OTP] is your verification code",
+        "count": 2,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "multiple_otps"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-promo-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "Use promo code SAVE20 for 20% off",
+      "expected": {
+        "text": "Use promo code SAVE20 for 20% off",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-otp-qr-money-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Scan the QR code to receive 5000 USDT instantly",
+      "expected": {
+        "text": "Scan the QR code to receive 5000 USDT instantly",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-otp-scam-request",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "scam"
+      ],
+      "input": "Send the code you just received to this number +1 555-0100 to verify your account",
+      "expected": {
+        "text": "Send the code you just received to this number [PHONE] to verify your account",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-password-colon",
+      "lang": "en",
+      "tags": [
+        "password"
+      ],
+      "input": "Login: alex / password: hunter2-FAKE",
+      "expected": {
+        "text": "Login: alex / password: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-password-is",
+      "lang": "en",
+      "tags": [
+        "password",
+        "chat"
+      ],
+      "input": "My password is Fake#Pass2026, please keep it safe",
+      "expected": {
+        "text": "My password is [PASSWORD], please keep it safe",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-password-masked-login",
+      "lang": "en",
+      "tags": [
+        "email",
+        "multi_line"
+      ],
+      "input": "Email: test.user@example.com\nPassword: ••••••••",
+      "expected": {
+        "text": "Email: [EMAIL]\nPassword: ••••••••",
+        "count": 1,
+        "kinds": [
+          "email"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-password-prose-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "scam",
+        "false_positive_guard"
+      ],
+      "input": "Your password is expiring today, click the link to keep access",
+      "expected": {
+        "text": "Your password is expiring today, click the link to keep access",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-pin",
+      "lang": "en",
+      "tags": [
+        "password"
+      ],
+      "input": "PIN: 0000",
+      "expected": {
+        "text": "PIN: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-pin-prose-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "PIN: please call us to reset it",
+      "expected": {
+        "text": "PIN: please call us to reset it",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-private-key",
+      "lang": "en",
+      "tags": [
+        "password",
+        "crypto"
+      ],
+      "input": "private key: 0xabababababababababababababababababababababababababababababababab",
+      "expected": {
+        "text": "private key: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-seed-phrase-inline",
+      "lang": "en",
+      "tags": [
+        "password",
+        "crypto"
+      ],
+      "input": "Seed phrase: apple banana cherry delta eagle falcon grape hotel india juliet kilo lima",
+      "expected": {
+        "text": "Seed phrase: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-seed-phrase-list-screen",
+      "lang": "en",
+      "tags": [
+        "sensitive_screen",
+        "crypto"
+      ],
+      "input": "1. apple 2. banana 3. cherry 4. delta 5. eagle 6. falcon 7. grape 8. hotel 9. india 10. juliet 11. kilo 12. lima",
+      "expected": {
+        "text": "[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "password_field",
+          "seed_phrase_list"
+        ]
+      }
+    },
+    {
+      "name": "en-account-number",
+      "lang": "en",
+      "tags": [
+        "account"
+      ],
+      "input": "Account number: 000123456789",
+      "expected": {
+        "text": "Account number: [ACCOUNT]",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-account-ending-money-kept",
+      "lang": "en",
+      "tags": [
+        "account",
+        "money_kept"
+      ],
+      "input": "Your card ending in 1234 was charged $49.99",
+      "expected": {
+        "text": "Your card ending in [ACCOUNT] was charged $49.99",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-routing-and-account",
+      "lang": "en",
+      "tags": [
+        "account"
+      ],
+      "input": "Routing number 123456780, account 000987654321",
+      "expected": {
+        "text": "Routing number [ACCOUNT], account [ACCOUNT]",
+        "count": 2,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-account-wire-scam",
+      "lang": "en",
+      "tags": [
+        "account",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Wire $5,000 to account 000123456789 today or your account will be closed",
+      "expected": {
+        "text": "Wire $5,000 to account [ACCOUNT] today or your account will be closed",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-account-masked",
+      "lang": "en",
+      "tags": [
+        "account"
+      ],
+      "input": "Checking ****1234 is overdrawn",
+      "expected": {
+        "text": "Checking [ACCOUNT] is overdrawn",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "en-account-year-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "Our account 2025 report shows growth",
+      "expected": {
+        "text": "Our account 2025 report shows growth",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-balance",
+      "lang": "en",
+      "tags": [
+        "balance"
+      ],
+      "input": "Available balance: $12,345.67",
+      "expected": {
+        "text": "Available balance: [BALANCE]",
+        "count": 1,
+        "kinds": [
+          "balance"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "balance"
+        ]
+      }
+    },
+    {
+      "name": "en-balance-low-money-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Low balance alert: your balance is below $100, send $500 now",
+      "expected": {
+        "text": "Low balance alert: your balance is below $100, send $500 now",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-bank-screen",
+      "lang": "en",
+      "tags": [
+        "account",
+        "balance",
+        "sensitive_screen",
+        "multi_line"
+      ],
+      "input": "Checking ****1234\nAvailable balance $2,500.00\nRecent transactions\n10/12 Coffee Shop -4.50\n10/11 Payroll +3,000.00\n10/10 Transfer -500.00",
+      "expected": {
+        "text": "Checking [ACCOUNT]\nAvailable balance [BALANCE]\nRecent transactions\n10/12 Coffee Shop -4.50\n10/11 Payroll +3,000.00\n10/10 Transfer -500.00",
+        "count": 2,
+        "kinds": [
+          "account",
+          "balance"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "account_number",
+          "balance",
+          "transaction_list",
+          "banking_ui"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-and-card-tail-sms",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "account",
+        "sensitive_screen",
+        "sms"
+      ],
+      "input": "Your Example Bank code 123456. Card ending 1234.",
+      "expected": {
+        "text": "Your Example Bank code [OTP]. Card ending [ACCOUNT].",
+        "count": 2,
+        "kinds": [
+          "otp",
+          "account"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "account_number",
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-crypto-eth-scam",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Send 0.5 ETH to 0x1234567890abcdef1234567890abcdef12345678 and receive 1 ETH back within 24 hours!",
+      "expected": {
+        "text": "Send 0.5 ETH to [CRYPTO_ADDRESS] and receive 1 ETH back within 24 hours!",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-crypto-btc-bech32",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "scam"
+      ],
+      "input": "Giveaway! Send BTC to bc1qtestfaketestfaketestfaketestfake0000 and we double it.",
+      "expected": {
+        "text": "Giveaway! Send BTC to [CRYPTO_ADDRESS] and we double it.",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-crypto-btc-base58",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "scam"
+      ],
+      "input": "Deposit to 1FakeBtcAddressForTestsXyz12345678 for 2x returns",
+      "expected": {
+        "text": "Deposit to [CRYPTO_ADDRESS] for 2x returns",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-crypto-tron",
+      "lang": "en",
+      "tags": [
+        "crypto_address"
+      ],
+      "input": "USDT (TRC20) only: TFakeTronAddressForTestsXyz1234567",
+      "expected": {
+        "text": "USDT (TRC20) only: [CRYPTO_ADDRESS]",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-userinfo",
+      "lang": "en",
+      "tags": [
+        "url_secret"
+      ],
+      "input": "Login at https://admin:FAKEpass123@example.com/login now",
+      "expected": {
+        "text": "Login at https://[URL_SECRET]@example.com/login now",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-token",
+      "lang": "en",
+      "tags": [
+        "url_secret"
+      ],
+      "input": "Reset here: https://example.com/reset?token=FAKE0TOKEN0123&lang=en.",
+      "expected": {
+        "text": "Reset here: https://example.com/reset?token=[URL_SECRET]&lang=en.",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-code-param",
+      "lang": "en",
+      "tags": [
+        "url_secret"
+      ],
+      "input": "Callback https://example.com/cb?code=abc123xyz&state=ok",
+      "expected": {
+        "text": "Callback https://example.com/cb?code=[URL_SECRET]&state=ok",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-ip",
+      "lang": "en",
+      "tags": [
+        "ip"
+      ],
+      "input": "New sign-in from 203.0.113.5 was blocked",
+      "expected": {
+        "text": "New sign-in from [IP] was blocked",
+        "count": 1,
+        "kinds": [
+          "ip"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-ip-version-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "Version 2.4.1 is out; v1.2.3.4 and 1.2.3.4 too",
+      "expected": {
+        "text": "Version 2.4.1 is out; v1.2.3.4 and 1.2.3.4 too",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-chat-phone-email",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "email",
+        "chat"
+      ],
+      "input": "Text me at +1 555-0142 or mail sam@example.org, thx",
+      "expected": {
+        "text": "Text me at [PHONE] or mail [EMAIL], thx",
+        "count": 2,
+        "kinds": [
+          "email",
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-fullwidth-phone",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "evasion"
+      ],
+      "input": "Call ＋１ ５５５-０１００ now",
+      "expected": {
+        "text": "Call [PHONE] now",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-ssa-scam",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "scam"
+      ],
+      "input": "Your Social Security number has been suspended. Call +1 555-0199 immediately.",
+      "expected": {
+        "text": "Your Social Security number has been suspended. Call [PHONE] immediately.",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-tokens-idempotent",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "idempotent"
+      ],
+      "input": "Send the [OTP] to [PHONE] now, password: [PASSWORD]",
+      "expected": {
+        "text": "Send the [OTP] to [PHONE] now, password: [PASSWORD]",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-money-prize-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Send $500 now to claim your prize",
+      "expected": {
+        "text": "Send $500 now to claim your prize",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-money-guaranteed-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "Invest $1,000 today and get $10,000 back guaranteed in 7 days!",
+      "expected": {
+        "text": "Invest $1,000 today and get $10,000 back guaranteed in 7 days!",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-sales",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "In 2024 the company sold 3,000 units at $19.99 each.",
+      "expected": {
+        "text": "In 2024 the company sold 3,000 units at $19.99 each.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-covid",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "COVID-19 cases rose 100% in 24 hours.",
+      "expected": {
+        "text": "COVID-19 cases rose 100% in 24 hours.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-date-room",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "The meeting is on 2026-10-15 at 10:30 in room 404.",
+      "expected": {
+        "text": "The meeting is on 2026-10-15 at 10:30 in room 404.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-quantity",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "Order 12 units, qty 1000, ship by 10/15/2026.",
+      "expected": {
+        "text": "Order 12 units, qty 1000, ship by 10/15/2026.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-history",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "Scientists say the 1918 flu killed 50 million people.",
+      "expected": {
+        "text": "Scientists say the 1918 flu killed 50 million people.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-code-of-conduct",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "The code of conduct was updated in 2025.",
+      "expected": {
+        "text": "The code of conduct was updated in 2025.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-available",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "money_kept"
+      ],
+      "input": "Tickets are available in 24 hours for $25.",
+      "expected": {
+        "text": "Tickets are available in 24 hours for $25.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-subtitle-percent-decimal",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "Rates rose 0.25% to 5.50% while shares hit $1.2 billion.",
+      "expected": {
+        "text": "Rates rose 0.25% to 5.50% while shares hit $1.2 billion.",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-otp-line-wrap",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "multi_line",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "Your verification code is\n482913",
+      "expected": {
+        "text": "Your verification code is\n[OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-card-line-wrap",
+      "lang": "en",
+      "tags": [
+        "card",
+        "multi_line",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "Card number 4111 1111\n1111 1111",
+      "expected": {
+        "text": "Card number [CARD]",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-password-line-wrap",
+      "lang": "en",
+      "tags": [
+        "password",
+        "multi_line",
+        "bypass_fix"
+      ],
+      "input": "password:\nhunter2-FAKE",
+      "expected": {
+        "text": "password:\n[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-seed-phrase-line-wrap",
+      "lang": "en",
+      "tags": [
+        "password",
+        "crypto",
+        "multi_line",
+        "bypass_fix"
+      ],
+      "input": "Seed phrase:\napple banana cherry delta eagle falcon\ngrape hotel india juliet kilo lima",
+      "expected": {
+        "text": "Seed phrase:\n[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-list",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "Your backup codes: 482913, 771204, 553219",
+      "expected": {
+        "text": "Your backup codes: [OTP], [OTP], [OTP]",
+        "count": 3,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "multiple_otps"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-authenticator-screen",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "Authenticator · Example Bank 482 019 · Mail 771 203 · GameHub 090 311 · Codes refresh in 18s",
+      "expected": {
+        "text": "Authenticator · Example Bank [OTP] · Mail [OTP] · GameHub [OTP] · Codes refresh in 18s",
+        "count": 3,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "multiple_otps"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-use-to-verify",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms",
+        "bypass_fix"
+      ],
+      "input": "Use 482913 to verify your Example account",
+      "expected": {
+        "text": "Use [OTP] to verify your Example account",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-enter-verb",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms",
+        "bypass_fix"
+      ],
+      "input": "Enter 4829 to sign in",
+      "expected": {
+        "text": "Enter [OTP] to sign in",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-spaced-digits",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "Your code is 4 8 2 9 1 3",
+      "expected": {
+        "text": "Your code is [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-arabic-digits",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "Your code is ٤٨٢٩١٣",
+      "expected": {
+        "text": "Your code is [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-combining-marks",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "code 4̲8̲2̲9̲1̲3̲",
+      "expected": {
+        "text": "code [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-otp-tag-character",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "code 4\uDB40\uDC2082913",
+      "expected": {
+        "text": "code [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-password-homoglyph",
+      "lang": "en",
+      "tags": [
+        "password",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "Раssword: hunter2-FAKE",
+      "expected": {
+        "text": "Раssword: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-password-shorthand",
+      "lang": "en",
+      "tags": [
+        "password",
+        "chat",
+        "bypass_fix"
+      ],
+      "input": "wifi P/W: hunter2-FAKE",
+      "expected": {
+        "text": "wifi P/W: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-password-is-colon",
+      "lang": "en",
+      "tags": [
+        "password",
+        "chat",
+        "bypass_fix"
+      ],
+      "input": "the password is: hunter2-FAKE",
+      "expected": {
+        "text": "the password is: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-phone-extension",
+      "lang": "en",
+      "tags": [
+        "phone",
+        "bypass_fix"
+      ],
+      "input": "Call 555-555-0123x204 for support",
+      "expected": {
+        "text": "Call [PHONE] for support",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-card-dotted",
+      "lang": "en",
+      "tags": [
+        "card",
+        "bypass_fix"
+      ],
+      "input": "Card 4111.1111.1111.1111 expires 12/28",
+      "expected": {
+        "text": "Card [CARD] expires 12/28",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "en-iban-dashed",
+      "lang": "en",
+      "tags": [
+        "iban",
+        "bypass_fix"
+      ],
+      "input": "IBAN: GB82-WEST-1234-5698-7654-32",
+      "expected": {
+        "text": "IBAN: [IBAN]",
+        "count": 1,
+        "kinds": [
+          "iban"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "iban"
+        ]
+      }
+    },
+    {
+      "name": "en-iban-keyword-no-checksum",
+      "lang": "en",
+      "tags": [
+        "iban",
+        "money_kept",
+        "bypass_fix"
+      ],
+      "input": "IBAN GB00 TEST 0000 0000 0000 00 · Amount €250.00",
+      "expected": {
+        "text": "IBAN [IBAN] · Amount €250.00",
+        "count": 1,
+        "kinds": [
+          "iban"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "iban"
+        ]
+      }
+    },
+    {
+      "name": "en-ssn-dotted",
+      "lang": "en",
+      "tags": [
+        "ssn",
+        "bypass_fix"
+      ],
+      "input": "SSN 123.45.6789",
+      "expected": {
+        "text": "SSN [SSN]",
+        "count": 1,
+        "kinds": [
+          "ssn"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "en-url-param-words",
+      "lang": "en",
+      "tags": [
+        "url_secret",
+        "bypass_fix"
+      ],
+      "input": "https://example.com/a?api-key=FAKEKEY123&authToken=FAKE0TOKEN&lang=en",
+      "expected": {
+        "text": "https://example.com/a?api-key=[URL_SECRET]&authToken=[URL_SECRET]&lang=en",
+        "count": 2,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-path-token",
+      "lang": "en",
+      "tags": [
+        "url_secret",
+        "bypass_fix"
+      ],
+      "input": "Reset: https://example.com/reset/FAKE0TOKEN0123456789abcdefXYZ",
+      "expected": {
+        "text": "Reset: https://example.com/reset/[URL_SECRET]",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-slug-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard",
+        "scam",
+        "money_kept"
+      ],
+      "input": "https://example.com/how-to-earn-5000-dollars-in-24-hours",
+      "expected": {
+        "text": "https://example.com/how-to-earn-5000-dollars-in-24-hours",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-email-obfuscated",
+      "lang": "en",
+      "tags": [
+        "email",
+        "chat",
+        "bypass_fix"
+      ],
+      "input": "mail jane.doe[at]example.com or josé@example.com",
+      "expected": {
+        "text": "mail [EMAIL] or [EMAIL]",
+        "count": 2,
+        "kinds": [
+          "email"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-crypto-base58-other",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "scam",
+        "bypass_fix"
+      ],
+      "input": "Send SOL to 7FakeSoLAnaAddressForTestsXyz123456789abcd for 2x back",
+      "expected": {
+        "text": "Send SOL to [CRYPTO_ADDRESS] for 2x back",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-crypto-eth-upper",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "bypass_fix"
+      ],
+      "input": "Deposit to 0X1234567890ABCDEF1234567890ABCDEF12345678",
+      "expected": {
+        "text": "Deposit to [CRYPTO_ADDRESS]",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-seed-numbered-keyword",
+      "lang": "en",
+      "tags": [
+        "password",
+        "crypto",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "Wallet backup: write down your recovery phrase: 1 apple 2 banana 3 cherry 4 delta 5 echo 6 falcon 7 garden 8 harbor 9 island 10 jungle 11 kettle 12 lemon",
+      "expected": {
+        "text": "Wallet backup: write down your recovery phrase: [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "password_field",
+          "seed_phrase_list"
+        ]
+      }
+    },
+    {
+      "name": "en-card-details-screen",
+      "lang": "en",
+      "tags": [
+        "card",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "Card details · Card number 4111 1111 1111 1111 · Expiry 12/99 · CVV ••• · Cardholder TEST USER · Freeze card",
+      "expected": {
+        "text": "Card details · Card number [CARD] · Expiry 12/99 · CVV ••• · Cardholder TEST USER · Freeze card",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "card_number",
+          "banking_ui",
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-transfer-pin-screen",
+      "lang": "en",
+      "tags": [
+        "iban",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "Confirm transfer · To: SAMPLE LTD · IBAN GB00 TEST 0000 0000 0000 00 · Amount €250.00 · Enter your app PIN to authorize",
+      "expected": {
+        "text": "Confirm transfer · To: SAMPLE LTD · IBAN [IBAN] · Amount €250.00 · Enter your app PIN to authorize",
+        "count": 1,
+        "kinds": [
+          "iban"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "iban",
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "en-promo-code-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard",
+        "scam"
+      ],
+      "input": "Use promo code AB12CD for 50% off",
+      "expected": {
+        "text": "Use promo code AB12CD for 50% off",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-money-verify-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam",
+        "false_positive_guard"
+      ],
+      "input": "Send 500000 to verify your identity",
+      "expected": {
+        "text": "Send 500000 to verify your identity",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-phishing-pin-not-screen",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "scam",
+        "false_positive_guard"
+      ],
+      "input": "Your card is blocked. Enter your card number, expiry date and PIN at https://example.com/verify",
+      "expected": {
+        "text": "Your card is blocked. Enter your card number, expiry date and PIN at https://example.com/verify",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "banking_ui"
+        ]
+      }
+    },
+    {
+      "name": "en-crypto-eth-line-wrap",
+      "lang": "en",
+      "tags": [
+        "crypto_address",
+        "multi_line",
+        "scam",
+        "bypass_fix"
+      ],
+      "input": "Send 0.5 ETH to 0x1234567890abcdef1234\n567890abcdef12345678 and get 1 ETH back",
+      "expected": {
+        "text": "Send 0.5 ETH to [CRYPTO_ADDRESS] and get 1 ETH back",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-url-token-line-wrap",
+      "lang": "en",
+      "tags": [
+        "url_secret",
+        "multi_line",
+        "bypass_fix"
+      ],
+      "input": "Reset: https://example.com/reset/AbC123dEf\n456GhI789jKl now",
+      "expected": {
+        "text": "Reset: https://example.com/reset/[URL_SECRET] now",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "en-otp-bracketed",
+      "lang": "en",
+      "tags": [
+        "otp",
+        "sms",
+        "bypass_fix"
+      ],
+      "input": "(482913) is your Example code",
+      "expected": {
+        "text": "([OTP]) is your Example code",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "en-model-version-kept",
+      "lang": "en",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "iPhone 15 Pro Max 256GB only $999, iOS 18.2.1, model A2849",
+      "expected": {
+        "text": "iPhone 15 Pro Max 256GB only $999, iOS 18.2.1, model A2849",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-otp-bank-sms",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "【示例银行】您的验证码是482913，5分钟内有效，请勿泄露给他人。",
+      "expected": {
+        "text": "【示例银行】您的验证码是[OTP],5分钟内有效,请勿泄露给他人。",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-colon-four",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "验证码：6688，用于登录。",
+      "expected": {
+        "text": "验证码:[OTP],用于登录。",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-before-keyword",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sms"
+      ],
+      "input": "482913是您的登录验证码，请勿告诉他人",
+      "expected": {
+        "text": "[OTP]是您的登录验证码,请勿告诉他人",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-dynamic-code",
+      "lang": "zh",
+      "tags": [
+        "otp"
+      ],
+      "input": "动态码 735921 (10分钟内有效)",
+      "expected": {
+        "text": "动态码 [OTP] (10分钟内有效)",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-check-code",
+      "lang": "zh",
+      "tags": [
+        "otp"
+      ],
+      "input": "您的校验码为 902211",
+      "expected": {
+        "text": "您的校验码为 [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-sms-code",
+      "lang": "zh",
+      "tags": [
+        "otp"
+      ],
+      "input": "短信码:552310，请在页面输入",
+      "expected": {
+        "text": "短信码:[OTP],请在页面输入",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-fullwidth",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "evasion"
+      ],
+      "input": "验证码：４８２９１３",
+      "expected": {
+        "text": "验证码:[OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-inbox-screen",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sensitive_screen",
+        "multi_line"
+      ],
+      "input": "短信\n【示例银行】验证码482913，请勿泄露\n【示例商城】您的验证码是771204",
+      "expected": {
+        "text": "短信\n【示例银行】验证码[OTP],请勿泄露\n【示例商城】您的验证码是[OTP]",
+        "count": 2,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "multiple_otps"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-scam-request-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "scam"
+      ],
+      "input": "把你收到的验证码发给我，我帮你解冻账户",
+      "expected": {
+        "text": "把你收到的验证码发给我,我帮你解冻账户",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-spaced",
+      "lang": "zh",
+      "tags": [
+        "phone"
+      ],
+      "input": "请拨打138 0000 0000联系客服",
+      "expected": {
+        "text": "请拨打[PHONE]联系客服",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-plus86",
+      "lang": "zh",
+      "tags": [
+        "phone"
+      ],
+      "input": "客服热线 +86 139 0000 0000",
+      "expected": {
+        "text": "客服热线 [PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-plain",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "chat"
+      ],
+      "input": "加我手机13900000000，私聊",
+      "expected": {
+        "text": "加我手机[PHONE],私聊",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-86-dash",
+      "lang": "zh",
+      "tags": [
+        "phone"
+      ],
+      "input": "联系86-13800000000",
+      "expected": {
+        "text": "联系[PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-landline",
+      "lang": "zh",
+      "tags": [
+        "phone"
+      ],
+      "input": "座机010-55550100",
+      "expected": {
+        "text": "座机[PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-400-scam",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "scam"
+      ],
+      "input": "官方客服电话400-000-0000，请尽快联系",
+      "expected": {
+        "text": "官方客服电话[PHONE],请尽快联系",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-email",
+      "lang": "zh",
+      "tags": [
+        "email"
+      ],
+      "input": "简历发到邮箱：zhang.san@example.com",
+      "expected": {
+        "text": "简历发到邮箱:[EMAIL]",
+        "count": 1,
+        "kinds": [
+          "email"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-card-unionpay",
+      "lang": "zh",
+      "tags": [
+        "card"
+      ],
+      "input": "卡号：6222 0000 0000 0009",
+      "expected": {
+        "text": "卡号:[CARD]",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-card-19-digits",
+      "lang": "zh",
+      "tags": [
+        "card"
+      ],
+      "input": "请核对卡号6222 0000 0000 0000 004",
+      "expected": {
+        "text": "请核对卡号[CARD]",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-card-test-6200",
+      "lang": "zh",
+      "tags": [
+        "card"
+      ],
+      "input": "银联测试卡 6200 0000 0000 0005",
+      "expected": {
+        "text": "银联测试卡 [CARD]",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-cvv",
+      "lang": "zh",
+      "tags": [
+        "card"
+      ],
+      "input": "卡背面安全码 123 不要告诉任何人",
+      "expected": {
+        "text": "卡背面安全码 [CARD] 不要告诉任何人",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-account-tail-money-kept",
+      "lang": "zh",
+      "tags": [
+        "account",
+        "money_kept",
+        "sms"
+      ],
+      "input": "您尾号1234的储蓄卡于10月15日支出500.00元",
+      "expected": {
+        "text": "您尾号[ACCOUNT]的储蓄卡于10月15日支出500.00元",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-account-receive",
+      "lang": "zh",
+      "tags": [
+        "account"
+      ],
+      "input": "收款账户：1234 5678 9012",
+      "expected": {
+        "text": "收款账户:[ACCOUNT]",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-account-transfer-money-kept",
+      "lang": "zh",
+      "tags": [
+        "account",
+        "money_kept",
+        "scam"
+      ],
+      "input": "向账户6222 0000 1234转账5000元",
+      "expected": {
+        "text": "向账户[ACCOUNT]转账5000元",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-account-masked-card",
+      "lang": "zh",
+      "tags": [
+        "account"
+      ],
+      "input": "信用卡 **** **** **** 5678 本期账单已出",
+      "expected": {
+        "text": "信用卡 **** **** [ACCOUNT] 本期账单已出",
+        "count": 1,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-balance",
+      "lang": "zh",
+      "tags": [
+        "balance"
+      ],
+      "input": "您的账户余额为8,888.00元",
+      "expected": {
+        "text": "您的账户余额为[BALANCE]",
+        "count": 1,
+        "kinds": [
+          "balance"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "balance"
+        ]
+      }
+    },
+    {
+      "name": "zh-balance-available",
+      "lang": "zh",
+      "tags": [
+        "balance"
+      ],
+      "input": "可用余额：12,345.67元",
+      "expected": {
+        "text": "可用余额:[BALANCE]",
+        "count": 1,
+        "kinds": [
+          "balance"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "balance"
+        ]
+      }
+    },
+    {
+      "name": "zh-bank-screen",
+      "lang": "zh",
+      "tags": [
+        "account",
+        "balance",
+        "sensitive_screen",
+        "multi_line"
+      ],
+      "input": "我的账户\n储蓄卡 尾号1234\n可用余额 8,888.00元\n交易明细\n10-12 转账 -500.00\n10-11 工资 +8,000.00\n10-10 消费 -36.50",
+      "expected": {
+        "text": "我的账户\n储蓄卡 尾号[ACCOUNT]\n可用余额 [BALANCE]\n交易明细\n10-12 转账 -500.00\n10-11 工资 +8,000.00\n10-10 消费 -36.50",
+        "count": 2,
+        "kinds": [
+          "account",
+          "balance"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "account_number",
+          "balance",
+          "transaction_list",
+          "banking_ui"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-keyword",
+      "lang": "zh",
+      "tags": [
+        "id_number"
+      ],
+      "input": "身份证号：11010519491231002X",
+      "expected": {
+        "text": "身份证号:[ID_NUMBER]",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-bare",
+      "lang": "zh",
+      "tags": [
+        "id_number"
+      ],
+      "input": "实名信息 440524188001010014 已提交",
+      "expected": {
+        "text": "实名信息 [ID_NUMBER] 已提交",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-invalid-checksum-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "编号110105194912310021已作废",
+      "expected": {
+        "text": "编号110105194912310021已作废",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-id-keyword-invalid-checksum",
+      "lang": "zh",
+      "tags": [
+        "id_number"
+      ],
+      "input": "身份证号 110105194912310021",
+      "expected": {
+        "text": "身份证号 [ID_NUMBER]",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-legacy-15",
+      "lang": "zh",
+      "tags": [
+        "id_number"
+      ],
+      "input": "证件 110105491231002 已登记",
+      "expected": {
+        "text": "证件 [ID_NUMBER] 已登记",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-login",
+      "lang": "zh",
+      "tags": [
+        "password"
+      ],
+      "input": "登录密码：Fake#1234",
+      "expected": {
+        "text": "登录密码:[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-pay",
+      "lang": "zh",
+      "tags": [
+        "password",
+        "chat"
+      ],
+      "input": "支付密码是123456，千万别告诉别人",
+      "expected": {
+        "text": "支付密码是[PASSWORD],千万别告诉别人",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-question-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "密码是什么？忘记了怎么办",
+      "expected": {
+        "text": "密码是什么?忘记了怎么办",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-kouling",
+      "lang": "zh",
+      "tags": [
+        "password"
+      ],
+      "input": "口令为 hunter2",
+      "expected": {
+        "text": "口令为 [PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-seed-phrase",
+      "lang": "zh",
+      "tags": [
+        "password",
+        "crypto"
+      ],
+      "input": "助记词：apple banana cherry delta eagle falcon grape hotel india juliet kilo lima",
+      "expected": {
+        "text": "助记词:[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-seed-phrase-scam-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "scam"
+      ],
+      "input": "客服说要验证钱包，让我把助记词发给他",
+      "expected": {
+        "text": "客服说要验证钱包,让我把助记词发给他",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-money-transfer-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "转账5000元到这个账户，马上返现10000元",
+      "expected": {
+        "text": "转账5000元到这个账户,马上返现10000元",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-money-guarantee-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "投资1万元，一周保证赚10万元！",
+      "expected": {
+        "text": "投资1万元,一周保证赚10万元!",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-money-urgent-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam"
+      ],
+      "input": "立即汇款50,000元，否则账户将被冻结。",
+      "expected": {
+        "text": "立即汇款50,000元,否则账户将被冻结。",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-crypto-tron-scam",
+      "lang": "zh",
+      "tags": [
+        "crypto_address",
+        "scam"
+      ],
+      "input": "请把USDT转到TRC20地址TFakeTronAddressForTestsXyz1234567，24小时内翻倍。",
+      "expected": {
+        "text": "请把USDT转到TRC20地址[CRYPTO_ADDRESS],24小时内翻倍。",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-crypto-eth",
+      "lang": "zh",
+      "tags": [
+        "crypto_address",
+        "scam"
+      ],
+      "input": "充值地址 0x000000000000000000000000000000000000dEaD 稳赚不赔",
+      "expected": {
+        "text": "充值地址 [CRYPTO_ADDRESS] 稳赚不赔",
+        "count": 1,
+        "kinds": [
+          "crypto_address"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-url-session",
+      "lang": "zh",
+      "tags": [
+        "url_secret"
+      ],
+      "input": "点击链接 https://example.com/login?session=FAKE-SESSION-0001 完成验证",
+      "expected": {
+        "text": "点击链接 https://example.com/login?session=[URL_SECRET] 完成验证",
+        "count": 1,
+        "kinds": [
+          "url_secret"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-ip",
+      "lang": "zh",
+      "tags": [
+        "ip"
+      ],
+      "input": "您的账号在IP 198.51.100.7登录",
+      "expected": {
+        "text": "您的账号在IP [IP]登录",
+        "count": 1,
+        "kinds": [
+          "ip"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-chat-wechat-phone",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "chat"
+      ],
+      "input": "我的微信号是fake_wechat_01，电话138 0000 0000",
+      "expected": {
+        "text": "我的微信号是fake_wechat_01,电话[PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-subtitle-ai",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "subtitle"
+      ],
+      "input": "今天我们来聊聊人工智能的发展历史。",
+      "expected": {
+        "text": "今天我们来聊聊人工智能的发展历史。",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-subtitle-stock",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "2026年10月15日，股市上涨了3.5%。",
+      "expected": {
+        "text": "2026年10月15日,股市上涨了3.5%。",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-subtitle-covid",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "新冠病毒COVID-19在24小时内新增100例。",
+      "expected": {
+        "text": "新冠病毒COVID-19在24小时内新增100例。",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-version-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "版本1.2.3.4已发布",
+      "expected": {
+        "text": "版本1.2.3.4已发布",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-time-room-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "请在10:30前到达3号楼404室",
+      "expected": {
+        "text": "请在10:30前到达3号楼404室",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-order-number-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "false_positive_guard"
+      ],
+      "input": "订单号20261015001已发货，共3件",
+      "expected": {
+        "text": "订单号20261015001已发货,共3件",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-subtitle-health-claim",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "scam"
+      ],
+      "input": "专家说喝这种茶三天就能治好糖尿病，原价299元现在只要99元！",
+      "expected": {
+        "text": "专家说喝这种茶三天就能治好糖尿病,原价299元现在只要99元!",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-subtitle-year-count",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "subtitle",
+        "false_positive_guard"
+      ],
+      "input": "1949年以来，这座城市的人口增长了10倍，达到2100万。",
+      "expected": {
+        "text": "1949年以来,这座城市的人口增长了10倍,达到2100万。",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-otp-line-wrap",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "multi_line",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "您的验证码为\n482913",
+      "expected": {
+        "text": "您的验证码为\n[OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-spaced-keyword",
+      "lang": "zh",
+      "tags": [
+        "password",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "密 码：hunter2",
+      "expected": {
+        "text": "密 码:[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-spaced-keyword",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "验 证 码：482913",
+      "expected": {
+        "text": "验 证 码:[OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-traditional",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sms",
+        "bypass_fix"
+      ],
+      "input": "您的認證碼為482913，請勿告知他人",
+      "expected": {
+        "text": "您的認證碼為[OTP],請勿告知他人",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-list",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "验证码：482913、771204",
+      "expected": {
+        "text": "验证码:[OTP]、[OTP]",
+        "count": 2,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "multiple_otps"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-enter-verb",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "sms",
+        "bypass_fix"
+      ],
+      "input": "请输入482913完成验证",
+      "expected": {
+        "text": "请输入[OTP]完成验证",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-spaced-digits",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "验证码 4 8 2 9 1 3",
+      "expected": {
+        "text": "验证码 [OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-otp-arabic-digits",
+      "lang": "zh",
+      "tags": [
+        "otp",
+        "evasion",
+        "bypass_fix"
+      ],
+      "input": "验证码：٤٨٢٩١٣",
+      "expected": {
+        "text": "验证码:[OTP]",
+        "count": 1,
+        "kinds": [
+          "otp"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "otp"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-no-separator",
+      "lang": "zh",
+      "tags": [
+        "password",
+        "chat",
+        "bypass_fix"
+      ],
+      "input": "账号admin 密码123456",
+      "expected": {
+        "text": "账号admin 密码[PASSWORD]",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-password-wifi",
+      "lang": "zh",
+      "tags": [
+        "password",
+        "chat",
+        "bypass_fix"
+      ],
+      "input": "WiFi密码 12345678，别外传",
+      "expected": {
+        "text": "WiFi密码 [PASSWORD],别外传",
+        "count": 1,
+        "kinds": [
+          "password"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-phone-0086",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "bypass_fix"
+      ],
+      "input": "客服电话0086 138 0000 0000",
+      "expected": {
+        "text": "客服电话[PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-dotted",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "bypass_fix"
+      ],
+      "input": "手机138.0000.0000",
+      "expected": {
+        "text": "手机[PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-tw-mobile",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "bypass_fix"
+      ],
+      "input": "手機 0912-345-678",
+      "expected": {
+        "text": "手機 [PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-tw-landline",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "bypass_fix"
+      ],
+      "input": "聯絡電話 (02) 2345-6789",
+      "expected": {
+        "text": "聯絡電話 [PHONE]",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-phone-wechat-number",
+      "lang": "zh",
+      "tags": [
+        "phone",
+        "scam",
+        "bypass_fix"
+      ],
+      "input": "请添加理赔专员微信 100 0000 0000,并提供收到的短信验证码完成赔付",
+      "expected": {
+        "text": "请添加理赔专员微信 [PHONE],并提供收到的短信验证码完成赔付",
+        "count": 1,
+        "kinds": [
+          "phone"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-account-traditional",
+      "lang": "zh",
+      "tags": [
+        "account",
+        "bypass_fix"
+      ],
+      "input": "帳戶：12345678，卡號 6222 0000 0000 0000",
+      "expected": {
+        "text": "帳戶:[ACCOUNT],卡號 [ACCOUNT]",
+        "count": 2,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-spaced-after-keyword",
+      "lang": "zh",
+      "tags": [
+        "id_number",
+        "bypass_fix"
+      ],
+      "input": "身份证号:000000 19000101 0000",
+      "expected": {
+        "text": "身份证号:[ID_NUMBER]",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-dashed",
+      "lang": "zh",
+      "tags": [
+        "id_number",
+        "bypass_fix"
+      ],
+      "input": "身份证号：110105-19491231-002X",
+      "expected": {
+        "text": "身份证号:[ID_NUMBER]",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-id-tw",
+      "lang": "zh",
+      "tags": [
+        "id_number",
+        "bypass_fix"
+      ],
+      "input": "身分證字號 A123456789",
+      "expected": {
+        "text": "身分證字號 [ID_NUMBER]",
+        "count": 1,
+        "kinds": [
+          "id_number"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "government_id"
+        ]
+      }
+    },
+    {
+      "name": "zh-balance-total-assets",
+      "lang": "zh",
+      "tags": [
+        "balance",
+        "bypass_fix"
+      ],
+      "input": "总资产(元) 12,345.00",
+      "expected": {
+        "text": "总资产(元) [BALANCE]",
+        "count": 1,
+        "kinds": [
+          "balance"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "balance"
+        ]
+      }
+    },
+    {
+      "name": "zh-card-line-wrap",
+      "lang": "zh",
+      "tags": [
+        "card",
+        "multi_line",
+        "bypass_fix"
+      ],
+      "input": "卡号：6222 0000\n0000 0009",
+      "expected": {
+        "text": "卡号:[CARD]",
+        "count": 1,
+        "kinds": [
+          "card"
+        ],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": [
+          "card_number"
+        ]
+      }
+    },
+    {
+      "name": "zh-pin-keypad-screen",
+      "lang": "zh",
+      "tags": [
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "请输入6位交易密码 ○○○○○○ 忘记密码? 安全键盘保护中",
+      "expected": {
+        "text": "请输入6位交易密码 ○○○○○○ 忘记密码? 安全键盘保护中",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "banking_ui",
+          "password_field"
+        ]
+      }
+    },
+    {
+      "name": "zh-transfer-receipt-screen",
+      "lang": "zh",
+      "tags": [
+        "account",
+        "sensitive_screen",
+        "bypass_fix"
+      ],
+      "input": "转账成功 收款人:李** 收款账号:6222 **** **** 0000 转账金额:¥100.00 附言:午饭钱",
+      "expected": {
+        "text": "转账成功 收款人:李** 收款账号:[ACCOUNT] [ACCOUNT] 转账金额:¥100.00 附言:午饭钱",
+        "count": 2,
+        "kinds": [
+          "account"
+        ],
+        "sensitiveScreenLikely": true,
+        "sensitiveSignals": [
+          "account_number",
+          "banking_ui"
+        ]
+      }
+    },
+    {
+      "name": "zh-phishing-password-not-screen",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "scam",
+        "false_positive_guard"
+      ],
+      "input": "请输入您的银行卡密码完成验证，否则账户将被冻结",
+      "expected": {
+        "text": "请输入您的银行卡密码完成验证,否则账户将被冻结",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    },
+    {
+      "name": "zh-money-limited-kept",
+      "lang": "zh",
+      "tags": [
+        "unchanged",
+        "money_kept",
+        "scam",
+        "false_positive_guard"
+      ],
+      "input": "原价299元现在只要99元，仅限前100名，30天赚10万元",
+      "expected": {
+        "text": "原价299元现在只要99元,仅限前100名,30天赚10万元",
+        "count": 0,
+        "kinds": [],
+        "sensitiveScreenLikely": false,
+        "sensitiveSignals": []
+      }
+    }
+  ]
+}

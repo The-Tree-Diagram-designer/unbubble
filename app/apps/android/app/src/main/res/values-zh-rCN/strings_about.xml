@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  设置 › 关于、开源许可。单独一个文件。界面名：戳泡泡（中文）/ Unbubble（英文）；不用 保护 / 防护 / 阅读伴侣。
+-->
+<resources>
+    <!-- 关于页标题和设置里的入口 -->
+    <string name="about_title">关于戳泡泡</string>
+    <!-- %1$s = 版本名，%2$d = 版本号 -->
+    <string name="about_version">版本 %1$s（%2$d）</string>
+    <!-- 只打 arm64-v8a -->
+    <string name="about_requires_64bit">需要 64 位安卓手机（64 位 ARM，安卓 10 及以上）。</string>
+    <!-- %1$s = 模型包和版本，取自模型包清单 -->
+    <string name="about_models">模型：%1$s</string>
+    <!-- %1$s / %2$s = 第一层 / 第二层的模型编号 -->
+    <string name="about_model_layers">第一层：%1$s · 第二层：%2$s</string>
+    <!-- 安装包里没有模型包 -->
+    <string name="about_models_none">模型：本版本未包含</string>
+    <!-- 打包测试用的占位文件 -->
+    <string name="about_models_placeholder">模型：尚无（测试版，只有占位文件）</string>
+    <!-- %1$s = 上线法典版本 v3.33 -->
+    <string name="about_law">判断规则：%1$s</string>
+    <string name="about_offline">全部在手机上处理，不联网。</string>
+    <!-- 检索请求由浏览器发出 -->
+    <string name="about_offline_look_up">“去查一下”会在你自己的浏览器里打开搜索，联网的是浏览器，不是戳泡泡。</string>
+    <string name="about_preliminary">结果是初步的。戳泡泡不是事实核查工具。</string>
+    <!-- 许可页标题和按钮 -->
+    <string name="about_licenses">开源许可</string>
+    <!-- 设置页的模型状态，StudentRuntime.status -->
+    <string name="settings_model_not_ready">模型：未就绪，不读取也不检查任何内容。</string>
+    <!-- 只用第一层，比如内存小的手机 -->
+    <string name="settings_model_layer1">模型：只用第一层</string>
+    <!-- 两层都用 -->
+    <string name="settings_model_two_layers">模型：两层都用</string>
+    <!-- 设置 › 关于和关于页：完整版，BuildConfig.EDITION = full -->
+    <string name="about_edition_full">完整版</string>
+    <!-- 设置 › 关于和关于页：轻量版，BuildConfig.EDITION = lite -->
+    <string name="about_edition_lite">轻量版：只用第一层模型，体积更小、速度更快，提醒更少但更准。</string>
+    <!-- 0.1 预览版提示，首次打开时显示一次；引导第一页和关于页 -->
+    <string name="preview_notice_title">预览版</string>
+    <!-- 同上 -->
+    <string name="preview_notice_body">这是戳泡泡 0.1 预览版。目前约有一半的提醒还不够准确，主要是对“说错了后果有多严重”的判断仍有待提升。觉得哪条提醒不对，点“这条不对”就能收起。</string>
+</resources>

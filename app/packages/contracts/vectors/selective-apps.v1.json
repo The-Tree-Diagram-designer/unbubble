@@ -1,0 +1,5783 @@
+{
+  "format": "cf-selective-vectors",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/gating/vectors.ts buildSelectiveVectors()",
+  "contractVersion": "2.5.1",
+  "regenerate": "CF_UPDATE_VECTORS=1 npx vitest run packages/risk-core/src/gating/vectors.test.ts",
+  "defaultConfig": {
+    "promptCooldownMs": 86400000,
+    "notNowCooldownMs": 604800000,
+    "globalPromptLimit": 3,
+    "globalPromptWindowMs": 3600000,
+    "promptsEnabled": true,
+    "maxObservationAgeMs": 2000,
+    "maxFutureSkewMs": 1000,
+    "scanSources": [
+      "accessibility_event"
+    ],
+    "extraSensitivePackages": [],
+    "extraNeverScanPackages": [],
+    "ownPackageNames": [
+      "app.unbubble",
+      "app.unbubble.debug",
+      "com.cognitivefirewall.android",
+      "com.cognitivefirewall.android.debug",
+      "com.cognitivefirewall.app",
+      "com.cognitivefirewall.app.debug"
+    ],
+    "locale": "en-US"
+  },
+  "catalogs": {
+    "sensitivePackages": [
+      "com.google.android.apps.walletnfcrel",
+      "com.google.android.apps.nbu.paisa.user",
+      "com.samsung.android.spay",
+      "com.paypal.android.p2pmobile",
+      "com.venmo",
+      "com.squareup.cash",
+      "com.zellepay.zelle",
+      "com.revolut.revolut",
+      "com.transferwise.android",
+      "com.eg.android.AlipayGphone",
+      "com.unionpay",
+      "com.chase.sig.android",
+      "com.wf.wellsfargomobile",
+      "com.infonow.bofa",
+      "com.konylabs.capitalone",
+      "com.citi.citimobile",
+      "com.usaa.mobile.android.usaa",
+      "com.americanexpress.android.acctsvcs.us",
+      "com.barclays.android.barclaysmobilebanking",
+      "uk.co.hsbc.hsbcukmobilebanking",
+      "co.uk.getmondo",
+      "com.starlingbank.android",
+      "de.number26.android",
+      "com.starfinanz.smob.android.sfinanzstatus",
+      "cmb.pb",
+      "com.icbc",
+      "com.chinamworld.main",
+      "com.chinamworld.bocmbci",
+      "com.android.bankabc",
+      "com.bankcomm.Bankcomm",
+      "com.robinhood.android",
+      "com.fidelity.android",
+      "com.schwab.mobile",
+      "com.coinbase.android",
+      "com.binance.dev",
+      "com.wallet.crypto.trustapp",
+      "io.metamask",
+      "com.whatsapp",
+      "com.whatsapp.w4b",
+      "org.telegram.messenger",
+      "org.thoughtcrime.securesms",
+      "com.facebook.orca",
+      "jp.naver.line.android",
+      "com.viber.voip",
+      "com.kakao.talk",
+      "ch.threema.app",
+      "com.discord",
+      "com.tencent.mm",
+      "com.tencent.mobileqq",
+      "com.alibaba.android.rimet",
+      "com.google.android.apps.messaging",
+      "com.samsung.android.messaging",
+      "com.android.mms",
+      "com.android.messaging",
+      "com.google.android.gm",
+      "com.microsoft.office.outlook",
+      "com.yahoo.mobile.client.android.mail",
+      "ch.protonmail.android",
+      "com.samsung.android.email.provider",
+      "com.x8bit.bitwarden",
+      "com.agilebits.onepassword",
+      "com.lastpass.lpandroid",
+      "com.dashlane",
+      "keepass2android.keepass2android",
+      "com.kunzisoft.keepass.free",
+      "com.google.android.apps.authenticator2",
+      "com.azure.authenticator",
+      "com.authy.authy",
+      "com.duosecurity.duomobile",
+      "org.fedorahosted.freeotp",
+      "com.beemdevelopment.aegis"
+    ],
+    "sensitiveCatalog": [
+      {
+        "appId": "com.google.android.apps.walletnfcrel",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.google.android.apps.nbu.paisa.user",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.samsung.android.spay",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.paypal.android.p2pmobile",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.venmo",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.squareup.cash",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.zellepay.zelle",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.revolut.revolut",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.transferwise.android",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.eg.android.AlipayGphone",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.unionpay",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.chase.sig.android",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.wf.wellsfargomobile",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.infonow.bofa",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.konylabs.capitalone",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.citi.citimobile",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.usaa.mobile.android.usaa",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.americanexpress.android.acctsvcs.us",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.barclays.android.barclaysmobilebanking",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "uk.co.hsbc.hsbcukmobilebanking",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "co.uk.getmondo",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.starlingbank.android",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "de.number26.android",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.starfinanz.smob.android.sfinanzstatus",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "cmb.pb",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.icbc",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.chinamworld.main",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.chinamworld.bocmbci",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.android.bankabc",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.bankcomm.Bankcomm",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.robinhood.android",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.fidelity.android",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.schwab.mobile",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.coinbase.android",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.binance.dev",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.wallet.crypto.trustapp",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "io.metamask",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.whatsapp",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.whatsapp.w4b",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "org.telegram.messenger",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "org.thoughtcrime.securesms",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.facebook.orca",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "jp.naver.line.android",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.viber.voip",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.kakao.talk",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "ch.threema.app",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.discord",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.tencent.mm",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.tencent.mobileqq",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.alibaba.android.rimet",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.google.android.apps.messaging",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.samsung.android.messaging",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.android.mms",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.android.messaging",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.google.android.gm",
+        "category": "email",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.microsoft.office.outlook",
+        "category": "email",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.yahoo.mobile.client.android.mail",
+        "category": "email",
+        "tier": "warn"
+      },
+      {
+        "appId": "ch.protonmail.android",
+        "category": "email",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.samsung.android.email.provider",
+        "category": "email",
+        "tier": "warn"
+      },
+      {
+        "appId": "com.x8bit.bitwarden",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.agilebits.onepassword",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.lastpass.lpandroid",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.dashlane",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "keepass2android.keepass2android",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.kunzisoft.keepass.free",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.google.android.apps.authenticator2",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.azure.authenticator",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.authy.authy",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.duosecurity.duomobile",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "appId": "org.fedorahosted.freeotp",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "appId": "com.beemdevelopment.aegis",
+        "category": "authenticator",
+        "tier": "blocked"
+      }
+    ],
+    "sensitiveTokens": [
+      "bank",
+      "pay",
+      "wallet",
+      "financ",
+      "credit",
+      "loan",
+      "crypto",
+      "coin",
+      "binance",
+      "securities",
+      "broker",
+      "exchange",
+      "auth",
+      "otp",
+      "2fa",
+      "password",
+      "passwd",
+      "passkey",
+      "keepass",
+      "keychain",
+      "vault",
+      "yinhang",
+      "zhifu",
+      "qianbao",
+      "jinrong",
+      "zhengquan",
+      "xinyongka",
+      "licai",
+      "messenger",
+      "messag",
+      "chat",
+      "sms",
+      "mms",
+      "mail"
+    ],
+    "tokenCatalog": [
+      {
+        "token": "bank",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "pay",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "token": "wallet",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "token": "financ",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "credit",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "loan",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "crypto",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "coin",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "binance",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "securities",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "broker",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "exchange",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "auth",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "token": "otp",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "token": "2fa",
+        "category": "authenticator",
+        "tier": "blocked"
+      },
+      {
+        "token": "password",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "passwd",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "passkey",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "keepass",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "keychain",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "vault",
+        "category": "password_manager",
+        "tier": "blocked"
+      },
+      {
+        "token": "yinhang",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "zhifu",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "token": "qianbao",
+        "category": "payments_wallet",
+        "tier": "blocked"
+      },
+      {
+        "token": "jinrong",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "zhengquan",
+        "category": "brokerage_crypto",
+        "tier": "blocked"
+      },
+      {
+        "token": "xinyongka",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "licai",
+        "category": "banking",
+        "tier": "blocked"
+      },
+      {
+        "token": "messenger",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "token": "messag",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "token": "chat",
+        "category": "messenger",
+        "tier": "warn"
+      },
+      {
+        "token": "sms",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "token": "mms",
+        "category": "sms",
+        "tier": "warn"
+      },
+      {
+        "token": "mail",
+        "category": "email",
+        "tier": "warn"
+      }
+    ],
+    "categoryTiers": {
+      "banking": "blocked",
+      "payments_wallet": "blocked",
+      "brokerage_crypto": "blocked",
+      "password_manager": "blocked",
+      "authenticator": "blocked",
+      "messenger": "warn",
+      "sms": "warn",
+      "email": "warn",
+      "system": "blocked",
+      "own_app": "blocked",
+      "unidentified": "blocked",
+      "user_listed": "warn"
+    },
+    "neverScanPackages": [
+      "android",
+      "com.android.systemui",
+      "com.google.android.apps.nexuslauncher",
+      "com.android.launcher3",
+      "com.android.launcher",
+      "com.sec.android.app.launcher",
+      "com.miui.home",
+      "com.huawei.android.launcher",
+      "com.oppo.launcher",
+      "com.bbk.launcher2",
+      "com.teslacoilsw.launcher",
+      "com.microsoft.launcher",
+      "com.google.android.inputmethod.latin",
+      "com.android.inputmethod.latin",
+      "com.google.android.inputmethod.pinyin",
+      "com.samsung.android.honeyboard",
+      "com.touchtype.swiftkey",
+      "com.baidu.input",
+      "com.sohu.inputmethod.sogou",
+      "com.iflytek.inputmethod",
+      "com.google.android.permissioncontroller",
+      "com.android.permissioncontroller",
+      "com.google.android.packageinstaller",
+      "com.android.packageinstaller",
+      "com.android.settings",
+      "com.google.android.gms",
+      "com.google.android.marvin.talkback"
+    ]
+  },
+  "cases": [
+    {
+      "name": "allowed_app_scans",
+      "description": "Verified, allowed, single application window scans.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "onboarding_allowed_app_scans",
+      "description": "An app picked in onboarding (user choice) scans.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "onboarding",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "observation_at_max_age_scans",
+      "description": "Observation exactly maxObservationAgeMs old is still fresh (inclusive).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:58.000Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "observation_at_max_future_skew_scans",
+      "description": "Observation exactly maxFutureSkewMs ahead is tolerated.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T12:00:01.000Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "unknown_app_prompts_en",
+      "description": "No app is pre-approved: an unknown app gets an invitation, never a read.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "unknown_app_prompts_zh",
+      "description": "zh-CN prompt text.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "tv.danmaku.bili",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "哔哩哔哩"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "locale": "zh-CN"
+        }
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "tv.danmaku.bili",
+        "promptText": {
+          "title": "允许戳泡泡扫描“哔哩哔哩”中的可见内容吗？",
+          "allow": "允许",
+          "notNow": "暂不",
+          "neverAsk": "不再询问"
+        }
+      }
+    },
+    {
+      "name": "prompt_label_falls_back_to_package",
+      "description": "Missing OS label falls back to the package name.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": null
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in com.reddit.frontpage?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_label_sanitized",
+      "description": "Control, bidi and line-break characters are stripped from labels.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit‮\n​Tap  Allow\t"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit Tap Allow?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_label_truncated",
+      "description": "Labels are capped at 40 code points plus an ellipsis.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "An Extremely Long Application Label Used To Spoof Prompts"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in An Extremely Long Application Label Used…?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_label_invisible_falls_back",
+      "description": "A label of blank-rendering fillers falls back to the package name.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "ㅤ⠀ᅠ"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in com.reddit.frontpage?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_label_combining_tower_capped",
+      "description": "Stacked combining marks are capped at 3 per run so a label cannot overflow the prompt.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "R̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶̶eddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in R̶̶̶eddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "policy_allow_is_ignored",
+      "description": "Policy cannot set 'allowed'; such a row is ignored and the app stays unknown.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "mismatched_grant_row_ignored",
+      "description": "A grant whose appId differs from its key is corrupt and ignored.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "ios_grant_row_ignored",
+      "description": "An iOS-platform grant never authorizes Android scanning.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "ios",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "curated_us_bank_blocked",
+      "description": "Curated bank app is pre-excluded and never prompted.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Chase"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    },
+    {
+      "name": "curated_bofa_blocked",
+      "description": "Curated bank app (Bank of America).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.infonow.bofa",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "BofA"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.infonow.bofa"
+      }
+    },
+    {
+      "name": "curated_cn_bank_blocked",
+      "description": "Curated China Merchants Bank.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "cmb.pb",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "招商银行"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "cmb.pb"
+      }
+    },
+    {
+      "name": "curated_alipay_blocked",
+      "description": "Curated payments app (Alipay).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.eg.android.AlipayGphone",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "支付宝"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.eg.android.AlipayGphone"
+      }
+    },
+    {
+      "name": "curated_wechat_blocked",
+      "description": "Curated private messenger (WeChat).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.tencent.mm",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "微信"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.tencent.mm"
+      }
+    },
+    {
+      "name": "curated_whatsapp_blocked",
+      "description": "Curated private messenger (WhatsApp).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.whatsapp",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "WhatsApp"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.whatsapp"
+      }
+    },
+    {
+      "name": "curated_signal_blocked",
+      "description": "Curated private messenger (Signal).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "org.thoughtcrime.securesms",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Signal"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "org.thoughtcrime.securesms"
+      }
+    },
+    {
+      "name": "curated_sms_blocked",
+      "description": "Curated SMS app.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.apps.messaging",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Messages"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.google.android.apps.messaging"
+      }
+    },
+    {
+      "name": "curated_email_blocked",
+      "description": "Curated email app.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.gm",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Gmail"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.google.android.gm"
+      }
+    },
+    {
+      "name": "curated_password_manager_blocked",
+      "description": "Curated password manager.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.x8bit.bitwarden",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Bitwarden"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.x8bit.bitwarden"
+      }
+    },
+    {
+      "name": "curated_authenticator_blocked",
+      "description": "Curated authenticator.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.apps.authenticator2",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Authenticator"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.google.android.apps.authenticator2"
+      }
+    },
+    {
+      "name": "token_bank_blocked",
+      "description": "Unknown package containing 'bank' fails closed as sensitive.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.mybank",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "My Bank"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.mybank"
+      }
+    },
+    {
+      "name": "token_wallet_blocked",
+      "description": "Unknown package containing 'wallet' fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.cryptowallet",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Wallet"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.cryptowallet"
+      }
+    },
+    {
+      "name": "token_pinyin_blocked",
+      "description": "Unknown package containing pinyin 'yinhang' (bank) fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.yinhang",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "银行"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.yinhang"
+      }
+    },
+    {
+      "name": "user_extended_sensitive_blocked",
+      "description": "User-extended sensitive list is honored.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.familyalbum",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Album"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "extraSensitivePackages": [
+            "com.example.familyalbum"
+          ]
+        }
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.familyalbum"
+      }
+    },
+    {
+      "name": "sensitive_onboarding_allow_ignored",
+      "description": "A sensitive app needs explicit_user_action; an onboarding allow does not unlock it.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "allowed",
+            "source": "onboarding",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    },
+    {
+      "name": "sensitive_explicit_allow_scans",
+      "description": "A 'warn'-tier app (messenger) explicitly allowed with the recorded confirmation may scan.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.whatsapp",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "WhatsApp"
+        },
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.whatsapp"
+      }
+    },
+    {
+      "name": "warn_token_confirmed_allow_scans",
+      "description": "A messenger-like unknown package ('chat' token, 'warn' tier) may scan once confirmed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.groupchat",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Group Chat"
+        },
+        "grants": {
+          "com.example.groupchat": {
+            "platform": "android",
+            "appId": "com.example.groupchat",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.example.groupchat"
+      }
+    },
+    {
+      "name": "blocked_confirmed_allow_still_blocks",
+      "description": "A 'blocked'-tier app (bank) never scans, even with a confirmed explicit allow row.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    },
+    {
+      "name": "blocked_brokerage_confirmed_blocks",
+      "description": "Brokerages are not selectable: a confirmed allow row is ignored.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.robinhood.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Robinhood"
+        },
+        "grants": {
+          "com.robinhood.android": {
+            "platform": "android",
+            "appId": "com.robinhood.android",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.robinhood.android"
+      }
+    },
+    {
+      "name": "blocked_token_confirmed_blocks",
+      "description": "An unknown package with a finance token ('bank') is not selectable, even confirmed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.mybank",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "My Bank"
+        },
+        "grants": {
+          "com.example.mybank": {
+            "platform": "android",
+            "appId": "com.example.mybank",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.mybank"
+      }
+    },
+    {
+      "name": "blocked_split_screen_other_confirmed_blocks",
+      "description": "A confirmed bank in the other split-screen window still fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.chase.sig.android"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "sensitive_unconfirmed_allow_blocks",
+      "description": "An explicit allow without the sensitive confirmation (given while the app was ordinary) does not survive reclassification.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.whatsapp",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "WhatsApp"
+        },
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.whatsapp"
+      }
+    },
+    {
+      "name": "user_listed_after_allow_blocks",
+      "description": "Adding an allowed app to the user sensitive list excludes it again until confirmed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.familyalbum",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Album"
+        },
+        "grants": {
+          "com.example.familyalbum": {
+            "platform": "android",
+            "appId": "com.example.familyalbum",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "extraSensitivePackages": [
+            "com.example.familyalbum"
+          ]
+        }
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.familyalbum"
+      }
+    },
+    {
+      "name": "onboarding_confirmed_flag_ignored",
+      "description": "Only explicit_user_action rows can carry a sensitive confirmation.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.whatsapp",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "onboarding",
+            "updatedAt": "2026-09-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.whatsapp"
+      }
+    },
+    {
+      "name": "stored_unknown_cannot_unexclude",
+      "description": "A stored 'unknown' row cannot downgrade a sensitive package.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "unknown",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    },
+    {
+      "name": "stored_sensitive_narrows",
+      "description": "Policy may mark an ordinary app 'sensitive'.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "sensitive",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "denied_blocks",
+      "description": "Denied apps are never scanned or prompted.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "denied",
+        "reason": "app_denied",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "never_ask_blocks",
+      "description": "Never Ask Again suppresses prompts forever.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "never_ask",
+        "reason": "app_never_ask",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "stored_unidentified_blocks",
+      "description": "A stored 'unidentified' row blocks.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "unidentified",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "app_unidentified",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "not_now_within_cooldown_blocks",
+      "description": "Not Now is respected for notNowCooldownMs.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "not_now",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-12T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "not_now",
+        "reason": "app_not_now",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "not_now_expired_reprompts",
+      "description": "Not Now becomes re-promptable after notNowCooldownMs.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "not_now",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-07T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_not_now_expired",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "not_now_exactly_at_cooldown_reprompts",
+      "description": "Expiry is inclusive at exactly notNowCooldownMs.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "not_now",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-08T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_not_now_expired",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "not_now_expired_sensitive_stays_blocked",
+      "description": "An expired Not Now on a sensitive package reverts to sensitive, never to a prompt.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.mybank",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.example.mybank": {
+            "platform": "android",
+            "appId": "com.example.mybank",
+            "status": "not_now",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-07T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.example.mybank"
+      }
+    },
+    {
+      "name": "unverified_package_blocks",
+      "description": "An unverified package is never trusted, even if allowed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": false,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "package_unverified",
+        "appId": null
+      }
+    },
+    {
+      "name": "null_package_blocks",
+      "description": "No package identity: block.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": null,
+          "verified": false,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "package_unverified",
+        "appId": null
+      }
+    },
+    {
+      "name": "empty_package_blocks",
+      "description": "Empty package identity: block.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "package_unverified",
+        "appId": null
+      }
+    },
+    {
+      "name": "malformed_package_blocks",
+      "description": "Non-Android package syntax: block.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "notapackage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "package_malformed",
+        "appId": null
+      }
+    },
+    {
+      "name": "stale_observation_blocks",
+      "description": "A foreground event older than maxObservationAgeMs cannot authorize a read.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:55.000Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "observation_stale",
+        "appId": null
+      }
+    },
+    {
+      "name": "future_observation_blocks",
+      "description": "An observation from the future beyond skew is rejected.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T12:00:05.000Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "observation_stale",
+        "appId": null
+      }
+    },
+    {
+      "name": "ime_window_blocks",
+      "description": "Keyboards are never scanned.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.inputmethod.latin",
+          "verified": true,
+          "windowType": "input_method",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Gboard"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      }
+    },
+    {
+      "name": "ime_window_over_allowed_app_blocks",
+      "description": "IME window reported for an allowed package still blocks.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "input_method",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      }
+    },
+    {
+      "name": "accessibility_overlay_blocks",
+      "description": "Overlays are ambiguous: block.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "accessibility_overlay",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_accessibility_overlay",
+        "appId": null
+      }
+    },
+    {
+      "name": "system_window_blocks",
+      "description": "System windows block.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "system",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_system",
+        "appId": null
+      }
+    },
+    {
+      "name": "split_divider_blocks",
+      "description": "Split-screen divider focus blocks.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "split_screen_divider",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_split_screen_divider",
+        "appId": null
+      }
+    },
+    {
+      "name": "unknown_window_blocks",
+      "description": "Unknown window type blocks.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "unknown",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_unknown",
+        "appId": null
+      }
+    },
+    {
+      "name": "ime_visible_over_allowed_app_blocks",
+      "description": "A visible keyboard over an allowed app fails closed (the user is typing).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "otherWindowTypes": [
+            "input_method"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      }
+    },
+    {
+      "name": "ime_visible_suppresses_prompt",
+      "description": "No invitation while the keyboard is up.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "otherWindowTypes": [
+            "input_method"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      }
+    },
+    {
+      "name": "overlay_visible_over_allowed_app_blocks",
+      "description": "Another accessibility overlay over an allowed app fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "otherWindowTypes": [
+            "accessibility_overlay"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_accessibility_overlay",
+        "appId": null
+      }
+    },
+    {
+      "name": "system_window_visible_blocks",
+      "description": "A system dialog or heads-up window over an allowed app fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "otherWindowTypes": [
+            "system"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_system",
+        "appId": null
+      }
+    },
+    {
+      "name": "divider_in_split_screen_scans",
+      "description": "The split-screen divider is expected while every visible app is allowed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "otherWindowTypes": [
+            "split_screen_divider"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.google.android.youtube": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "divider_without_multi_window_blocks",
+      "description": "A divider reported without multiWindow is inconsistent: fail closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "otherWindowTypes": [
+            "split_screen_divider"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_split_screen_divider",
+        "appId": null
+      }
+    },
+    {
+      "name": "systemui_blocks",
+      "description": "SystemUI / notification shade is never scanned.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.android.systemui",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "System UI"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.android.systemui"
+      }
+    },
+    {
+      "name": "systemui_allowed_row_ignored",
+      "description": "Even a stored allow cannot make SystemUI scannable.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.android.systemui",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.android.systemui": {
+            "platform": "android",
+            "appId": "com.android.systemui",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.android.systemui"
+      }
+    },
+    {
+      "name": "launcher_blocks",
+      "description": "Launchers (widgets from other apps) are never scanned.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.apps.nexuslauncher",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Pixel Launcher"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.google.android.apps.nexuslauncher"
+      }
+    },
+    {
+      "name": "runtime_launcher_blocks",
+      "description": "Runtime-detected default HOME package via extraNeverScanPackages.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.example.oemlauncher",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "extraNeverScanPackages": [
+            "com.example.oemlauncher"
+          ]
+        }
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.example.oemlauncher"
+      }
+    },
+    {
+      "name": "keyboard_app_window_blocks",
+      "description": "IME packages are never scanned even in an application window.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.inputmethod.latin",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.google.android.inputmethod.latin"
+      }
+    },
+    {
+      "name": "permission_controller_blocks",
+      "description": "Permission dialogs are never scanned or prompted.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.google.android.permissioncontroller",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.google.android.permissioncontroller"
+      }
+    },
+    {
+      "name": "settings_blocks",
+      "description": "Settings is never scanned or prompted.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.android.settings",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.android.settings"
+      }
+    },
+    {
+      "name": "own_app_blocks",
+      "description": "Our own UI is never fed back into analysis.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.cognitivefirewall.app",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "own_app",
+        "appId": "com.cognitivefirewall.app"
+      }
+    },
+    {
+      "name": "own_android_app_blocks",
+      "description": "The shipped applicationId (apps/android, app.unbubble since A19) is our own app too.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "app.unbubble",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "app.unbubble": {
+            "platform": "android",
+            "appId": "app.unbubble",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "own_app",
+        "appId": "app.unbubble"
+      }
+    },
+    {
+      "name": "own_pre_a19_android_app_blocks",
+      "description": "The experimental builds before A19 (com.cognitivefirewall.android) can be installed next to it and are our own app too.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.cognitivefirewall.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.cognitivefirewall.android": {
+            "platform": "android",
+            "appId": "com.cognitivefirewall.android",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "own_app",
+        "appId": "com.cognitivefirewall.android"
+      }
+    },
+    {
+      "name": "ios_not_applicable",
+      "description": "iOS has no third-party foreground identity.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "ios",
+          "packageName": null,
+          "verified": false,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "not_applicable",
+        "status": "unidentified",
+        "reason": "platform_not_applicable",
+        "appId": null
+      }
+    },
+    {
+      "name": "ios_claimed_package_not_applicable",
+      "description": "Even a claimed iOS app id is never used as identity.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "ios",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "not_applicable",
+        "status": "unidentified",
+        "reason": "platform_not_applicable",
+        "appId": null
+      }
+    },
+    {
+      "name": "split_screen_both_allowed_scans",
+      "description": "Split screen scans only when every visible app is allowed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.google.android.youtube": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_same_app_scans",
+      "description": "Two windows of the same allowed app scan.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_other_unknown_blocks",
+      "description": "Split screen with an unknown app fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_other_bank_blocks",
+      "description": "Split screen with a bank fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.chase.sig.android"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_other_denied_blocks",
+      "description": "Split screen with a denied app fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.google.android.youtube": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_other_systemui_blocks",
+      "description": "A visible system surface in another window fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.android.systemui"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_other_malformed_blocks",
+      "description": "An unidentifiable other window fails closed.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "???"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_unlisted_other_blocks",
+      "description": "multiWindow without the other packages cannot be verified.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_unverified",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "inconsistent_single_window_blocks",
+      "description": "Other visible packages are checked even when multiWindow is false.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [
+            "com.chase.sig.android"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "split_screen_sensitive_primary_blocks",
+      "description": "A sensitive primary in split screen blocks.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    },
+    {
+      "name": "split_screen_unknown_primary_prompts",
+      "description": "Prompting is metadata-only and allowed in split screen.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": true,
+          "otherVisiblePackages": [
+            "com.chase.sig.android"
+          ],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "usage_stats_cannot_authorize_scan",
+      "description": "UsageStats identity lags and has no window info; by default it cannot authorize a read.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "usage_stats",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "source_cannot_authorize_scan",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "usage_stats_may_prompt",
+      "description": "UsageStats identity may drive a metadata-only invitation.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "usage_stats",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "usage_stats_trusted_by_config_scans",
+      "description": "Config may trust UsageStats for scans (experiment).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "usage_stats",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "scanSources": [
+            "accessibility_event",
+            "usage_stats"
+          ]
+        }
+      },
+      "expect": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "prompt_app_cooldown_blocks",
+      "description": "At most one prompt per package per promptCooldownMs.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.reddit.frontpage",
+            "at": "2026-10-15T10:00:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unknown",
+        "reason": "prompt_app_cooldown",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "prompt_app_cooldown_elapsed_prompts",
+      "description": "After the per-app cooldown the app may be prompted again.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.reddit.frontpage",
+            "at": "2026-10-14T11:00:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_app_cooldown_boundary_prompts",
+      "description": "Exactly promptCooldownMs later is allowed (exclusive window).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.reddit.frontpage",
+            "at": "2026-10-14T12:00:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_future_record_counts",
+      "description": "A future-dated record counts as recent (fewer prompts).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.reddit.frontpage",
+            "at": "2026-10-15T13:00:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unknown",
+        "reason": "prompt_app_cooldown",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "prompt_global_cap_blocks",
+      "description": "Global cap: 3 prompts per hour across apps.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.google.android.youtube",
+            "at": "2026-10-15T11:10:00.000Z"
+          },
+          {
+            "appId": "com.zhiliaoapp.musically",
+            "at": "2026-10-15T11:30:00.000Z"
+          },
+          {
+            "appId": "tv.danmaku.bili",
+            "at": "2026-10-15T11:55:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "unknown",
+        "reason": "prompt_global_cap",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "prompt_global_window_elapsed_prompts",
+      "description": "Prompts older than the global window do not count.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.google.android.youtube",
+            "at": "2026-10-15T10:59:00.000Z"
+          },
+          {
+            "appId": "com.zhiliaoapp.musically",
+            "at": "2026-10-15T10:58:00.000Z"
+          },
+          {
+            "appId": "tv.danmaku.bili",
+            "at": "2026-10-15T10:57:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      }
+    },
+    {
+      "name": "prompt_global_cap_custom_limit",
+      "description": "Configurable global cap.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [
+          {
+            "appId": "com.google.android.youtube",
+            "at": "2026-10-15T11:50:00.000Z"
+          }
+        ],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "globalPromptLimit": 1
+        }
+      },
+      "expect": {
+        "action": "block",
+        "status": "unknown",
+        "reason": "prompt_global_cap",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "prompts_disabled_blocks",
+      "description": "Users can turn invitations off entirely.",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.reddit.frontpage",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.500Z",
+          "appLabel": "Reddit"
+        },
+        "grants": {},
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "promptsEnabled": false
+        }
+      },
+      "expect": {
+        "action": "block",
+        "status": "unknown",
+        "reason": "prompt_disabled",
+        "appId": "com.reddit.frontpage"
+      }
+    },
+    {
+      "name": "quick_switch_social_to_bank_blocks",
+      "description": "Quick switch from an approved social app to a bank: the bank observation blocks (see transition vectors for invalidation).",
+      "covers": [],
+      "input": {
+        "observation": {
+          "platform": "android",
+          "packageName": "com.chase.sig.android",
+          "verified": true,
+          "windowType": "application",
+          "multiWindow": false,
+          "otherVisiblePackages": [],
+          "source": "accessibility_event",
+          "observedAt": "2026-10-15T11:59:59.950Z",
+          "appLabel": "Chase"
+        },
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "promptHistory": [],
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      }
+    }
+  ],
+  "grantActionCases": [
+    {
+      "name": "allow_unknown_explicit",
+      "description": "User allows an ordinary app.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_unknown_onboarding",
+      "description": "Onboarding app picker allows an ordinary app.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "onboarding"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "onboarding",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_by_policy_refused",
+      "description": "Policy cannot set 'allowed'.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "policy_cannot_allow",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_sensitive_unconfirmed_refused",
+      "description": "A 'warn'-tier allow needs confirmation.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.whatsapp",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_sensitive_confirm_false_refused",
+      "description": "confirmSensitive must be exactly true.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.whatsapp",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": false
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_sensitive_confirmed",
+      "description": "Explicit, confirmed allow of a 'warn'-tier app records sensitiveConfirmed.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.whatsapp",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_blocked_confirmed_refused",
+      "description": "A 'blocked'-tier app (bank) can never be allowed, even explicitly confirmed.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.chase.sig.android",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_blocked_unconfirmed_refused",
+      "description": "Without confirmation a blocked app reports not-selectable (no confirmation sheet is offered).",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.chase.sig.android",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_blocked_onboarding_refused",
+      "description": "The onboarding picker cannot allow a blocked app.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.eg.android.AlipayGphone",
+          "action": "allow",
+          "source": "onboarding"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_blocked_brokerage_refused",
+      "description": "Brokerage / crypto apps are not selectable.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.robinhood.android",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_blocked_password_manager_refused",
+      "description": "Password managers are not selectable.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.x8bit.bitwarden",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_blocked_authenticator_refused",
+      "description": "Authenticators are not selectable.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.google.android.apps.authenticator2",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_policy_blocked_refused",
+      "description": "Policy can never allow; the policy error is reported first.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.chase.sig.android",
+          "action": "allow",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "policy_cannot_allow",
+        "grants": {}
+      }
+    },
+    {
+      "name": "deny_blocked_ok",
+      "description": "Narrowing actions on a blocked app are accepted (they change nothing that could widen).",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.chase.sig.android",
+          "action": "deny",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_ordinary_confirmed_no_marker",
+      "description": "An ordinary app records no sensitive confirmation, so a later reclassification blocks it.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "reconfirm_reclassified_allow",
+      "description": "Re-allowing a reclassified (warn-tier) app with confirmation adds the marker.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.whatsapp",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.whatsapp": {
+            "platform": "android",
+            "appId": "com.whatsapp",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_sensitive_onboarding_refused",
+      "description": "Onboarding cannot allow a 'warn'-tier app, even confirmed: it needs the explicit confirmation sheet.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.whatsapp",
+          "action": "allow",
+          "source": "onboarding",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_token_sensitive_unconfirmed_refused",
+      "description": "Token-heuristic 'warn' apps (messenger-like) need confirmation too.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.example.groupchat",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_token_warn_confirmed",
+      "description": "A messenger-like token match is 'warn', not 'blocked': it can be allowed with confirmation.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.example.groupchat",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.example.groupchat": {
+            "platform": "android",
+            "appId": "com.example.groupchat",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z",
+            "sensitiveConfirmed": true
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_token_blocked_refused",
+      "description": "Finance-like token matches are 'blocked': not selectable even confirmed.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.example.mybank",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "app_not_selectable",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_stored_sensitive_unconfirmed_refused",
+      "description": "A row marked 'sensitive' needs confirmation to allow.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "sensitive",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "sensitive",
+            "source": "policy",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_user_extended_sensitive_refused",
+      "description": "User-extended sensitive packages need confirmation.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.example.familyalbum",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z",
+        "configOverrides": {
+          "extraSensitivePackages": [
+            "com.example.familyalbum"
+          ]
+        }
+      },
+      "expect": {
+        "ok": false,
+        "error": "sensitive_requires_confirmation",
+        "grants": {}
+      }
+    },
+    {
+      "name": "not_now_recorded",
+      "description": "Not Now is recorded with the current time.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "not_now",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "not_now",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "never_ask_recorded",
+      "description": "Never Ask Again is recorded.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "never_ask",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "deny_overwrites_allowed",
+      "description": "Deny replaces a previous allow.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.google.android.youtube": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "deny",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          },
+          "com.google.android.youtube": {
+            "platform": "android",
+            "appId": "com.google.android.youtube",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "reset_removes_row",
+      "description": "Reset deletes the row so the default classification applies again.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.chase.sig.android": {
+            "platform": "android",
+            "appId": "com.chase.sig.android",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          },
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.chase.sig.android",
+          "action": "reset",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "reset_absent_noop",
+      "description": "Reset of an absent row succeeds without change.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.google.android.youtube",
+          "action": "reset",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "policy_deny_allowed",
+      "description": "Policy may narrow with deny.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "allowed",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "deny",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "denied",
+            "source": "policy",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "policy_never_ask_allowed",
+      "description": "Policy may narrow with never_ask.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "never_ask",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": true,
+        "error": null,
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "policy",
+            "updatedAt": "2026-10-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "policy_reset_refused",
+      "description": "Policy reset could re-enable prompts a user turned off.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "reset",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "policy_action_not_permitted",
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "policy_not_now_refused",
+      "description": "Policy not_now could later re-enable prompts.",
+      "covers": [],
+      "input": {
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        },
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "not_now",
+          "source": "policy"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "policy_action_not_permitted",
+        "grants": {
+          "com.reddit.frontpage": {
+            "platform": "android",
+            "appId": "com.reddit.frontpage",
+            "status": "never_ask",
+            "source": "explicit_user_action",
+            "updatedAt": "2026-09-15T12:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "allow_systemui_refused",
+      "description": "Never-scan surfaces cannot be granted.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.android.systemui",
+          "action": "allow",
+          "source": "explicit_user_action",
+          "confirmSensitive": true
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "never_scan_surface",
+        "grants": {}
+      }
+    },
+    {
+      "name": "allow_own_app_refused",
+      "description": "Our own app cannot be granted.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.cognitivefirewall.app",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "never_scan_surface",
+        "grants": {}
+      }
+    },
+    {
+      "name": "invalid_app_id_refused",
+      "description": "Non-package ids (including prototype keys) are refused.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "__proto__",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "2026-10-15T12:00:00.000Z"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid_app_id",
+        "grants": {}
+      }
+    },
+    {
+      "name": "invalid_timestamp_refused",
+      "description": "A non-ISO timestamp is refused.",
+      "covers": [],
+      "input": {
+        "grants": {},
+        "request": {
+          "appId": "com.reddit.frontpage",
+          "action": "allow",
+          "source": "explicit_user_action"
+        },
+        "now": "yesterday"
+      },
+      "expect": {
+        "ok": false,
+        "error": "invalid_timestamp",
+        "grants": {}
+      }
+    }
+  ],
+  "transitionCases": [
+    {
+      "name": "scan_to_bank_invalidates",
+      "description": "Approved social app -> bank drops pending scans before any API call.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_same_app_keeps",
+      "description": "Staying in the same allowed app keeps pending work.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "expect": false
+    },
+    {
+      "name": "scan_to_other_allowed_app_invalidates",
+      "description": "App change invalidates even when the new app is allowed.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.whatsapp"
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_prompt_invalidates",
+      "description": "Switching to an unknown app invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "tv.danmaku.bili",
+        "promptText": {
+          "title": "允许戳泡泡扫描“哔哩哔哩”中的可见内容吗？",
+          "allow": "允许",
+          "notNow": "暂不",
+          "neverAsk": "不再询问"
+        }
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_ime_invalidates",
+      "description": "Keyboard focus invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_ime_visible_invalidates",
+      "description": "A keyboard appearing over the allowed app invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "window_input_method",
+        "appId": null
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_split_with_bank_invalidates",
+      "description": "Entering split screen with a bank invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "allowed",
+        "reason": "multi_window_not_all_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_shade_invalidates",
+      "description": "Notification shade (SystemUI) invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "system_surface",
+        "appId": "com.android.systemui"
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_stale_invalidates",
+      "description": "Losing a fresh identity invalidates.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "block",
+        "status": "unidentified",
+        "reason": "observation_stale",
+        "appId": null
+      },
+      "expect": true
+    },
+    {
+      "name": "scan_to_split_both_allowed_keeps",
+      "description": "Same primary app, still scannable in split screen.",
+      "covers": [],
+      "prev": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "next": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "expect": false
+    },
+    {
+      "name": "block_to_scan_nothing_pending",
+      "description": "Nothing can be pending from a blocked state.",
+      "covers": [],
+      "prev": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      },
+      "next": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "expect": false
+    },
+    {
+      "name": "prompt_to_block_nothing_pending",
+      "description": "A prompt never started a read.",
+      "covers": [],
+      "prev": {
+        "action": "prompt",
+        "status": "unknown",
+        "reason": "prompt_new_app",
+        "appId": "com.reddit.frontpage",
+        "promptText": {
+          "title": "Allow Unbubble to scan visible content in Reddit?",
+          "allow": "Allow",
+          "notNow": "Not Now",
+          "neverAsk": "Never Ask Again"
+        }
+      },
+      "next": {
+        "action": "block",
+        "status": "sensitive",
+        "reason": "app_sensitive",
+        "appId": "com.chase.sig.android"
+      },
+      "expect": false
+    },
+    {
+      "name": "initial_to_scan_nothing_pending",
+      "description": "No previous decision.",
+      "covers": [],
+      "prev": null,
+      "next": {
+        "action": "scan",
+        "status": "allowed",
+        "reason": "scan_allowed",
+        "appId": "com.reddit.frontpage"
+      },
+      "expect": false
+    }
+  ],
+  "classificationCases": [
+    {
+      "appId": "com.chase.sig.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "banking",
+      "tier": "blocked",
+      "category": "banking"
+    },
+    {
+      "appId": "com.robinhood.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "brokerage_crypto",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.coinbase.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "brokerage_crypto",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.google.android.apps.walletnfcrel",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "payments_wallet",
+      "tier": "blocked",
+      "category": "payments_wallet"
+    },
+    {
+      "appId": "com.whatsapp",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "messenger",
+      "tier": "warn",
+      "category": "messenger"
+    },
+    {
+      "appId": "org.telegram.messenger",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "messenger",
+      "tier": "warn",
+      "category": "messenger"
+    },
+    {
+      "appId": "com.google.android.apps.messaging",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "sms",
+      "tier": "warn",
+      "category": "sms"
+    },
+    {
+      "appId": "com.example.stockbroker",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "broker",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.example.securitiestrade",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "securities",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.example.cryptoexchange",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "crypto",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.example.paychat",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "pay",
+      "tier": "blocked",
+      "category": "payments_wallet"
+    },
+    {
+      "appId": "com.example.zhengquan",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "zhengquan",
+      "tier": "blocked",
+      "category": "brokerage_crypto"
+    },
+    {
+      "appId": "com.example.my2fa",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "2fa",
+      "tier": "blocked",
+      "category": "authenticator"
+    },
+    {
+      "appId": "com.example.groupchat",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "chat",
+      "tier": "warn",
+      "category": "messenger"
+    },
+    {
+      "appId": "app.unbubble",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "own_app"
+    },
+    {
+      "appId": "com.cognitivefirewall.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "own_app"
+    },
+    {
+      "appId": "com.android.settings",
+      "wellFormed": true,
+      "neverScan": true,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "system"
+    },
+    {
+      "appId": "com.google.android.permissioncontroller",
+      "wellFormed": true,
+      "neverScan": true,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "system"
+    },
+    {
+      "appId": "com.android.chrome",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.UCMobile",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.tencent.mm",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "messenger",
+      "tier": "warn",
+      "category": "messenger"
+    },
+    {
+      "appId": "com.eg.android.AlipayGphone",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "payments_wallet",
+      "tier": "blocked",
+      "category": "payments_wallet"
+    },
+    {
+      "appId": "com.x8bit.bitwarden",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "password_manager",
+      "tier": "blocked",
+      "category": "password_manager"
+    },
+    {
+      "appId": "com.azure.authenticator",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "authenticator",
+      "tier": "blocked",
+      "category": "authenticator"
+    },
+    {
+      "appId": "com.google.android.gm",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "curated",
+      "detail": "email",
+      "tier": "warn",
+      "category": "email"
+    },
+    {
+      "appId": "com.example.mybank",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "bank",
+      "tier": "blocked",
+      "category": "banking"
+    },
+    {
+      "appId": "com.example.quickpay",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "pay",
+      "tier": "blocked",
+      "category": "payments_wallet"
+    },
+    {
+      "appId": "com.example.securevault",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "vault",
+      "tier": "blocked",
+      "category": "password_manager"
+    },
+    {
+      "appId": "com.example.mailclient",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "mail",
+      "tier": "warn",
+      "category": "email"
+    },
+    {
+      "appId": "com.example.otpcodes",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "otp",
+      "tier": "blocked",
+      "category": "authenticator"
+    },
+    {
+      "appId": "com.example.zhifu",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "zhifu",
+      "tier": "blocked",
+      "category": "payments_wallet"
+    },
+    {
+      "appId": "com.example.familychat",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "token",
+      "detail": "chat",
+      "tier": "warn",
+      "category": "messenger"
+    },
+    {
+      "appId": "com.reddit.frontpage",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.google.android.youtube",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.zhiliaoapp.musically",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "tv.danmaku.bili",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.twitter.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.ss.android.ugc.aweme",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.sina.weibo",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.instagram.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.facebook.katana",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.xingin.xhs",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.zhihu.android",
+      "wellFormed": true,
+      "neverScan": false,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "normal",
+      "category": null
+    },
+    {
+      "appId": "com.android.systemui",
+      "wellFormed": true,
+      "neverScan": true,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "system"
+    },
+    {
+      "appId": "com.google.android.inputmethod.latin",
+      "wellFormed": true,
+      "neverScan": true,
+      "status": "unknown",
+      "match": "none",
+      "detail": null,
+      "tier": "blocked",
+      "category": "system"
+    },
+    {
+      "appId": "android",
+      "wellFormed": false,
+      "neverScan": true,
+      "status": "sensitive",
+      "match": "malformed",
+      "detail": null,
+      "tier": "blocked",
+      "category": "system"
+    },
+    {
+      "appId": "notapackage",
+      "wellFormed": false,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "malformed",
+      "detail": null,
+      "tier": "blocked",
+      "category": "unidentified"
+    },
+    {
+      "appId": "__proto__",
+      "wellFormed": false,
+      "neverScan": false,
+      "status": "sensitive",
+      "match": "malformed",
+      "detail": null,
+      "tier": "blocked",
+      "category": "unidentified"
+    }
+  ]
+}

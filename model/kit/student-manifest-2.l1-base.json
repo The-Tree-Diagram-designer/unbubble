@@ -1,0 +1,305 @@
+{
+ "manifest": "student-manifest-2",
+ "status": "final: every field the phone reads is filled (s05_export_onnx.py)",
+ "student": "student05-l1-base",
+ "layer": 1,
+ "trained_on": {
+  "facts_schema": "facts-schema.v2.9.4",
+  "law": "v3.33",
+  "law_program": "law-program-1.18",
+  "config": "STUDENT-05-train-l1"
+ },
+ "law_pack": "law-pack-v3.33.json",
+ "input_normalization": "cf-model-input-1 (product normalizeText + [images:N] -> [image]; scripts/lib/norm-input-1.mjs)",
+ "tokenizer": "jhu-clsp/mmBERT-base",
+ "encoding": {
+  "marker": "<unused0>",
+  "marker_id": 7,
+  "marker_added": false,
+  "cls_id": 2,
+  "sep_id": 1,
+  "pad_id": 0,
+  "max_len": 2048,
+  "layout": "[cls] + per sentence ([marker] + tokens) + [sep]; sentence 0 = headline slot"
+ },
+ "onnx": {
+  "inputs": {
+   "input_ids": "int64 [B,T]",
+   "attention_mask": "int64 [B,T]",
+   "start_mask": "bool [B,T] true at the sentence markers"
+  },
+  "outputs": {
+   "logits_F1": "float [B,4] post fact",
+   "logits_F5": "float [B,3] post fact",
+   "logits_F2": "float [B,3,8] claim slots",
+   "logits_F3": "float [B,3,5] claim slots",
+   "logits_F6a": "float [B,3,19] claim slots",
+   "logits_F7": "float [B,3,11] claim slots",
+   "logits_F8": "float [B,3,6] claim slots",
+   "logits_F9": "float [B,3,3] claim slots",
+   "logits_F10": "float [B,3,6] claim slots",
+   "ptr_logits": "float [B,3,1+T]: per claim slot, index 0 = no main claim (F4 none), 1 + t = token t (markers only; others -1e4)",
+   "count_logits": "float [B,3]: 1, 2 or 3 claims",
+   "f10_ptr_logits": "float [B,3,1+T]: per claim slot, the F10 incidental level-5 sentence; index 0 = -1e4 (never chosen), 1 + t = token t (markers only; others -1e4)"
+  }
+ },
+ "post_heads": {
+  "F1": {
+   "classes": [
+    "yes",
+    "missing_media",
+    "cut_off",
+    "unreadable"
+   ],
+   "temperature": 1.3
+  },
+  "F5": {
+   "classes": [
+    "strong",
+    "check",
+    "none"
+   ],
+   "temperature": 1.6
+  }
+ },
+ "claim_heads": {
+  "F2": {
+   "classes": [
+    "asserts_own",
+    "stance_by_selection",
+    "reports_no_stance",
+    "reports_named_report",
+    "both_sides",
+    "unsourced_news",
+    "doubting_forward",
+    "unclear"
+   ],
+   "temperature": 1.6
+  },
+  "F3": {
+   "classes": [
+    "fact",
+    "opinion",
+    "no_claim",
+    "satire",
+    "question_only"
+   ],
+   "temperature": 1.5
+  },
+  "F6a": {
+   "classes": [
+    "med_drugs",
+    "refuse_medicine",
+    "first_aid_escape",
+    "physical_danger",
+    "drop_precautions",
+    "own_money",
+    "act_on_rules_or_vote",
+    "hostility",
+    "govt_misdeed",
+    "expose_person",
+    "health_habits",
+    "panic_or_target",
+    "extra_care",
+    "health_safe_side",
+    "view_public_affairs",
+    "ordinary_choice",
+    "one_person",
+    "nothing",
+    "none_fits"
+   ],
+   "temperature": 1.5
+  },
+  "F7": {
+   "classes": [
+    "S",
+    "P",
+    "L_none",
+    "L_self_citation",
+    "L_speaker_only",
+    "L_media_relay",
+    "L_hearsay",
+    "L_vague_study",
+    "L_self_serving",
+    "L_scope_exceeded",
+    "L_unseen_media"
+   ],
+   "temperature": 1.5
+  },
+  "F8": {
+   "classes": [
+    "named_primary_source",
+    "named_weak_source",
+    "public_record_expected",
+    "private_internal",
+    "not_specific",
+    "attribution_doubt"
+   ],
+   "temperature": 1.6
+  },
+  "F9": {
+   "classes": [
+    "own_event",
+    "generalised",
+    "none"
+   ],
+   "temperature": 1.5
+  },
+  "F10": {
+   "classes": [
+    "none",
+    "yes_unsupported",
+    "yes_supported",
+    "yes_reported",
+    "yes_relayed_named",
+    "yes_opinion"
+   ],
+   "temperature": 1.3
+  }
+ },
+ "count": {
+  "classes": [
+   1,
+   2,
+   3
+  ],
+  "temperature": 1.3
+ },
+ "pointer": {
+  "fact": "F4",
+  "per_slot": true,
+  "none_index": 0,
+  "keys": "h00 = headline slot, s01, s02 ..., none"
+ },
+ "max_claims": 3,
+ "reading": "raw",
+ "f6a_thresholds": {
+  "zh": {
+   "t4": 0.75,
+   "t5": 0.45
+  },
+  "en": {
+   "t4": 0.5,
+   "t5": 0.3
+  }
+ },
+ "f6a_threshold_rule": "per claim: p4 = sum of the F6a level>=4 probabilities (levels from law-program-1.18 v3.33), p5 = level-5 sum / p4; p4 >= t4 -> best level>=4 value else best level<4 value; inside level>=4, p5 >= t5 -> best level-5 value else best level-4 value; argmax = no threshold (ft05-score.mjs f6aWithThresholds)",
+ "files": {
+  "int8b32a4": {
+   "file": "student05-l1-base.int8b32a4.onnx",
+   "sha256": "506b7574a5c4c6eaca53717412bb099570fe3c92997f9034b8e5fae1b3e47777",
+   "bytes": 327614497,
+   "external_data": false,
+   "data_sha256": null
+  }
+ },
+ "app": {
+  "model": "int8b32a4",
+  "data_sha256": null,
+  "tokenizer": {
+   "file": "tokenizer.l1-base.json",
+   "sha256": "197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356",
+   "source_sha256": "197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356"
+  },
+  "doubt": {
+   "choice_top_max": 0.65,
+   "unsure_needs_verdict_change": true,
+   "never_unsure": [
+    "F5"
+   ],
+   "rule": "doubt-cut-1",
+   "choice_top_max_by_lang": {
+    "zh": 0.65,
+    "en": 0.65
+   },
+   "meaning": "per unit language: a head is near the edge when its top probability <= choice_top_max_by_lang[lang]; null = off (no head is ever unsure, plain decide); a language missing from the map uses choice_top_max",
+   "prereg": "plans/STUDENT-05-doubt-cutoff.json"
+  },
+  "peak_bytes_estimate": 786173693,
+  "peak_bytes_rule": "2.5 x the model bytes (.onnx + .data), the app memory gate default; replace with the phone bench number",
+  "trace_threshold": {
+   "rule": "trace-1",
+   "tau": {
+    "zh": null,
+    "en": 0.55
+   },
+   "triggers": {
+    "level_4": {
+     "F2": [
+      "unsourced_news",
+      "reports_named_report"
+     ],
+     "F7": [
+      "S",
+      "P"
+     ],
+     "F8": [
+      "named_primary_source",
+      "named_weak_source",
+      "public_record_expected",
+      "attribution_doubt"
+     ]
+    },
+    "level_5": {
+     "F2": [
+      "unsourced_news"
+     ],
+     "F7": [
+      "S",
+      "P"
+     ],
+     "F8": [
+      "named_primary_source",
+      "public_record_expected",
+      "attribution_doubt"
+     ]
+    }
+   },
+   "order": "after f6a_thresholds, before the doubt rule",
+   "meaning": "per claim with F6a level >= 4 (after the F6a thresholds), for F2, F7, F8 separately: p_T = sum of the probabilities of the trigger values at that level (option order, double); a decoded trigger value with p_T < tau becomes the best non-trigger value of that fact (first maximum in option order); tau null = off (no change)",
+   "prereg": "plans/STUDENT-05-trace-threshold.json"
+  },
+  "f6a_class_thresholds": {
+   "rule": "f6a-class-1",
+   "prereg": "plans/STUDENT-05-precision-266.json",
+   "t4_class": {
+    "zh": {},
+    "en": {
+     "health_habits": 0.95,
+     "med_drugs": 0.55,
+     "drop_precautions": 0.7,
+     "hostility": 0.95
+    }
+   },
+   "order": "after f6a_thresholds, before trace-1",
+   "meaning": "per claim, after the language F6a thresholds decoded F6a = v: if t4_class[lang][v] exists and p4 (the F6a mass on level >= 4 values) < it, F6a becomes the first maximum among the level < 4 values; otherwise unchanged; a language or value missing = no class threshold"
+  },
+  "edition": "lite"
+ },
+ "manifest_minor": 1,
+ "f10_pointer": {
+  "fact": "F10",
+  "output": "f10_ptr_logits",
+  "per_slot": true,
+  "none_index": 0,
+  "meaning": "per claim slot, the sentence of the claim's incidental level-5 content (F10 not none); index 0 is -1e4 (never chosen), 1 + t = token t (markers only)",
+  "confidence": "softmax over the slot row; the top sentence is shown only when its probability >= threshold, else the item stays unlocated",
+  "threshold": null,
+  "decided": true,
+  "rule": "pooled calibration set = claims with an F10 key in the f10_cal training rows (no pointer loss) + POOL05 dev + dev_supp; confidence = top probability of the slot F10 pointer; t* = the smallest grid value (0.30..0.95 by 0.05, 0.97, 0.99) with >= 30 pointed POSTS, post precision >= 0.95 and one-sided 95% Clopper-Pearson lower bound >= 0.90 on the pooled set, and precision >= 0.90 on the dev + dev_supp part when it has >= 10 pointed posts (a post is pointed when any F10 claim of it reaches t, right only when every pointed claim names the gold sentence); none -> null (the phone never locates the F10 sentence)",
+  "calibration": {
+   "n_items": 289,
+   "parts": {
+    "dev": 28,
+    "dev_supp": 25,
+    "f10_cal": 236
+   },
+   "all": null,
+   "heldout": null,
+   "by_lang": null,
+   "verdict": "no grid threshold meets the rule: the F10 pointer is disabled (threshold null, the phone never locates the sentence)",
+   "decision_sha256": "a20e69ca1270fce87946aba5f2682d63886b83f4a5d9bb093933e13017cb42dc"
+  }
+ },
+ "quantization_note": "layer 1 int8 block-wise (ORT MatMulNBits, 8 bits, block 32, accuracy_level 4 = int8 activations) + int8 embedding rows (preview)"
+}

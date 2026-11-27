@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Local-only "Not right" (这条不对). The undo label reuses reminder_undo. Kept in its own file.
+-->
+<resources>
+    <!-- Secondary button under a reminder item (detail page, manual result card). -->
+    <string name="feedback_not_right">Not right</string>
+    <!-- Snackbar after "Not right", with Undo. -->
+    <string name="feedback_marked_wrong">Hidden. This sentence won\'t be flagged again.</string>
+    <!-- Reminder record (history) row label for an item the user marked "Not right". -->
+    <string name="feedback_marked_label">Marked not right</string>
+    <!-- Settings › Nudge settings: the counter. -->
+    <plurals name="feedback_wrong_count">
+        <item quantity="one">You marked %1$d item as not right (kept on this phone only)</item>
+        <item quantity="other">You marked %1$d items as not right (kept on this phone only)</item>
+    </plurals>
+    <!-- Settings › Nudge settings: the line under the counter. -->
+    <string name="feedback_wrong_note">Sentences you mark won\'t be flagged again. Nothing is sent anywhere. Deleting all local data resets this.</string>
+</resources>

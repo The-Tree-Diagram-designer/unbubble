@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Permissions are the minimum the app needs:
+  - FOREGROUND_SERVICE + FOREGROUND_SERVICE_MEDIA_PROJECTION: the per-session mediaProjection FGS,
+    started only after the user granted the system capture dialog.
+  - POST_NOTIFICATIONS: ongoing status with Pause/Stop, the Start Protection CTA, prompts and alerts.
+  NO NETWORK (the whole product runs on the phone, with no relay and no remote inference):
+  INTERNET and ACCESS_NETWORK_STATE are NOT requested, and the copies that libraries merge in (ONNX Runtime's AAR requests
+  both) are stripped below with tools:node="remove", so the app process cannot open a network socket. ManifestPolicyTest
+  enforces this on the source and the merged (debug and release) manifests, which also hold no Google Play services, ML Kit,
+  Firebase or datatransport component (OCR is PP-OCR v6-tiny on ONNX Runtime).
+  Deliberately NOT requested either: QUERY_ALL_PACKAGES (the app picker uses a <queries> LAUNCHER intent), SYSTEM_ALERT_WINDOW
+  (a BAL/FGS exemption we must not exploit), PACKAGE_USAGE_STATS (not used in this build), RECEIVE_BOOT_COMPLETED (nothing starts
+  at boot), RECORD_AUDIO, storage permissions.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- No network. Libraries (ONNX Runtime's AAR manifest) merge these in; strip them from every variant. -->
+    <uses-permission
+        android:name="android.permission.INTERNET"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+
+    <!--
+      Narrow package visibility (no QUERY_ALL_PACKAGES): HOME resolves the default launcher so it is never scanned;
+      MAIN/LAUNCHER lists the installed launcher apps for the app picker, labels and icons only;
+      the Custom Tabs service finds the browser that draws "Look it up".
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- "Look it up": find the user's browsers that can draw a Custom Tab (package manager only; nothing is
+             started, bound or warmed up before the user's tap). No INTERNET permission: the browser makes the request. -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".CfApplication"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <!-- ONNX Runtime for Android 1.31 merges a Microsoft telemetry initializer (1DS HTTP client); nothing may leave the
+             phone, so it is removed for every variant (ORT ships in debug and release). Removal only, never
+             registration. OrtStudentRunner and OrtBridge also disable ORT telemetry events. -->
+        <provider android:name="ai.onnxruntime.TelemetryInitializer" tools:node="remove" tools:ignore="MissingClass" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Share-sheet target for manual analysis. Exported so other apps can share text or an
+          image to it; the payload only pre-fills the screen. Nothing is read (OCR), analyzed or stored until
+          the user taps "Check on this phone". It never starts a protection session or OS consent.
+        -->
+        <activity
+            android:name=".ShareAnalyzeActivity"
+            android:exported="true"
+            android:label="@string/share_target_label">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- One MediaProjection session per user consent. Not exported. -->
+        <service
+            android:name=".platform.capture.ProtectionCaptureService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <!-- Reading companion (accessibility: text, window screenshots, captions experiment) / foreground signal.
+             Bound only by the system (BIND_ACCESSIBILITY_SERVICE). -->
+        <service
+            android:name=".platform.accessibility.CfAccessibilityService"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!--
+          Quick Settings tile "Start screen recording mode". Exported ONLY to the system:
+          BIND_QUICK_SETTINGS_TILE is a signature|privileged permission. A tap only opens MainActivity, which
+          shows the recording disclosure; consent opens only from the user's tap there.
+        -->
+        <service
+            android:name=".platform.tile.RecordingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_protection"
+            android:label="@string/tile_recording_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- Our own notification actions only (explicit, immutable PendingIntents). -->
+        <receiver
+            android:name=".platform.notifications.NotificationActionReceiver"
+            android:exported="false" />
+
+        <!--
+          Our own inexact expiry alarm only (explicit, immutable PendingIntent). Deletes the 24-hour history
+          excerpts when the process was not running. No boot receiver (RECEIVE_BOOT_COMPLETED stays unrequested).
+        -->
+        <receiver
+            android:name=".platform.history.ExcerptExpiryReceiver"
+            android:exported="false" />
+
+        <!-- Daily digest notification: our own inexact evening alarm only (explicit, immutable
+             PendingIntent). No boot receiver; scheduled again at the next process start. -->
+        <receiver
+            android:name=".platform.reminder.DailyDigestReceiver"
+            android:exported="false" />
+    </application>
+</manifest>

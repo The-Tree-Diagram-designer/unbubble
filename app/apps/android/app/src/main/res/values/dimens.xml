@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The evidence-gap / scam score is the one large number in a reading notification (system text style, larger size). -->
+    <dimen name="cf_notification_score_collapsed">24sp</dimen>
+    <dimen name="cf_notification_score_expanded">32sp</dimen>
+</resources>

@@ -1,0 +1,3446 @@
+{
+  "format": "cf-nudge-policy",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/policy/nudge-policy-vectors.ts buildNudgePolicyVectors()",
+  "contractVersion": "2.5.1",
+  "regenerate": "CF_UPDATE_VECTORS=1 npx vitest run packages/risk-core/src/policy/nudgeVectors.test.ts",
+  "description": "Nudge / overlay decisions with the user-selectable topics: topic_disabled (null topic → other) after the staleness, preference and abstention rows and before every tier / score / rate-limit row; opinion_labels_off for opinion chips only; scam alerts (decideAlert) never read topics; filteredByTopic(storedTier, risk, strict preferences or null) = no digest row and no automatic history row. factual_claim and mixed results are nudged by default (shipped default nudge threshold 75, scam 80); the optional factual-claims-only rule (factualClaimsOnly, explicit per case, off by default) nudges factual_claim only (a mixed epistemic_nudge result → not_nudge_tier / no_label_tier, stored none). Preferences parse from {} with every topic on and opinion labels on. Thresholds are explicit per case.",
+  "reasons": {
+    "nudge": [
+      "manual_in_app",
+      "stale_epoch",
+      "auto_alert_not_permitted",
+      "content_not_visible",
+      "source_app_not_allowed",
+      "source_app_changed",
+      "invalid_preferences",
+      "instant_nudges_off",
+      "abstained",
+      "topic_disabled",
+      "not_nudge_tier",
+      "invalid_score",
+      "below_threshold",
+      "no_signals",
+      "already_nudged",
+      "rate_limited",
+      "nudge"
+    ],
+    "overlay": [
+      "manual_in_app",
+      "stale_epoch",
+      "auto_alert_not_permitted",
+      "content_not_visible",
+      "source_app_not_allowed",
+      "source_app_changed",
+      "invalid_preferences",
+      "overlay_android_only",
+      "overlay_labels_off",
+      "invalid_anchor",
+      "abstained",
+      "topic_disabled",
+      "no_label_tier",
+      "opinion_labels_off",
+      "invalid_score",
+      "below_threshold",
+      "no_signals",
+      "already_labeled",
+      "label"
+    ]
+  },
+  "topics": {
+    "displayOrder": [
+      "politics_government",
+      "international",
+      "economy_finance",
+      "health_medicine",
+      "science_technology",
+      "society_public_safety",
+      "environment",
+      "culture_entertainment",
+      "sports",
+      "personal_life",
+      "other"
+    ],
+    "seriousNewsPreset": [
+      "politics_government",
+      "international",
+      "economy_finance",
+      "health_medicine",
+      "society_public_safety"
+    ],
+    "labels": [
+      {
+        "topic": "politics_government",
+        "label": {
+          "en-US": "Politics & government",
+          "zh-CN": "政治与政府"
+        }
+      },
+      {
+        "topic": "international",
+        "label": {
+          "en-US": "International",
+          "zh-CN": "国际"
+        }
+      },
+      {
+        "topic": "economy_finance",
+        "label": {
+          "en-US": "Economy & finance",
+          "zh-CN": "经济与金融"
+        }
+      },
+      {
+        "topic": "health_medicine",
+        "label": {
+          "en-US": "Health & medicine",
+          "zh-CN": "健康与医疗"
+        }
+      },
+      {
+        "topic": "science_technology",
+        "label": {
+          "en-US": "Science & technology",
+          "zh-CN": "科学与技术"
+        }
+      },
+      {
+        "topic": "society_public_safety",
+        "label": {
+          "en-US": "Society & public safety",
+          "zh-CN": "社会与公共安全"
+        }
+      },
+      {
+        "topic": "environment",
+        "label": {
+          "en-US": "Environment",
+          "zh-CN": "环境"
+        }
+      },
+      {
+        "topic": "culture_entertainment",
+        "label": {
+          "en-US": "Culture & entertainment",
+          "zh-CN": "文化娱乐"
+        }
+      },
+      {
+        "topic": "sports",
+        "label": {
+          "en-US": "Sports",
+          "zh-CN": "体育"
+        }
+      },
+      {
+        "topic": "personal_life",
+        "label": {
+          "en-US": "Everyday life",
+          "zh-CN": "日常生活"
+        }
+      },
+      {
+        "topic": "other",
+        "label": {
+          "en-US": "Other",
+          "zh-CN": "其他"
+        }
+      }
+    ],
+    "defaultsFromEmpty": {
+      "enabledTopics": [
+        "politics_government",
+        "international",
+        "economy_finance",
+        "health_medicine",
+        "science_technology",
+        "society_public_safety",
+        "environment",
+        "culture_entertainment",
+        "sports",
+        "personal_life",
+        "other"
+      ],
+      "opinionLabels": true
+    }
+  },
+  "topicCases": [
+    {
+      "topic": "politics_government",
+      "enabledTopics": [
+        "politics_government",
+        "international",
+        "economy_finance",
+        "health_medicine",
+        "society_public_safety"
+      ],
+      "expect": {
+        "effectiveTopic": "politics_government",
+        "enabled": true
+      }
+    },
+    {
+      "topic": "culture_entertainment",
+      "enabledTopics": [
+        "politics_government",
+        "international",
+        "economy_finance",
+        "health_medicine",
+        "society_public_safety"
+      ],
+      "expect": {
+        "effectiveTopic": "culture_entertainment",
+        "enabled": false
+      }
+    },
+    {
+      "topic": null,
+      "enabledTopics": [
+        "politics_government",
+        "international",
+        "economy_finance",
+        "health_medicine",
+        "society_public_safety"
+      ],
+      "expect": {
+        "effectiveTopic": "other",
+        "enabled": false
+      }
+    },
+    {
+      "topic": null,
+      "enabledTopics": [
+        "other"
+      ],
+      "expect": {
+        "effectiveTopic": "other",
+        "enabled": true
+      }
+    },
+    {
+      "topic": "celebrity",
+      "enabledTopics": [
+        "other"
+      ],
+      "expect": {
+        "effectiveTopic": "other",
+        "enabled": true
+      }
+    },
+    {
+      "topic": "other",
+      "enabledTopics": [],
+      "expect": {
+        "effectiveTopic": "other",
+        "enabled": false
+      }
+    },
+    {
+      "topic": "sports",
+      "enabledTopics": [
+        "politics_government",
+        "international",
+        "economy_finance",
+        "health_medicine",
+        "science_technology",
+        "society_public_safety",
+        "environment",
+        "culture_entertainment",
+        "sports",
+        "personal_life",
+        "other"
+      ],
+      "expect": {
+        "effectiveTopic": "sports",
+        "enabled": true
+      }
+    }
+  ],
+  "preferenceCases": [
+    {
+      "name": "empty_object",
+      "description": "{} parses: every topic on (display order), opinion labels on.",
+      "input": {},
+      "expect": {
+        "valid": true,
+        "enabledTopics": [
+          "politics_government",
+          "international",
+          "economy_finance",
+          "health_medicine",
+          "science_technology",
+          "society_public_safety",
+          "environment",
+          "culture_entertainment",
+          "sports",
+          "personal_life",
+          "other"
+        ],
+        "opinionLabels": true
+      }
+    },
+    {
+      "name": "stored_v250_preferences",
+      "description": "Preferences stored before topics existed (no topic keys) parse unchanged with the new defaults.",
+      "input": {
+        "instantNudges": false,
+        "readingDigest": true,
+        "overlayLabels": true,
+        "nudgeThreshold": 70
+      },
+      "expect": {
+        "valid": true,
+        "enabledTopics": [
+          "politics_government",
+          "international",
+          "economy_finance",
+          "health_medicine",
+          "science_technology",
+          "society_public_safety",
+          "environment",
+          "culture_entertainment",
+          "sports",
+          "personal_life",
+          "other"
+        ],
+        "opinionLabels": true
+      }
+    },
+    {
+      "name": "serious_news_preset",
+      "description": "The serious-news preset is kept as given.",
+      "input": {
+        "enabledTopics": [
+          "politics_government",
+          "international",
+          "economy_finance",
+          "health_medicine",
+          "society_public_safety"
+        ],
+        "opinionLabels": false
+      },
+      "expect": {
+        "valid": true,
+        "enabledTopics": [
+          "politics_government",
+          "international",
+          "economy_finance",
+          "health_medicine",
+          "society_public_safety"
+        ],
+        "opinionLabels": false
+      }
+    },
+    {
+      "name": "empty_topic_list",
+      "description": "No topic enabled is valid (only scam alerts remain).",
+      "input": {
+        "enabledTopics": []
+      },
+      "expect": {
+        "valid": true,
+        "enabledTopics": [],
+        "opinionLabels": true
+      }
+    },
+    {
+      "name": "any_order_kept",
+      "description": "Order is not normalized; the UI renders TOPIC_DISPLAY_ORDER.",
+      "input": {
+        "enabledTopics": [
+          "sports",
+          "politics_government"
+        ]
+      },
+      "expect": {
+        "valid": true,
+        "enabledTopics": [
+          "sports",
+          "politics_government"
+        ],
+        "opinionLabels": true
+      }
+    },
+    {
+      "name": "duplicate_topic",
+      "description": "Duplicates are rejected.",
+      "input": {
+        "enabledTopics": [
+          "sports",
+          "sports"
+        ]
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "unknown_topic",
+      "description": "Unknown topic codes are rejected.",
+      "input": {
+        "enabledTopics": [
+          "celebrity_gossip"
+        ]
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "stance_like_value",
+      "description": "Nothing stance-like can be stored.",
+      "input": {
+        "enabledTopics": [
+          "left_wing"
+        ]
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "topics_not_an_array",
+      "description": "enabledTopics must be an array.",
+      "input": {
+        "enabledTopics": "sports"
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "topics_null",
+      "description": "null is not a topic list.",
+      "input": {
+        "enabledTopics": null
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "opinion_labels_not_boolean",
+      "description": "opinionLabels must be a boolean.",
+      "input": {
+        "opinionLabels": "yes"
+      },
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "extra_key",
+      "description": "The schema is strict (no stance or topic-score keys).",
+      "input": {
+        "stanceFilter": "left"
+      },
+      "expect": {
+        "valid": false
+      }
+    }
+  ],
+  "decisionCases": [
+    {
+      "name": "all_topics_nudge",
+      "description": "Default (every topic on): an evidence-gap claim on politics is nudged and labeled.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "serious_preset_enabled_topic",
+      "description": "Serious-news preset: politics stays on and is nudged.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "serious_preset_entertainment_filtered",
+      "description": "Serious-news preset: celebrity gossip (culture_entertainment) shows nothing and is not recorded.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 90,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "culture_entertainment",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "null_topic_other_disabled",
+      "description": "A null (unassessed) topic follows the Other switch: Other is off in the preset.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": null,
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "null_topic_other_enabled",
+      "description": "A null topic with only Other enabled is nudged.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": null,
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "no_topics_enabled",
+      "description": "Every topic off: no nudge or label for anything.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 95,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "health_medicine",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "scam_on_disabled_topic_still_alerts",
+      "description": "Scam alerts are topic-independent: every topic off, the scam still notifies and is kept (not filtered).",
+      "input": {
+        "risk": {
+          "suspicionScore": 92,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer"
+          ],
+          "reasons": [
+            "Asks for money or a transfer"
+          ],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": "possible_scam",
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "culture_entertainment",
+          "nudgeTier": "scam_alert"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": true,
+          "showInApp": true,
+          "reason": "notify"
+        },
+        "storedTier": "scam_alert",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "scam_null_topic_serious_preset",
+      "description": "A scam with no topic under the serious preset (Other off) still notifies.",
+      "input": {
+        "risk": {
+          "suspicionScore": 92,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer"
+          ],
+          "reasons": [
+            "Asks for money or a transfer"
+          ],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": "possible_scam",
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "scam_alert"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": true,
+          "showInApp": true,
+          "reason": "notify"
+        },
+        "storedTier": "scam_alert",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "scam_below_threshold_disabled_topic",
+      "description": "A scam suggestion below the alert threshold counts as none, so on a disabled topic it is filtered.",
+      "input": {
+        "risk": {
+          "suspicionScore": 70,
+          "possibleHarmScore": null,
+          "categories": [
+            "payment_or_transfer_request"
+          ],
+          "reasonCodes": [
+            "asks_for_money_or_transfer"
+          ],
+          "reasons": [
+            "Asks for money or a transfer"
+          ],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": "possible_scam",
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "sports",
+          "nudgeTier": "scam_alert"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "opinion_label_disabled_topic",
+      "description": "An opinion about sports under the serious preset gets no label.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "opinion_or_commentary",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "sports",
+          "nudgeTier": "opinion_label"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "opinion_label",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "opinion_label_enabled_topic",
+      "description": "An opinion about politics under the serious preset is labeled (never an instant nudge).",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "opinion_or_commentary",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "politics_government",
+          "nudgeTier": "opinion_label"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "not_nudge_tier"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "opinion_label",
+            "text": "This is an opinion · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "opinion_label",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "opinion_labels_switched_off",
+      "description": "opinionLabels false: no opinion / satire / quotation chip; the stored tier and digest are unaffected.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "satire_or_parody",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "politics_government",
+          "nudgeTier": "opinion_label"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": false
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "not_nudge_tier"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "opinion_labels_off",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "opinion_label",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "opinion_labels_off_keeps_nudge_labels",
+      "description": "opinionLabels false does not affect epistemic nudges or their chip.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "international",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": false
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "precedence_stale_before_topic",
+      "description": "Staleness rows come first: a stale result on a disabled topic reports stale_epoch.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 6,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "stale_epoch"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "stale_epoch",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "stale_epoch"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "precedence_instant_off_before_topic",
+      "description": "instant_nudges_off comes before topic_disabled; the overlay path reports topic_disabled.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": false,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "instant_nudges_off"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "precedence_abstained_before_topic",
+      "description": "An abstention reports abstained, whatever the topic choice.",
+      "input": {
+        "risk": {
+          "suspicionScore": null,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": true,
+          "abstainReason": "low_model_confidence",
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": null,
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": null,
+          "nudgeTier": "none"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "abstained"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "abstained",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "abstained"
+        },
+        "storedTier": "none",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "precedence_topic_before_score",
+      "description": "topic_disabled comes before every tier and score row (below_threshold is not reported).",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 10,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "precedence_topic_before_rate_limit",
+      "description": "topic_disabled comes before already_nudged / rate_limited / already_labeled (no slot is consumed).",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": true,
+        "rateLimitAllows": false,
+        "alreadyLabeledForKey": true,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "missing_enabled_topics_is_invalid",
+      "description": "Decisions need fully resolved preferences: a missing enabledTopics key fails closed (and filters stored state).",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "invalid_preferences"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "invalid_preferences",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "missing_opinion_labels_is_invalid",
+      "description": "A missing opinionLabels key fails closed.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "opinion_or_commentary",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "politics_government",
+          "nudgeTier": "opinion_label"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ]
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "invalid_preferences"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "invalid_preferences",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "opinion_label",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "duplicate_topics_are_invalid",
+      "description": "enabledTopics with a duplicate fails closed.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "politics_government"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "invalid_preferences"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "invalid_preferences",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "manual_is_never_filtered",
+      "description": "Manual analysis shows every tier in the app whatever the topic choice.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "culture_entertainment",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "manual",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": true,
+          "reason": "manual_in_app"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "manual_in_app",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": true,
+          "reason": "manual_in_app"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "ios_disabled_topic",
+      "description": "iOS (frozen reference): the instant path reports topic_disabled; overlay labels never exist there.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "ios",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "overlay_android_only",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "zh_label_enabled_topic",
+      "description": "zh-CN label text for an enabled topic (copy is byte-equal to scoring/strings.ts).",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "quotation_or_reporting",
+          "evidenceGapScore": null,
+          "signals": [],
+          "selfQuestions": [],
+          "topic": "health_medicine",
+          "nudgeTier": "opinion_label"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "zh-CN",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "not_nudge_tier"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "opinion_label",
+            "text": "这是在转述别人的说法 · 未经事实核查",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "opinion_label",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "shipped_default_threshold_meets",
+      "description": "At the shipped default nudge threshold (75, passed explicitly) a factual claim scored exactly 75 is nudged and labeled.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 75,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "health_medicine",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "shipped_default_threshold_below",
+      "description": "At threshold 75 a factual claim scored 74 is not nudged, not chipped and stored as none.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 74,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "health_medicine",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "below_threshold",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "shipped_default_mixed_nudged",
+      "description": "With the factual-only rule off (the default), a mixed result (claims wrapped in opinion) scored 75 is nudged and labeled at threshold 75, exactly like a factual claim.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "mixed",
+          "evidenceGapScore": 75,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "shipped_default_mixed_below",
+      "description": "A mixed result scored 74 is below threshold 75: not nudged, not chipped, stored as none.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "mixed",
+          "evidenceGapScore": 74,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "below_threshold",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "factual_only_option_mixed_not_nudged",
+      "description": "Optional factual-claims-only rule turned on: a mixed result suggested as epistemic_nudge (gap 97) is not nudged, gets no chip and is stored as none.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "mixed",
+          "evidenceGapScore": 97,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": true
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "not_nudge_tier"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "no_label_tier",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "factual_only_option_factual_nudged",
+      "description": "Optional factual-claims-only rule turned on: a factual claim at the threshold is still nudged and labeled.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 75,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "politics_government",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 75,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "science_technology",
+            "society_public_safety",
+            "environment",
+            "culture_entertainment",
+            "sports",
+            "personal_life",
+            "other"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 75
+        },
+        "factualClaimsOnly": true
+      },
+      "expect": {
+        "nudge": {
+          "instant": true,
+          "showInApp": true,
+          "reason": "nudge"
+        },
+        "overlay": {
+          "show": true,
+          "reason": "label",
+          "label": {
+            "tier": "epistemic_nudge",
+            "text": "Unverified · No source given · Not fact-checked",
+            "anchorContentId": "vector-anchor-content-0001"
+          }
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": false
+      }
+    },
+    {
+      "name": "factual_only_option_mixed_disabled_topic",
+      "description": "Precedence: topic_disabled is reported before the claim-kind row of the factual-only rule; the stored none tier is filtered.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "mixed",
+          "evidenceGapScore": 97,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": true
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "topic_disabled"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "topic_disabled",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "below_threshold"
+        },
+        "storedTier": "none",
+        "filteredByTopic": true
+      }
+    },
+    {
+      "name": "selective_app_changed_before_topic",
+      "description": "Selective Apps rows come before the topic row.",
+      "input": {
+        "risk": {
+          "suspicionScore": 10,
+          "possibleHarmScore": null,
+          "categories": [],
+          "reasonCodes": [],
+          "reasons": [],
+          "abstained": false,
+          "abstainReason": null,
+          "alertKind": null,
+          "notFactChecked": true,
+          "modelId": "mock-vector",
+          "rubricVersion": "vector-rubric",
+          "modelConfidence": 0.9,
+          "levelProbabilities": null,
+          "elapsedMs": 1,
+          "contentKind": "factual_claim",
+          "evidenceGapScore": 72,
+          "signals": [
+            "unsourced_claim",
+            "numbers_without_context"
+          ],
+          "selfQuestions": [
+            "Where does this claim come from?",
+            "What is this number compared with?"
+          ],
+          "topic": "sports",
+          "nudgeTier": "epistemic_nudge"
+        },
+        "preferences": {
+          "instantNudges": true,
+          "readingDigest": true,
+          "overlayLabels": true,
+          "nudgeThreshold": 60,
+          "enabledTopics": [
+            "politics_government",
+            "international",
+            "economy_finance",
+            "health_medicine",
+            "society_public_safety"
+          ],
+          "opinionLabels": true
+        },
+        "platform": "android",
+        "locale": "en-US",
+        "gates": {
+          "isRecording": true,
+          "canAutoAnalyze": true,
+          "canAutoAlert": true,
+          "canManualAnalyze": true
+        },
+        "resultEpoch": 7,
+        "currentEpoch": 7,
+        "contentStillVisible": true,
+        "selectiveApps": {
+          "required": true,
+          "sourceAppAllowed": true,
+          "sourceAppStillForeground": false
+        },
+        "alreadyNudgedForKey": false,
+        "rateLimitAllows": true,
+        "alreadyLabeledForKey": false,
+        "anchorContentId": "vector-anchor-content-0001",
+        "origin": "automatic",
+        "alert": {
+          "threshold": 80,
+          "alreadyWarnedForKey": false,
+          "rateLimitAllows": true
+        },
+        "thresholds": {
+          "alertThreshold": 80,
+          "nudgeThreshold": 60
+        },
+        "factualClaimsOnly": false
+      },
+      "expect": {
+        "nudge": {
+          "instant": false,
+          "showInApp": false,
+          "reason": "source_app_changed"
+        },
+        "overlay": {
+          "show": false,
+          "reason": "source_app_changed",
+          "label": null
+        },
+        "alert": {
+          "notify": false,
+          "showInApp": false,
+          "reason": "source_app_changed"
+        },
+        "storedTier": "epistemic_nudge",
+        "filteredByTopic": true
+      }
+    }
+  ]
+}

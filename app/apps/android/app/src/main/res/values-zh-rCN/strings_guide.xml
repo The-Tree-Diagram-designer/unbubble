@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 应用内白话版说明（res/raw-zh-rCN/how_it_works.md）的入口文字。这里只放入口文字；页面本身是 raw 文件。 -->
+<resources>
+    <!-- 设置 › 关于：“开源许可”上面的一行（说明自己的标题）。 -->
+    <string name="guide_entry_about">它是怎么判断的</string>
+    <!-- 提醒详情页和手动分析结果卡：“初步结果”说明旁边的链接。 -->
+    <string name="guide_entry_link">它是怎么判断的</string>
+</resources>

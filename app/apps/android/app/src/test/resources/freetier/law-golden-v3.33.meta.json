@@ -1,0 +1,163 @@
+{
+ "golden": {
+  "file": "law-golden-v3.33.jsonl.gz",
+  "sha256": "d85c48178c4ad282f74944b781d3d44be2ee8bf05d5a529920e966c4ec06f0fb",
+  "bytes": 5688953,
+  "uncompressed_bytes": 146275213,
+  "vectors": 60911,
+  "strings": 12310
+ },
+ "pack": {
+  "file": "law-pack-v3.33.json",
+  "sha256": "ac825b8bd5fc921b98d85b5c1a786c36e3237aafbe3fde4e9c26bc5c046dfade"
+ },
+ "what": "golden vectors of the launch law program: law v3.33, reference law-program-1.18 mode v3.33 (= the v3.32 rules on facts-schema.v2.9.4)",
+ "mode": "v3.33",
+ "law": {
+  "version": "v3.33",
+  "sha256": "4eb900cb4846e65bb451eb6fcad97f516858ef00f006a624486e7df7f9ce9b30"
+ },
+ "law_text": {
+  "sha256": "4eb900cb4846e65bb451eb6fcad97f516858ef00f006a624486e7df7f9ce9b30"
+ },
+ "reference": {
+  "program": "law-program-1.18",
+  "sha256": "f2e64ef4fc3ff28742fe983a8017d2dcc9cfa0ba341c99c18bc578feb3016930"
+ },
+ "schema": {
+  "name": "facts-schema.v2.9.4",
+  "sha256": "596ea8eb1ba8b8cbed3c6cb54c976345dd5c19d991747a51e3be9b374f6a2f86"
+ },
+ "seed": 20261119,
+ "node": "v24.22.2",
+ "format": "line 1 {meta}; line 2 {strings: the distinct output strings}; every other line {src, fn, args, out | err} with every string leaf of out written as \"~<base-36 index into strings>\"",
+ "fields": "out = the full JSON of decide() / decideUnsure() (verdict, fact_verdict, scam_verdict, nudge_scope, trace_scope, conditions and failed gates, stakes level, trace, cites, reasons, flags, the MULTI-1 record) or projection() (the decisive class)",
+ "counts": {
+  "fixture.decide.ok": 210,
+  "fixture.decideUnsure.ok": 360,
+  "fixture.projection.ok": 41,
+  "options.decide.ok": 5936,
+  "pairs.decide.ok": 2162,
+  "grid.decide.ok": 19996,
+  "fuzz.decide.ok": 11361,
+  "fuzz.decide.err": 633,
+  "claims.decide.ok": 5707,
+  "claims.decide.err": 277,
+  "unsure.decideUnsure.ok": 12270,
+  "unsure.decideUnsure.err": 729,
+  "targeted.decideUnsure.ok": 1098,
+  "context.decide.ok": 4,
+  "projection.projection.ok": 115,
+  "invalid.decide.err": 10,
+  "invalid.decideUnsure.err": 2
+ },
+ "coverage": {
+  "verdict": {
+   "needs_trace": 3783,
+   "no_nudge": 10413,
+   "nudge": 5987,
+   "not_judged": 7979,
+   "scam_warning": 9020,
+   "scam_verify": 8194
+  },
+  "fact": {
+   "needs_trace": 4344,
+   "no_nudge": 12216,
+   "nudge": 5987,
+   "not_judged": 13809,
+   "null": 9020
+  },
+  "scam": {
+   "none": 27441,
+   "scam_alert": 9020,
+   "scam_verify_prompt": 8915
+  },
+  "scope": {
+   "null": 39389,
+   "main_claim": 3361,
+   "incidental_sentence": 2626
+  },
+  "trace_scope": {
+   "main_claim": 2460,
+   "null": 41032,
+   "incidental_sentence": 1884
+  },
+  "failed": {
+   "-": 6321,
+   "④": 1899,
+   "③": 3565,
+   "①③": 2557,
+   "⑤": 836,
+   "②③": 1029,
+   "①④": 694,
+   "③④": 969,
+   "⑤①": 974,
+   "①": 2412,
+   "②": 1939,
+   "⑤③": 432,
+   "⑤①③": 924,
+   "①③④": 829,
+   "⑤①②③": 2509,
+   "⑤①②④": 2117,
+   "②④": 841,
+   "①②": 927,
+   "⑤②④": 1022,
+   "⑤②": 1768,
+   "⑤①③④": 615,
+   "⑤①②③④": 1981,
+   "①②③④": 752,
+   "①②③": 1011,
+   "②③④": 463,
+   "⑤②③④": 662,
+   "⑤④": 384,
+   "⑤①②": 2536,
+   "⑤②③": 839,
+   "⑤①④": 709,
+   "⑤③④": 233,
+   "①②④": 627
+  },
+  "side": {},
+  "why_head": {
+   "没点名来源，但说的是能对照公": 381,
+   "有可查线索，但后果低于提醒线": 12190,
+   "有可查线索，但其他条件不满足": 11876,
+   "依据只撑得起较窄的说法：不管": 1531,
+   "-": 11517,
+   "没有可查的具体线索（含只写“": 1408,
+   "主要说法点名了具体来源（只有": 593,
+   "没写可识别来源的具体事件：核": 645,
+   "文中展示了原件内容（S），后": 284,
+   "独立第三方的具体估算（P）→": 275,
+   "依据说在看不见的媒体里，当作": 196,
+   "五级说法所点名的出处，可见文": 149,
+   "五级说法上“只有当事人持有记": 178,
+   "文中写出了“是谁发的”具体疑": 352,
+   "所报事件后果 4 级、归于一": 884,
+   "依据说在看不见的视频、图片或": 62,
+   "只有当事人持有记录的内部事务": 197,
+   "诈骗待查：不标 V、不等溯源": 2658
+  },
+  "applied": {
+   "-": 9219,
+   "待查还是没有拿不准：单遍": 2339,
+   "是不是作者自己断言、看没": 428,
+   "等级、条目、主次或缺不缺": 201,
+   "直接提醒还是先交溯源拿不": 12,
+   "是不是强诈骗信号拿不准 ": 377,
+   "附带五级句：看没看全或这": 316,
+   "所点名的出处是不是只是当": 379,
+   "五级例外：缺不缺依据拿不": 73,
+   "附带五级句（待溯源）：看": 291,
+   "笼统劝读者停药、不用药、": 72,
+   "五级：直接提醒还是先交溯": 21
+  },
+  "unsure_verdict": {
+   "needs_trace": 1873,
+   "no_nudge": 5984,
+   "not_judged": 1791,
+   "nudge": 1557,
+   "scam_warning": 1198,
+   "scam_verify": 1325
+  }
+ }
+}

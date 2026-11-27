@@ -1,0 +1,5 @@
+506b7574a5c4c6eaca53717412bb099570fe3c92997f9034b8e5fae1b3e47777  release-assets/student05-l1-base.int8b32a4.onnx
+215c9e22a3a1b110beb6faacdeefccefe619a18bf0468b478d565f78f6aca8fb  kit/decoder-golden-student05-l1-base.jsonl
+fc93725b55f051dc8e2f9e478c9072581b682d5f6a3950ddb5c027b78fa5f2e9  kit/student-manifest-2.l1-base.json
+a24869abb9a2ad800e81ba7b1943db657140a98490238e7afee61aa02b12117f  kit/text-golden-student05-l1-base.jsonl
+197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356  kit/tokenizer.l1-base.json

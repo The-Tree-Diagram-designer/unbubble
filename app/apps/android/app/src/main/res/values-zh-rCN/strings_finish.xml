@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  手动分析结果卡和设置页说明。单独放一个文件。
+-->
+<resources>
+    <!-- 手动分析结果卡（法典结论）：判过了，没有要提醒或去查的。 -->
+    <string name="manual_verdict_nothing">这段内容里没有发现明显问题。</string>
+    <!-- 手动分析结果卡：法典没有判断（内容不完整，或者没有能判断的说法）。 -->
+    <string name="manual_verdict_not_judged">这段内容没有能够判断的信息。</string>
+    <!-- 手动分析结果卡，情况 C：附带的 5 级内容，找不到那一句。 -->
+    <string name="manual_unlocated_incidental">附带内容中有后果严重的信息，但无法在原文中精确定位到单独某一句话。</string>
+    <!-- 手动分析结果卡，情况 A：法典的付款前核对（scam_verify，整帖层面，没有句子）。有诈骗警示时不显示。 -->
+    <string name="manual_pay_check_notice">这段内容涉及付款、转账或联系对方。付钱或联系之前，先通过官方渠道核实。</string>
+    <!-- 设置 › 戳泡泡如何读取：自动暂停的规则（ReadingPipelineConfig：省电模式、电量低于 15%、发热暂停，充电时不因省电和低电量暂停；FreeTierGate 同为 15%）。 -->
+    <string name="settings_auto_pause_note" formatted="false">手机开启省电模式、电量低于 15%（充电时除外）或发热时，戳泡泡会自动暂停判断，恢复后自动继续。</string>
+    <!-- 设置 › 提醒：“只弹出关系人身安全的”选项下的说明（ReminderDeliveryPolicy.LEVEL5_ONLY_OTHERS = DIGEST_ONLY）。 -->
+    <string name="settings_mode_level5_note">只弹出关系到人身安全的提醒。其他提醒不弹出，只记在提醒记录里（开了每日摘要的话也会算进摘要）。</string>
+</resources>

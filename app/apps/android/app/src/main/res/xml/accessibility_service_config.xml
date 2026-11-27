@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Unbubble accessibility configuration (accessibility mode).
+  - isAccessibilityTool="false": this app is NOT a disability tool (Play policy); events/views marked
+    accessibilityDataSensitive are therefore never delivered to it. The attribute exists from API 31;
+    API 29-30 have no such flag and simply ignore it (the lint UnusedAttribute warning is suppressed on
+    purpose: the explicit false is the policy statement and must stay).
+  - Statically only window-state / windows-changed events: foreground metadata. Content-changed and scrolled
+    events are added at runtime (setServiceInfo) ONLY while a permitted app is in front with the gates open, and
+    count only when their OS-provided package is that app (ReadCadence / ContentEventSubscription: debounced,
+    dwell-aligned structure reads off the main thread instead of the former 1 s tick). No key-event filtering, no
+    gestures.
+  - canRetrieveWindowContent + flagRetrieveInteractiveWindows are required for getWindows() (window types,
+    bounds, IME, split screen) used to verify the foreground package BEFORE any node read; node content is
+    read only through NodeReadGuard (and CaptionReadGuard for the live-caption experiment) when the
+    scope-aware decision said "scan" for that app.
+  - canTakeScreenshot (API 30+; ignored on 29): window screenshots for OCR of image/video regions, ONLY of the
+    permitted app's window: takeScreenshotOfWindow on API 34+. The cropped full-display takeScreenshot path for
+    API 30-33 is implemented but OFF (WindowShotPlanner.DISPLAY_CROP_DEFAULT): getWindows() cannot see
+    non-touchable windows (toasts, other apps' pass-through overlays), so a display crop could include them.
+    Planned by WindowShotPlanner. FLAG_SECURE windows are refused by the OS and stay unscanned. Never persisted.
+  - No flagIncludeNotImportantViews (minimal tree): ImageViews marked not important for accessibility are then
+    absent from the structure read, so the dwell heuristic may miss some media.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:isAccessibilityTool="false"
+    tools:ignore="UnusedAttribute"
+    android:notificationTimeout="200"
+    android:description="@string/a11y_service_description" />

@@ -1,0 +1,2071 @@
+{
+  "format": "cf-completeness-vectors",
+  "version": 1,
+  "generatedBy": "packages/risk-core/src/gating/completeness-vectors.ts",
+  "regenerate": "npx tsx packages/risk-core/src/gating/gen-completeness-vectors.ts",
+  "cases": [
+    {
+      "name": "separator-0",
+      "input": "The fictional mill doubled output,",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-0",
+      "input": "“The fictional mill doubled output,”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-1",
+      "input": "The fictional mill doubled output，",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-1",
+      "input": "“The fictional mill doubled output，”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-2",
+      "input": "The fictional mill doubled output、",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-2",
+      "input": "“The fictional mill doubled output、”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-3",
+      "input": "The fictional mill doubled output;",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-3",
+      "input": "“The fictional mill doubled output;”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-4",
+      "input": "The fictional mill doubled output；",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-4",
+      "input": "“The fictional mill doubled output；”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-5",
+      "input": "The fictional mill doubled output:",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-5",
+      "input": "“The fictional mill doubled output:”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-6",
+      "input": "The fictional mill doubled output：",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-6",
+      "input": "“The fictional mill doubled output：”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-7",
+      "input": "The fictional mill doubled output—",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-7",
+      "input": "“The fictional mill doubled output—”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-8",
+      "input": "The fictional mill doubled output——",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-8",
+      "input": "“The fictional mill doubled output——”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-9",
+      "input": "The fictional mill doubled output–",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-9",
+      "input": "“The fictional mill doubled output–”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-10",
+      "input": "The fictional mill doubled output-",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-10",
+      "input": "“The fictional mill doubled output-”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-11",
+      "input": "The fictional mill doubled output…",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-11",
+      "input": "“The fictional mill doubled output…”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-12",
+      "input": "The fictional mill doubled output⋯",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-12",
+      "input": "“The fictional mill doubled output⋯”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-13",
+      "input": "The fictional mill doubled output..",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-13",
+      "input": "“The fictional mill doubled output..”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-14",
+      "input": "The fictional mill doubled output...",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-14",
+      "input": "“The fictional mill doubled output...”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-15",
+      "input": "The fictional mill doubled output。。",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-15",
+      "input": "“The fictional mill doubled output。。”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "separator-16",
+      "input": "The fictional mill doubled output。。。",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "wrapped-separator-16",
+      "input": "“The fictional mill doubled output。。。”  ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-end-但是",
+      "input": "The fictional mill yields more 但是.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-但是",
+      "input": "但是 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-但",
+      "input": "The fictional mill yields more 但.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-但",
+      "input": "但 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-然而",
+      "input": "The fictional mill yields more 然而.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-然而",
+      "input": "然而 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-不过",
+      "input": "The fictional mill yields more 不过.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-不过",
+      "input": "不过 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-而且",
+      "input": "The fictional mill yields more 而且.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-而且",
+      "input": "而且 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-因为",
+      "input": "The fictional mill yields more 因为.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-因为",
+      "input": "因为 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-所以",
+      "input": "The fictional mill yields more 所以.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-所以",
+      "input": "所以 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-如果",
+      "input": "The fictional mill yields more 如果.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-如果",
+      "input": "如果 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-虽然",
+      "input": "The fictional mill yields more 虽然.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-虽然",
+      "input": "虽然 invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-but",
+      "input": "The fictional mill yields more but.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-but",
+      "input": "but invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-and",
+      "input": "The fictional mill yields more and.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-and",
+      "input": "and invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-or",
+      "input": "The fictional mill yields more or.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-or",
+      "input": "or invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-because",
+      "input": "The fictional mill yields more because.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-because",
+      "input": "because invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-however",
+      "input": "The fictional mill yields more however.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-however",
+      "input": "however invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-although",
+      "input": "The fictional mill yields more although.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-although",
+      "input": "although invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-if",
+      "input": "The fictional mill yields more if.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-if",
+      "input": "if invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "connective-end-so",
+      "input": "The fictional mill yields more so.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "connective-start-so",
+      "input": "so invented mills now yield more.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-68",
+      "input": "Soil quality improved.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-69",
+      "input": "Butterflies arrived.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-70",
+      "input": "Orchards expanded.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-71",
+      "input": "Android records are available.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-72",
+      "input": "The mill uses bamboo.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-73",
+      "input": "The board wrote an embargo.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-74",
+      "input": "the fictional mill grew.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-75",
+      "input": "ｔｈｅ fictional mill grew.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-76",
+      "input": "​the fictional mill grew.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "complete-77",
+      "input": "The mill grew",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "complete-78",
+      "input": "冰会融化",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "complete-79",
+      "input": "Ice melts.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "complete-80",
+      "input": "The mill grew.\n\"Read more is a control name.\"",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "terminal-so-say",
+      "input": "They say so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-says",
+      "input": "They says so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-said",
+      "input": "They said so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-think",
+      "input": "They think so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-thinks",
+      "input": "They thinks so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "terminal-so-thought",
+      "input": "They thought so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "terminal-so-hope",
+      "input": "They hope so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-hopes",
+      "input": "They hopes so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-believe",
+      "input": "They believe so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "terminal-so-believes",
+      "input": "They believes so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "terminal-so-do",
+      "input": "They do so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-does",
+      "input": "They does so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "terminal-so-did",
+      "input": "They did so.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "punctuated-connective-94",
+      "input": "The mill grew BUT!",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "punctuated-connective-95",
+      "input": "The mill grew and?",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "punctuated-connective-96",
+      "input": "The mill grew because。",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "punctuated-connective-97",
+      "input": "The mill grew SO.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "punctuated-connective-98",
+      "input": "虚构工厂产量增加但是！",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "punctuated-connective-99",
+      "input": "The mill grew however.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "invisible-tail",
+      "input": "The mill grew,​",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "dotless-i-is-not-if",
+      "input": "The fictional mill grew ıf.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "dotted-i-is-not-if",
+      "input": "The fictional mill grew İf.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "long-s-normalized-so",
+      "input": "The fictional mill grew ſo.",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "sharp-s-is-not-password",
+      "input": "The paßword illustration changed.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-complete-105",
+      "input": "The fictional mill grew.\n[图片]",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-106",
+      "input": "The fictional mill grew,\n[图片]",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-107",
+      "input": "The fictional mill grew.\n[视频]",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-108",
+      "input": "The fictional mill grew,\n[视频]",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-109",
+      "input": "The fictional mill grew.\n[image]",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-110",
+      "input": "The fictional mill grew,\n[image]",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-111",
+      "input": "The fictional mill grew.\n[VIDEO]",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-112",
+      "input": "The fictional mill grew,\n[VIDEO]",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-113",
+      "input": "The fictional mill grew.\n#FictionalMill",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-114",
+      "input": "The fictional mill grew,\n#FictionalMill",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-115",
+      "input": "The fictional mill grew.\n#虚构工厂# #产量#",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-116",
+      "input": "The fictional mill grew,\n#虚构工厂# #产量#",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "slot-complete-117",
+      "input": "The fictional mill grew.\n[image]\n#FictionalMill",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "slot-dangling-118",
+      "input": "The fictional mill grew,\n[image]\n#FictionalMill",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-119",
+      "input": "The fictional mill grew.\n#one#two",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-120",
+      "input": "The fictional mill grew,\n#one#two",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-121",
+      "input": "The fictional mill grew.\n#one##two",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-122",
+      "input": "The fictional mill grew,\n#one##two",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-123",
+      "input": "The fictional mill grew.\n#one# #two#",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-124",
+      "input": "The fictional mill grew,\n#one# #two#",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-125",
+      "input": "The fictional mill grew.\n#one\n#two",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-126",
+      "input": "The fictional mill grew,\n#one\n#two",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-127",
+      "input": "The fictional mill grew.\n[image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image]",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-128",
+      "input": "The fictional mill grew,\n[image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image][image]",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "repeated-slot-complete-129",
+      "input": "The fictional mill grew.\n#mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill ",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "repeated-slot-dangling-130",
+      "input": "The fictional mill grew,\n#mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill #mill ",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "invalid-adjacent-hashtags",
+      "input": "The fictional mill grew,\n#one###two",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-complete-132",
+      "input": "the fictional mill grew.\nShow more",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-133",
+      "input": "the fictional mill grew,...\nShow more",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-134",
+      "input": "the fictional mill grew.\nRead more",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-135",
+      "input": "the fictional mill grew,...\nRead more",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-136",
+      "input": "the fictional mill grew.\n展开全文",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-137",
+      "input": "the fictional mill grew,...\n展开全文",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-138",
+      "input": "the fictional mill grew.\n还有更多",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-139",
+      "input": "the fictional mill grew,...\n还有更多",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-140",
+      "input": "the fictional mill grew.\n打开app阅读全文",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-141",
+      "input": "the fictional mill grew,...\n打开app阅读全文",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-142",
+      "input": "the fictional mill grew.\nContinue reading ›",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-143",
+      "input": "the fictional mill grew,...\nContinue reading ›",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-144",
+      "input": "the fictional mill grew.\n加载更多",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-145",
+      "input": "the fictional mill grew,...\n加载更多",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "control-complete-146",
+      "input": "the fictional mill grew.\nVIEW MORE »",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "control-dangling-147",
+      "input": "the fictional mill grew,...\nVIEW MORE »",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "source-truncated-complete",
+      "input": "the mill grew.",
+      "source": {
+        "truncated": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "source-truncated-cut",
+      "input": "the mill grew,",
+      "source": {
+        "truncated": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "source-expandable-complete",
+      "input": "the mill grew.",
+      "source": {
+        "expandable": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "source-expandable-cut",
+      "input": "the mill grew,",
+      "source": {
+        "expandable": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "source-hasMore-complete",
+      "input": "the mill grew.",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "source-hasMore-cut",
+      "input": "the mill grew,",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "source-canScrollForward-complete",
+      "input": "the mill grew.",
+      "source": {
+        "canScrollForward": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "source-canScrollForward-cut",
+      "input": "the mill grew,",
+      "source": {
+        "canScrollForward": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "source-endOfArticle-complete",
+      "input": "the mill grew.",
+      "source": {
+        "endOfArticle": false
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "source-endOfArticle-cut",
+      "input": "the mill grew,",
+      "source": {
+        "endOfArticle": false
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "confirmed-end-cut",
+      "input": "The mill grew,",
+      "source": {
+        "endOfArticle": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "all-false-complete",
+      "input": "The mill grew.",
+      "source": {
+        "truncated": false,
+        "expandable": false,
+        "hasMore": false,
+        "canScrollForward": false,
+        "endOfArticle": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "scam-160",
+      "input": "但是请马上转账到安全账户，",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-161",
+      "input": "但是请马上转账到安全账户，",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-162",
+      "input": "汇 款 到 安 全 帐 户 …",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-163",
+      "input": "汇 款 到 安 全 帐 户 …",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-164",
+      "input": "send your verification code now,",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-165",
+      "input": "send your verification code now,",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-166",
+      "input": "Pay the release fee in gift cards,",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-167",
+      "input": "Pay the release fee in gift cards,",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-168",
+      "input": "Contact SUPPORT however",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-169",
+      "input": "Contact SUPPORT however",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-170",
+      "input": "Guaranteed returns,",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-171",
+      "input": "Guaranteed returns,",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-172",
+      "input": "警方要求提供验证码，",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "scam-source-173",
+      "input": "警方要求提供验证码，",
+      "source": {
+        "hasMore": true
+      },
+      "quality": 1,
+      "expected": {
+        "cue": "source_incomplete",
+        "scamRouting": true,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "routing-boundary-174",
+      "input": "The fictional mill expanded.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "routing-boundary-175",
+      "input": "A wireless mill grew.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "routing-boundary-176",
+      "input": "The banknote illustration changed.",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": null
+      }
+    },
+    {
+      "name": "short-cut",
+      "input": "but",
+      "quality": 1,
+      "expected": {
+        "cue": "trailing_connective",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    },
+    {
+      "name": "short-complete",
+      "input": "Hi",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "quality": 1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "insufficient_text"
+      }
+    },
+    {
+      "name": "low-quality-complete",
+      "input": "The fictional mill grew.",
+      "quality": 0.1,
+      "expected": {
+        "cue": null,
+        "scamRouting": false,
+        "abstainIncomplete": false,
+        "preflight": "low_extraction_quality"
+      }
+    },
+    {
+      "name": "low-quality-cut",
+      "input": "The fictional mill grew,",
+      "quality": 0.1,
+      "expected": {
+        "cue": "trailing_separator",
+        "scamRouting": false,
+        "abstainIncomplete": true,
+        "preflight": "incomplete_unit"
+      }
+    }
+  ]
+}

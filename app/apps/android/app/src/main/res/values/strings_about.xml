@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings › About and Open-source licenses. Kept in its own file. UI names: 戳泡泡 (zh) / Unbubble (en); never 保护 / 防护 /
+  阅读伴侣.
+-->
+<resources>
+    <!-- About page title and its entry in Settings -->
+    <string name="about_title">About Unbubble</string>
+    <!-- %1$s = version name, %2$d = version code -->
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <!-- arm64-v8a only -->
+    <string name="about_requires_64bit">Needs a 64-bit Android phone (64-bit ARM, Android 10 or later).</string>
+    <!-- %1$s = model bundle and version from the bundle index -->
+    <string name="about_models">Models: %1$s</string>
+    <!-- %1$s / %2$s = the student ids of layer 1 / layer 2 -->
+    <string name="about_model_layers">Layer 1: %1$s · Layer 2: %2$s</string>
+    <!-- APK without a model bundle -->
+    <string name="about_models_none">Models: not included in this build</string>
+    <!-- The packaging placeholder bundle -->
+    <string name="about_models_placeholder">Models: none yet (test build with placeholder files)</string>
+    <!-- %1$s = the launch law version, v3.33 -->
+    <string name="about_law">Rulebook: %1$s</string>
+    <string name="about_offline">Everything is processed on your phone. The app does not connect to the internet.</string>
+    <!-- The browser makes the search request -->
+    <string name="about_offline_look_up">Look it up opens a search in your own browser. The browser connects, not Unbubble.</string>
+    <string name="about_preliminary">Results are preliminary. Unbubble is not a fact-checker.</string>
+    <!-- The licenses page and its button -->
+    <string name="about_licenses">Open-source licenses</string>
+    <!-- Settings: model state, StudentRuntime.status -->
+    <string name="settings_model_not_ready">Model: not ready. Nothing is read or checked.</string>
+    <!-- Settings: layer 1 only, e.g. a low-memory phone -->
+    <string name="settings_model_layer1">Model: first layer only</string>
+    <!-- Settings: both layers -->
+    <string name="settings_model_two_layers">Model: both layers</string>
+    <!-- Settings › About and the About page: the full edition, BuildConfig.EDITION = full -->
+    <string name="about_edition_full">Full edition</string>
+    <!-- Settings › About and the About page: the lite edition, BuildConfig.EDITION = lite -->
+    <string name="about_edition_lite">Lite edition: layer 1 model only. Smaller and faster; fewer reminders, but more precise.</string>
+    <!-- 0.1 preview notice, shown once on first open; the first onboarding page and the About page -->
+    <string name="preview_notice_title">Preview version</string>
+    <!-- Same as above -->
+    <string name="preview_notice_body">This is Unbubble 0.1, a preview. About half of the reminders are not yet accurate enough, mainly because judging how serious it would be if a claim were wrong still has room to improve. If a reminder seems off, tap Not right to hide it.</string>
+</resources>

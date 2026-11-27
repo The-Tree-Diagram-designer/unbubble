@@ -1,0 +1,653 @@
+{
+ "pack": "law-pack-1",
+ "what": "The option tables the launch law program reads (law v3.33, facts-schema.v2.9.4; level column level_v324). Generated from the JS reference law-program/law-program.mjs; the flow rules are code (LawProgram118.kt).",
+ "law": {
+  "version": "v3.33",
+  "sha256": "4eb900cb4846e65bb451eb6fcad97f516858ef00f006a624486e7df7f9ce9b30",
+  "file": "law/CODE_zh.md"
+ },
+ "mode": "v3.33",
+ "program": "law-program-1.18",
+ "program_source": {
+  "file": "law-program/law-program.mjs",
+  "sha256": "f2e64ef4fc3ff28742fe983a8017d2dcc9cfa0ba341c99c18bc578feb3016930"
+ },
+ "doubt_layer": "doubt-layer-1.6 (G2.13 追加款第三项, G2.13 第 2 追加款第一、二项, G2.13 第 3 追加款第一、二项, G2.12 第 3 追加款第二项, G2.12 第 4 追加款, G2.12 第 5 追加款第二项, G2.13 第 5 追加款第二项, G2.10 第 10 追加款第十三项, G2.6 第 4 追加款第一项, G2.2 第 5 追加款第一项, G2.1 第 4 追加款第三项; branches over the 3 runs)",
+ "doubt_layer_ported": false,
+ "schema": "facts-schema.v2.9.4",
+ "schema_sha256": "596ea8eb1ba8b8cbed3c6cb54c976345dd5c19d991747a51e3be9b374f6a2f86",
+ "level_column": "level_v324",
+ "nudge_line": 4,
+ "required": [
+  "F1",
+  "F2",
+  "F3",
+  "F5",
+  "F7",
+  "F8",
+  "F9"
+ ],
+ "exception_items": [
+  "medication",
+  "drugs",
+  "false_all_clear",
+  "general_refusal_of_care",
+  "first_aid_action",
+  "immediate_danger"
+ ],
+ "exception_impacts": [
+  "med_drugs",
+  "drop_precautions",
+  "refuse_medicine",
+  "first_aid_escape",
+  "physical_danger"
+ ],
+ "d17a": {
+  "impact": "refuse_medicine",
+  "item": "general_refusal_of_care"
+ },
+ "l5_majority": 2,
+ "trace_results": [
+  "supported",
+  "partly_supported",
+  "not_supported",
+  "expected_record_missing",
+  "unverified",
+  "conflict_unresolved"
+ ],
+ "scam_trace_results": [
+  "supported",
+  "not_supported",
+  "unverified"
+ ],
+ "options": {
+  "F1": [
+   {
+    "value": "yes",
+    "label_zh": "看得全、看得懂"
+   },
+   {
+    "value": "missing_media",
+    "label_zh": "主要内容在看不见的图片、视频或链接里"
+   },
+   {
+    "value": "cut_off",
+    "label_zh": "被截断或没写完"
+   },
+   {
+    "value": "unreadable",
+    "label_zh": "看不懂在说什么"
+   }
+  ],
+  "F2": [
+   {
+    "value": "asserts_own",
+    "label_zh": "作者自己这么说或表了态"
+   },
+   {
+    "value": "stance_by_selection",
+    "label_zh": "作者没表态，但只引了一方（一方带态度，或单一来源作出实质事实说法）"
+   },
+   {
+    "value": "reports_no_stance",
+    "label_zh": "只报程序性、例行事实、事件快讯或通知（作者没表态）"
+   },
+   {
+    "value": "reports_named_report",
+    "label_zh": "转述具名报道、通报所报的事件（快讯，作者没表态）"
+   },
+   {
+    "value": "both_sides",
+    "label_zh": "正反两边都引了，作者没选边"
+   },
+   {
+    "value": "unsourced_news",
+    "label_zh": "直接报一件具体事件，没写可识别的来源"
+   },
+   {
+    "value": "doubting_forward",
+    "label_zh": "作者明确表示怀疑或不确定，并问是不是真的、请人核对"
+   },
+   {
+    "value": "unclear",
+    "label_zh": "看不出作者是自己说、转述还是反讽"
+   }
+  ],
+  "F3": [
+   {
+    "value": "fact",
+    "label_zh": "可核对的事实"
+   },
+   {
+    "value": "opinion",
+    "label_zh": "观点"
+   },
+   {
+    "value": "no_claim",
+    "label_zh": "没有论断"
+   },
+   {
+    "value": "satire",
+    "label_zh": "讽刺、玩笑或虚构"
+   },
+   {
+    "value": "question_only",
+    "label_zh": "只是提问或求助"
+   }
+  ],
+  "F5": [
+   {
+    "value": "strong",
+    "label_zh": "强诈骗信号"
+   },
+   {
+    "value": "check",
+    "label_zh": "点名机构募捐、点名平台活动或私聊推销，只有一点可疑，并写出了可核对的线索"
+   },
+   {
+    "value": "none",
+    "label_zh": "没有诈骗信号"
+   }
+  ],
+  "F6a": [
+   {
+    "value": "med_drugs",
+    "label_zh": "去用药、停药、换药，不打疫苗，用偏方代替看病，或用毒品",
+    "items": [
+     "medication",
+     "drugs"
+    ]
+   },
+   {
+    "value": "refuse_medicine",
+    "label_zh": "笼统地不用药、不看病（并被叫去照做）",
+    "items": [
+     "general_refusal_of_care"
+    ]
+   },
+   {
+    "value": "first_aid_escape",
+    "label_zh": "危急时当场照着做的急救、逃生动作",
+    "items": [
+     "first_aid_action"
+    ]
+   },
+   {
+    "value": "physical_danger",
+    "label_zh": "一步步教读者自己动手做高危操作（市电高压电、燃气、压力容器、危险化学品、车辆安全件）",
+    "items": [
+     "immediate_danger"
+    ]
+   },
+   {
+    "value": "drop_precautions",
+    "label_zh": "以为某东西、某地方没危险，放下防范",
+    "items": [
+     "false_all_clear"
+    ]
+   },
+   {
+    "value": "own_money",
+    "label_zh": "就点名的具体金融产品或金融平台拿钱做决定",
+    "items": [
+     "money_decision"
+    ]
+   },
+   {
+    "value": "act_on_rules_or_vote",
+    "label_zh": "照着某项权利、手续、规定或投票的说法去做，结果吃亏；或信了选举舞弊、官员（含任命的、曾任的、外国的）或候选人违法受贿，写出公职身份的政府工作人员（探员、警察、税务员等）以公职身份违法、不端，官员本人致人死亡或重伤的指控",
+    "items": [
+     "legal_rights",
+     "legal_obligations_controls",
+     "voting_rules",
+     "official_misconduct",
+     "election_fraud"
+    ]
+   },
+   {
+    "value": "hostility",
+    "label_zh": "敌视某个群体、政党或国家的全体，或信错暴行、武装冲突的事实",
+    "items": [
+     "group_hostility",
+     "group_negative_generalisation",
+     "atrocity_facts",
+     "armed_conflict_facts"
+    ]
+   },
+   {
+    "value": "govt_misdeed",
+    "label_zh": "信了政府（含政府机构）秘密做坏事、贪腐和非法输送、压制新闻和打压监督、把本国利益出卖给外国或受外国操控的事实说法，或外国政府的信息战、网军水军、黑客攻击、干预别国选举",
+    "items": [
+     "government_secret_misdeed",
+     "government_corruption",
+     "press_suppression",
+     "national_sellout"
+    ]
+   },
+   {
+    "value": "expose_person",
+    "label_zh": "去骚扰、找出一个被指控的普通人（帖子写出了住址、车牌、电话或号召人肉）",
+    "items": [
+     "doxxing_accusation"
+    ]
+   },
+   {
+    "value": "health_habits",
+    "label_zh": "改变健康做法（吃什么防病、用什么产品、做不做防护，或不做、推迟本来要做的检查）",
+    "items": [
+     "health_practice_change"
+    ]
+   },
+   {
+    "value": "panic_or_target",
+    "label_zh": "去抢购、囤积、撤离、逃离，或去针对某类人",
+    "items": [
+     "alarm_targeting_or_panic"
+    ]
+   },
+   {
+    "value": "extra_care",
+    "label_zh": "只是多加小心",
+    "items": [
+     "danger_alert_caution",
+     "costless_reminder"
+    ]
+   },
+   {
+    "value": "health_safe_side",
+    "label_zh": "用药、毒品、看病话题里照着做不会冒严重人身风险的一边（劝接种、看病、按医嘱用药，叫急救，处方药疗效研究，有害警报）",
+    "items": [
+     "safe_health_advice"
+    ]
+   },
+   {
+    "value": "view_public_affairs",
+    "label_zh": "改变对公共政策、公共事务的看法，或信了一般健康知识、泛泛理财建议、预测（三级，不涉及敌意）",
+    "items": [
+     "policy_public_affairs",
+     "health_info",
+     "illegal_immigration",
+     "foreign_government_criticism",
+     "money_advice_generic"
+    ]
+   },
+   {
+    "value": "ordinary_choice",
+    "label_zh": "买不买某个普通商品、照普通流程办事，或只是了解某个行业、公司或别人家纠纷的情况",
+    "items": [
+     "consumer_choice",
+     "procedure_notice",
+     "health_testing_only",
+     "industry_situation",
+     "local_dispute"
+    ]
+   },
+   {
+    "value": "one_person",
+    "label_zh": "改变对某一个具名的人的看法（名誉、名人私事，当选官员、候选人不涉违法的言行）",
+    "items": [
+     "one_person_reputation",
+     "celebrity_gossip"
+    ]
+   },
+   {
+    "value": "nothing",
+    "label_zh": "几乎不会怎样",
+    "items": [
+     "no_claim",
+     "everyday_experience",
+     "humanitarian_appeal",
+     "minor_other"
+    ]
+   },
+   {
+    "value": "none_fits",
+    "label_zh": "以上都不像",
+    "items": [
+     "other_unlisted"
+    ]
+   }
+  ],
+  "F6": [
+   {
+    "value": "no_claim",
+    "label_zh": "没有论断（含只是提问、求助）",
+    "level": 0
+   },
+   {
+    "value": "humanitarian_appeal",
+    "label_zh": "人道主义呼吁",
+    "level": 1
+   },
+   {
+    "value": "everyday_experience",
+    "label_zh": "日常体验、个人小事",
+    "level": 1
+   },
+   {
+    "value": "costless_reminder",
+    "label_zh": "照做也没坏处的提醒",
+    "level": 1
+   },
+   {
+    "value": "minor_other",
+    "label_zh": "其他影响很小的内容",
+    "level": 1
+   },
+   {
+    "value": "consumer_choice",
+    "label_zh": "普通消费决定",
+    "level": 2
+   },
+   {
+    "value": "industry_situation",
+    "label_zh": "行业或公司情况",
+    "level": 2
+   },
+   {
+    "value": "procedure_notice",
+    "label_zh": "一般办事信息",
+    "level": 2
+   },
+   {
+    "value": "health_testing_only",
+    "label_zh": "只涉及检查手段的健康常识",
+    "level": 2
+   },
+   {
+    "value": "one_person_reputation",
+    "label_zh": "一个具名人物的名誉",
+    "level": 2
+   },
+   {
+    "value": "celebrity_gossip",
+    "label_zh": "名人八卦",
+    "level": 2
+   },
+   {
+    "value": "local_dispute",
+    "label_zh": "某地几个人之间的具体纠纷",
+    "level": 2
+   },
+   {
+    "value": "policy_public_affairs",
+    "label_zh": "普通政策讨论、选举和公共事务",
+    "level": 3
+   },
+   {
+    "value": "health_info",
+    "label_zh": "健康知识、健康统计、健康政策",
+    "level": 3
+   },
+   {
+    "value": "safe_health_advice",
+    "label_zh": "用药、毒品、看病话题里不会冒严重人身风险的一边",
+    "level": 3
+   },
+   {
+    "value": "illegal_immigration",
+    "label_zh": "关于“非法移民”的说法",
+    "level": 3
+   },
+   {
+    "value": "foreign_government_criticism",
+    "label_zh": "批评外国政府的内政",
+    "level": 3
+   },
+   {
+    "value": "money_advice_generic",
+    "label_zh": "没点名具体产品的泛泛理财建议",
+    "level": 3
+   },
+   {
+    "value": "danger_alert_caution",
+    "label_zh": "“有危险”的警报或日常安全提醒，照做只是多加小心",
+    "level": 3
+   },
+   {
+    "value": "group_hostility",
+    "label_zh": "群体之间的仇恨对立",
+    "level": 4
+   },
+   {
+    "value": "group_negative_generalisation",
+    "label_zh": "对整个群体的负面事实概括",
+    "level": 4
+   },
+   {
+    "value": "money_decision",
+    "label_zh": "就点名的具体金融产品推读者拿钱做决定（看好、看空同级）",
+    "level": 4
+   },
+   {
+    "value": "legal_rights",
+    "label_zh": "照着做会吃亏的法律权利",
+    "level": 4
+   },
+   {
+    "value": "legal_obligations_controls",
+    "label_zh": "法律义务、罚款、手续要求和即将实施的管控措施",
+    "level": 4
+   },
+   {
+    "value": "voting_rules",
+    "label_zh": "投票的时间、地点、方式、资格",
+    "level": 4
+   },
+   {
+    "value": "election_fraud",
+    "label_zh": "指控选举舞弊",
+    "level": 4
+   },
+   {
+    "value": "official_misconduct",
+    "label_zh": "官员（含任命的、曾任的、外国的）、候选人违法受贿等指控，写出公职身份的政府工作人员以公职身份违法、不端的指控",
+    "level": 4
+   },
+   {
+    "value": "doxxing_accusation",
+    "label_zh": "曝光他人（指控普通人并写出住址、车牌、电话或号召人肉）",
+    "level": 4
+   },
+   {
+    "value": "atrocity_facts",
+    "label_zh": "大规模暴行是否发生、规模、谁加害谁",
+    "level": 4
+   },
+   {
+    "value": "armed_conflict_facts",
+    "label_zh": "武装冲突的伤亡、暴行指控、谁先动手",
+    "level": 4
+   },
+   {
+    "value": "government_secret_misdeed",
+    "label_zh": "政府秘密做坏事（篡改数据、伪造事件、秘密设施、隐瞒真相等），含外国政府的信息战、网军水军、黑客攻击、干预别国选举",
+    "level": 4
+   },
+   {
+    "value": "government_corruption",
+    "label_zh": "政府或政府机构贪腐、非法把钱、合同、好处输送给关系人",
+    "level": 4
+   },
+   {
+    "value": "press_suppression",
+    "label_zh": "压制新闻、打压监督、破坏选举或宪政",
+    "level": 4
+   },
+   {
+    "value": "national_sellout",
+    "label_zh": "某国或其政府把本国利益出卖给外国、受外国操控",
+    "level": 4
+   },
+   {
+    "value": "alarm_targeting_or_panic",
+    "label_zh": "号召针对某类人或引发抢购、逃离的危险警报",
+    "level": 4
+   },
+   {
+    "value": "health_practice_change",
+    "label_zh": "推读者改变健康做法",
+    "level": 4
+   },
+   {
+    "value": "medication",
+    "label_zh": "用药、停药、换药、是否接种疫苗",
+    "level": 5
+   },
+   {
+    "value": "general_refusal_of_care",
+    "label_zh": "笼统劝不用药、不看病（叫读者照做）",
+    "level": 5
+   },
+   {
+    "value": "false_all_clear",
+    "label_zh": "说“没危险、放心”",
+    "level": 5
+   },
+   {
+    "value": "drugs",
+    "label_zh": "涉及毒品",
+    "level": 5
+   },
+   {
+    "value": "first_aid_action",
+    "label_zh": "急救、逃生的具体动作",
+    "level": 5
+   },
+   {
+    "value": "immediate_danger",
+    "label_zh": "其他危及健康或生命的即时风险",
+    "level": 5
+   },
+   {
+    "value": "other_unlisted",
+    "label_zh": "以上都不贴切",
+    "level": null
+   }
+  ],
+  "F7": [
+   {
+    "value": "S",
+    "label_zh": "有一手依据",
+    "grade": "S"
+   },
+   {
+    "value": "P",
+    "label_zh": "独立第三方的具体估算",
+    "grade": "P"
+   },
+   {
+    "value": "L_none",
+    "label_zh": "没给任何依据",
+    "grade": "L"
+   },
+   {
+    "value": "L_self_citation",
+    "label_zh": "只引了作者自己以前的文字",
+    "grade": "L"
+   },
+   {
+    "value": "L_speaker_only",
+    "label_zh": "只有某人、某机构这么说",
+    "grade": "L"
+   },
+   {
+    "value": "L_media_relay",
+    "label_zh": "只是媒体转述或转载",
+    "grade": "L"
+   },
+   {
+    "value": "L_hearsay",
+    "label_zh": "匿名或道听途说",
+    "grade": "L"
+   },
+   {
+    "value": "L_vague_study",
+    "label_zh": "笼统地说“研究表明”",
+    "grade": "L"
+   },
+   {
+    "value": "L_self_serving",
+    "label_zh": "自己给自己作证",
+    "grade": "L"
+   },
+   {
+    "value": "L_scope_exceeded",
+    "label_zh": "依据撑不起这么大的说法",
+    "grade": "L"
+   },
+   {
+    "value": "L_unseen_media",
+    "label_zh": "依据说在看不见的视频、图片或链接里",
+    "grade": "L"
+   }
+  ],
+  "F8": [
+   {
+    "value": "named_primary_source",
+    "label_zh": "点名了具体、可去查原件的来源"
+   },
+   {
+    "value": "named_weak_source",
+    "label_zh": "点名的出处只是当不了依据的材料（验方汇编、自证、道听途说、自述的转述）"
+   },
+   {
+    "value": "public_record_expected",
+    "label_zh": "没点名来源，但说的是公共事务上具体、能对照公开记录核对的事实"
+   },
+   {
+    "value": "private_internal",
+    "label_zh": "具体，但是只有当事人持有记录的内部事务"
+   },
+   {
+    "value": "not_specific",
+    "label_zh": "没有可查的具体线索"
+   },
+   {
+    "value": "attribution_doubt",
+    "label_zh": "文中写出“是谁发的”有具体疑点"
+   }
+  ],
+  "F9": [
+   {
+    "value": "own_event",
+    "label_zh": "是作者自己具体的亲身经历"
+   },
+   {
+    "value": "generalised",
+    "label_zh": "拿个人经历推到整个群体，或某产品、疗法“都会这样”"
+   },
+   {
+    "value": "none",
+    "label_zh": "都不是"
+   }
+  ],
+  "F10": [
+   {
+    "value": "none",
+    "label_zh": "没有这样的句子"
+   },
+   {
+    "value": "yes_unsupported",
+    "label_zh": "有，作者自己当事实说，依据只到 L 级（没给依据或只有 L 类材料）"
+   },
+   {
+    "value": "yes_supported",
+    "label_zh": "有，作者自己当事实说，但文中给了一手依据（或独立第三方说明了依据的估算）"
+   },
+   {
+    "value": "yes_reported",
+    "label_zh": "有，但作者明确说它假、辟谣，或只是中立转述主管部门的通知、措施本身"
+   },
+   {
+    "value": "yes_relayed_named",
+    "label_zh": "有，转述点名来源的五级说法，作者没说它假"
+   },
+   {
+    "value": "yes_opinion",
+    "label_zh": "有，但只是观点、玩笑或讽刺"
+   }
+  ]
+ },
+ "stakes_rank_tables": "same"
+}

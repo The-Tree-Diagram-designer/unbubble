@@ -1,0 +1,44 @@
+Unbubble (戳泡泡)
+Copyright 2026 the Unbubble project authors.
+
+This product includes software and models developed by third parties, listed below with their licenses.
+"Verified" means the license was read from a local copy of the component's own license or package metadata on
+November 2026; "stated" means it is taken from the project's records and was not re-checked against an upstream file.
+
+1. mmBERT (jhu-clsp/mmBERT-base; jhu-clsp/mmBERT-small for test vectors), Johns Hopkins University CLSP.
+   MIT License. Verified: model card front matter "license: mit" (Hugging Face snapshots c5955035 / abc32620).
+   The layer-1 model in model/ is fine-tuned from mmBERT-base, with new output heads, then quantized.
+   https://huggingface.co/jhu-clsp/mmBERT-base
+   Note: mmBERT's tokenizer vocabulary is the Gemma 2 tokenizer (Google), redistributed by mmBERT under its MIT release.
+   Out of caution we also give the Gemma notice: Gemma is provided under and subject to the Gemma Terms of Use found at
+   https://ai.google.dev/gemma/terms (including the Gemma Prohibited Use Policy, https://ai.google.dev/gemma/prohibited_use_policy).
+   The tokenizer files in model/kit are unmodified copies.
+
+2. ONNX Runtime 1.31.1 (com.microsoft.onnxruntime:onnxruntime-android), Copyright (c) Microsoft Corporation.
+   MIT License. Verified: Maven POM <license> "MIT License".
+   ONNX Runtime contains third-party components listed in its ThirdPartyNotices.txt:
+   https://github.com/microsoft/onnxruntime/blob/v1.31.1/ThirdPartyNotices.txt (not verified locally).
+
+3. PaddleOCR PP-OCRv6 tiny detection and recognition models (ONNX) and dictionary, Copyright PaddlePaddle Authors.
+   Apache License 2.0 (the PaddleOCR project license; the PaddlePaddle PP-OCRv6 model releases are listed as Apache-2.0,
+   checked in November 2026 against public listings of the official weights).
+   Bundled unmodified. https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx
+   https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_rec_onnx
+
+4. Libraries used by the Android build (fetched by Gradle, not stored in this repository), Apache License 2.0.
+   Verified from Maven POM metadata: AndroidX (core, activity, datastore, ...), Jetpack Compose (material3, ...),
+   Kotlin standard library, kotlinx.coroutines, kotlinx.serialization, Okio, JetBrains annotations, JSpecify.
+   Stated (not re-checked): Guava ListenableFuture, remaining AndroidX / Compose artifacts listed in
+   app/apps/android/app/src/main/res/raw/open_source_licenses.txt.
+
+5. Gradle Wrapper (app/apps/android/gradle/wrapper/gradle-wrapper.jar), Gradle, Inc.
+   Apache License 2.0. Verified: jar manifest "SPDX-License-Identifier: Apache-2.0".
+
+6. Cofacts 真的假的 (https://cofacts.tw), g0v community fact-check database.
+   Part of the Chinese training data of the model in model/ comes from Cofacts, used under the Cofacts Data User
+   Agreement with attribution. No Cofacts data is redistributed in this repository.
+
+7. Lean 4 (toolchain pinned in lean/lean-toolchain) is a build tool and is not included. lean/ uses no Mathlib.
+
+Not included in this release: the layer-2 model and its base models (BidirLM-0.6B-Base, Qwen3-0.6B-Base,
+Qwen3Guard-Gen-0.6B) mentioned in the app's license screen.

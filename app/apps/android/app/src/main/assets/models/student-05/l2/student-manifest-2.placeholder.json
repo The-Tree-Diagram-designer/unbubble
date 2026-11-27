@@ -1,0 +1,6 @@
+{
+ "manifest": "placeholder",
+ "student": "student05-l2-placeholder",
+ "placeholder": true,
+ "note": "PLACEHOLDER: stands in for the layer manifest (student-manifest-2) of the STUDENT-05 export; not parsed by any runner. Release packaging test only."
+}
