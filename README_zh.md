@@ -72,7 +72,7 @@
 
 ## 安装
 
-预览版目前没有在 Google Play上发布。请从 [Releases](../../releases) 下载 APK，并用 `SHA256SUMS` 核对 SHA-256。
+预览版目前没有在 Google Play 上发布。请从 [Releases](../../releases) 下载 APK，并用 `SHA256SUMS` 核对 SHA-256。
 
 APK 约 0.36 GB。
 
